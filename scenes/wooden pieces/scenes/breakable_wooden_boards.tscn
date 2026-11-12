@@ -1,0 +1,221 @@
+[gd_scene format=4 uid="uid://cnr5jubj8rgme"]
+
+[ext_resource type="Script" uid="uid://r18mp0mhtywm" path="res://components/breakcomponent.gd" id="1_6shyv"]
+[ext_resource type="PackedScene" uid="uid://crv06opvwmhp6" path="res://scenes/wooden pieces/scenes/plank_1_rigid_body.tscn" id="2_de48y"]
+[ext_resource type="Material" uid="uid://ctkuy0rek8qvb" path="res://scenes/wooden pieces/modular_boards_material.tres" id="2_q08y4"]
+[ext_resource type="PackedScene" uid="uid://caaoewp21xmyp" path="res://scenes/wooden pieces/scenes/plank_2_rigid_body.tscn" id="3_ibvq6"]
+[ext_resource type="Script" uid="uid://dgjqgiw3yw42e" path="res://components/health_component.gd" id="3_q08y4"]
+[ext_resource type="Script" uid="uid://c2i6qdosp0h2" path="res://components/hurtbox_component.gd" id="5_66odg"]
+[ext_resource type="AudioStream" uid="uid://djee4u807ye2v" path="res://scenes/pieces/wood_pickable_impact_medium.ogg" id="6_ibvq6"]
+[ext_resource type="Texture2D" uid="uid://byj5sgyu8cxwx" path="res://scenes/VFX/textures/T_smoke_K97.bak.png" id="7_66odg"]
+[ext_resource type="Texture2D" uid="uid://ydx7vog0eqiy" path="res://scenes/pieces/newshatter_T_Wood_Planks_01_BC.png" id="8_gonj3"]
+[ext_resource type="AudioStream" uid="uid://cr27hr67yok72" path="res://sfx/damage/wood_object_destruction.ogg" id="9_chhxm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6shyv"]
+size = Vector3(2, 0.6, 10.453346)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q08y4"]
+size = Vector3(2, 0.6, 10.516681)
+
+[sub_resource type="Curve" id="Curve_cstvv"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_j7e5u"]
+curve = SubResource("Curve_cstvv")
+
+[sub_resource type="Curve" id="Curve_gonj3"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_rh1cp"]
+curve = SubResource("Curve_gonj3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_j1pv0"]
+lifetime_randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 0.1
+angle_min = -720.0
+angle_max = 720.0
+inherit_velocity_ratio = 1.0
+initial_velocity_min = -0.5
+initial_velocity_max = 0.5
+gravity = Vector3(0, 0, 0)
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_rh1cp")
+alpha_curve = SubResource("CurveTexture_j7e5u")
+anim_speed_min = 4.0
+anim_speed_max = 4.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chhxm"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.28627452, 0.2509804, 0.24313726, 1)
+albedo_texture = ExtResource("7_66odg")
+texture_filter = 4
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 8
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_qqar7"]
+material = SubResource("StandardMaterial3D_chhxm")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_chhxm"]
+lifetime_randomness = 1.0
+particle_flag_align_y = true
+emission_shape = 1
+emission_sphere_radius = 0.1
+angle_min = -720.0
+angle_max = 720.0
+inherit_velocity_ratio = 1.0
+spread = 180.0
+initial_velocity_min = -5.0
+initial_velocity_max = 5.0
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_rh1cp")
+alpha_curve = SubResource("CurveTexture_j7e5u")
+anim_speed_min = 4.0
+anim_speed_max = 4.0
+
+[sub_resource type="Curve" id="Curve_gi4cx"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 0.40186912), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mjnvi"]
+albedo_texture = ExtResource("8_gonj3")
+
+[sub_resource type="TubeTrailMesh" id="TubeTrailMesh_kur6e"]
+material = SubResource("StandardMaterial3D_mjnvi")
+radius = 0.004
+section_length = 0.008
+cap_top = false
+cap_bottom = false
+curve = SubResource("Curve_gi4cx")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5g8bp"]
+resource_name = "Modular"
+cull_mode = 2
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_0wfe8"]
+_surfaces = [{
+"aabb": AABB(0, 0, -20.3, 2, 0.6, 20.599998),
+"format": 34896613377,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAAHAAEACAACAAEABwAIAAEACQAAAAIABwAAAAkACAAKAAIACQACAAoABwALAAgABwAJAAsACwAEAAgABAAKAAgACwAGAAQABAADAAoABgADAAQABQAJAAoACwAJAAUABQAKAAMACwAFAAYABgAFAAMA"),
+"lods": [0.1326342, PackedByteArray("AAABAAIAAQADAAIAAAACAAMABAADAAEABQAAAAMABgADAAQABgAFAAMABwAGAAQABwAFAAYABwAEAAEABwAAAAUAAAAHAAEA")],
+"name": "Modular",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("AAAAAGH9AAAAAP//IQMAAAAA/////wAA/////0T8AAD/////OwMAAP//AABE/AAA//8AAFcDAAAAAAAA9AEAAP9////fAgAA/38AAEn8AAD/f///mfwAAP9/AAAAAAAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_w5u80"]
+resource_name = "modular_boards_v3_demo_Cube_001"
+_surfaces = [{
+"aabb": AABB(0, 0, -20.3, 2, 0.6, 20.599998),
+"attribute_data": PackedByteArray("///////8f0v//////39/R////////X9H//////9+f0v//////yp/Wf//////Hf9V/////38q/1X//////x1/Wf//////fX8F/////38B/wH//////33/Af////9/AX8F/////38ef1P//////x1/T///////Kn9P//////8qf1P/////f4D/Tf////9//f9Z//////+A/1n///////3/Tf//////f/9E///////7fzj///////3/RP//////f384/////38k/1n/////fyT/Vf////9/JH9T/////38k/0//////f3//U/////9//f9T/////39//z7/////f/z/Pg=="),
+"format": 34896613407,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAGAAFABkAGAAHAAUABAAYABkABAAZAAYACAAJAAoACAALAAkAGgANABsAGgAMAA0ADwAaABsADwAbAA4AHAARABIAHAAdABEAEAAdABwAEAATAB0AHgAWABQAHgAfABYAFwAfAB4AFwAVAB8A"),
+"lods": [0.1326342, PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADwAMAA4AEAARABIAEAATABEAFAAVABYAFwAVABQA")],
+"material": SubResource("StandardMaterial3D_5g8bp"),
+"name": "Modular",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 32,
+"vertex_data": PackedByteArray("AAAAAGH9/78AAP//IQP/vwAA//////+/AAAAAPQB/78AAAAA9AHG/P////87AxP6AAD//yEDrfz//wAAVwMf+v//AABXA/+//////0T8/7//////OwP/v///AABE/P+/AAAAAGH9r4oAAP/////Civ////9E/DqD//8AAET8QIIAAAAA9AFU1f//AABE/FTV//8AAFcDVNUAAAAAYf1U1QAA//8hA1TV/////0T8VNUAAP////9U1f////87A1TV/38AAAAA2/7/f///3wLR/v9/AABJ/NCF/3///5n81oX/fwAAAABU1f9/AABJ/FTV/3///98CVNX/f///mfxU1f9/////f////3////9////pfCDuz3R4AOJ9Be8bdDAB/38AAP9/AAD/fwAA/38AACA4wT7TNQc9Y2jSbs1g+mmqKlTVqipU1aoqVNWqKlTVqqqqqqqqqqqqqqqqqqqqqr9yTAB4cqIAVTxwQ4U9SUSqKlTVqipU1aqqqqqqqqqq")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_0wfe8")
+
+[node name="BreakableWoodenBoards" type="Node3D" unique_id=406993664 node_paths=PackedStringArray("placeholder_mesh", "PhysicsObjectArray", "health_component", "hurtboxcomponent", "gpu_particles_array", "destroy_sfx")]
+script = ExtResource("1_6shyv")
+placeholder_mesh = NodePath("fakePlank")
+PhysicsObjectArray = [NodePath("plank1"), NodePath("plank2")]
+health_component = NodePath("HealthComponent")
+hurtboxcomponent = NodePath("hurtbox_component")
+gpu_particles_array = [NodePath("GPUParticles3D"), NodePath("GPUParticles3D2")]
+destroy_sfx = NodePath("destroy")
+metadata/_custom_type_script = "uid://r18mp0mhtywm"
+
+[node name="plank1" parent="." unique_id=1065539808 instance=ExtResource("2_de48y")]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0.19769973, 0.060000006, 0.0028204322)
+visible = false
+
+[node name="plank2" parent="." unique_id=1824180888 instance=ExtResource("3_ibvq6")]
+visible = false
+
+[node name="HealthComponent" type="Node3D" parent="." unique_id=1135223127]
+script = ExtResource("3_q08y4")
+max_health = 10.0
+metadata/_custom_type_script = "uid://dgjqgiw3yw42e"
+
+[node name="hurtbox_component" type="Area3D" parent="." unique_id=1014152964 node_paths=PackedStringArray("health_component")]
+collision_layer = 4
+script = ExtResource("5_66odg")
+damage_resistances = Dictionary[int, float]({
+0: 0.0,
+1: 0.0,
+2: 0.0,
+3: 0.0,
+4: 0.0,
+5: 0.0,
+6: 0.0,
+7: 0.0
+})
+status_resistances = Dictionary[int, float]({
+0: 0.0,
+1: 0.0,
+2: 0.0,
+3: 0.0,
+4: 0.0
+})
+health_component = NodePath("../HealthComponent")
+hit_sound = ExtResource("6_ibvq6")
+metadata/_custom_type_script = "uid://c2i6qdosp0h2"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="hurtbox_component" unique_id=1636689780]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.1, 0.030000001, -0.4926673)
+shape = SubResource("BoxShape3D_6shyv")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="hurtbox_component" unique_id=1245595587]
+transform = Transform3D(-0.1, 0, -8.742278e-09, 0, 0.1, 0, 8.742278e-09, 0, -0.1, 0.09769977, 0.030000001, 0.5041659)
+shape = SubResource("BoxShape3D_q08y4")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=262699869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13173111, 0.04360196, 0)
+emitting = false
+amount = 3
+lifetime = 5.0
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_j1pv0")
+draw_pass_1 = SubResource("QuadMesh_qqar7")
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="." unique_id=702926713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.108859435, 0.04360196, 0)
+emitting = false
+amount = 16
+lifetime = 5.0
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_chhxm")
+draw_pass_1 = SubResource("TubeTrailMesh_kur6e")
+
+[node name="destroy" type="AudioStreamPlayer3D" parent="." unique_id=346523817]
+stream = ExtResource("9_chhxm")
+volume_db = 6.0
+max_db = 6.0
+bus = &"SFX"
+
+[node name="fakePlank" type="MeshInstance3D" parent="." unique_id=101260137]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.0049705505, -1.1920929e-07, 1.0098057)
+material_override = ExtResource("2_q08y4")
+mesh = SubResource("ArrayMesh_w5u80")
+
+[connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]

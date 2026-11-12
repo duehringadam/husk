@@ -50,7 +50,7 @@ shader_parameter/blend_uv_offset = Vector2(0.43, 0)
 shader_parameter/BlendNormal = ExtResource("3_eivok")
 shader_parameter/blend_normal_scale = 1.0
 shader_parameter/blend_roughness = 0.250000011875
-shader_parameter/blend_offset = 1.0
+shader_parameter/blend_offset = -1.5
 shader_parameter/blend_smoothness = 0.00999999977648
 shader_parameter/invert_blend_direction = false
 
@@ -125,7 +125,7 @@ material = SubResource("ShaderMaterial_du014")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ri8l3"]
 radius = 0.109079
-height = 1.510392
+height = 1.0887797
 
 [sub_resource type="Gradient" id="Gradient_37c5c"]
 interpolation_mode = 2
@@ -234,6 +234,7 @@ trail = NodePath("Battle Axe/GPUTrail3D")
 [node name="Battle Axe" type="MeshInstance3D" parent="." unique_id=1210218391]
 transform = Transform3D(1, 0, -3.5527137e-15, 0, 1, 0, 3.5527137e-15, 0, 1, 0, -0.13111237, 0)
 material_override = SubResource("ShaderMaterial_yb4kj")
+cast_shadow = 0
 mesh = SubResource("ArrayMesh_vhvg4")
 
 [node name="GPUTrail3D" type="GPUParticles3D" parent="Battle Axe" unique_id=2029938333]
@@ -278,6 +279,7 @@ transform = Transform3D(-1, 1.509958e-07, -9.473908e-15, -1.509958e-07, -1, 2.63
 material_override = SubResource("ShaderMaterial_tm5be")
 emitting = false
 amount = 4
+lifetime = 1.5
 randomness = 1.0
 fixed_fps = 60
 transform_align = 3
@@ -318,7 +320,7 @@ freeze_mode = 1
 continuous_cd = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1064437819]
-transform = Transform3D(0.9999961, 1.4412171e-07, 1.360313e-07, -1.7601938e-07, 0.9999976, 7.599592e-07, -6.83648e-08, 3.427267e-07, 1.0000021, 0, 0.83138007, 0)
+transform = Transform3D(0.9999961, 1.4412171e-07, 1.360313e-07, -1.7601938e-07, 0.9999976, 7.599592e-07, -6.83648e-08, 3.427267e-07, 1.0000021, -3.038174e-08, 0.6205744, -7.224889e-08)
 shape = SubResource("CapsuleShape3D_ri8l3")
 debug_color = Color(12.204194, 0.42517358, 15.742509, 1)
 

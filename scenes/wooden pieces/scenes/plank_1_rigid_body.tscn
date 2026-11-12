@@ -1,0 +1,58 @@
+[gd_scene format=4 uid="uid://crv06opvwmhp6"]
+
+[ext_resource type="Material" uid="uid://ctkuy0rek8qvb" path="res://scenes/wooden pieces/modular_boards_material.tres" id="1_3ws61"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5g8bp"]
+resource_name = "Modular"
+cull_mode = 2
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_56iju"]
+_surfaces = [{
+"aabb": AABB(0, 0, -10.153346, 2, 0.6, 10.453346),
+"format": 34896613377,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAADAAEACAAAAAIAAwAAAAgAAQADAAkAAwAIAAkAAQAJAAoACgACAAEACAACAAsACgALAAIABQAIAAsACQAIAAUABAALAAoABwAKAAkABwAEAAoACQAFAAcABAAGAAsABQALAAYABwAGAAQABwAFAAYA"),
+"lods": [0.18394488, PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAAAAUABQAAAAIABAAGAAIABQACAAYAAQAHAAQAAQADAAcABwAGAAQAAwAFAAcABwAFAAYA")],
+"name": "Modular",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("AAAAAAX6AAAAAP//4AEAAAAA//9L+gAAAAAAAEsBAAD/////kgIAAP//AAAU+QAA/////2v5AAD//wAA4QQAAP9/AAD//wAA/38AAKwEAAD/f///AAAAAP9////O+AAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_x4w6m"]
+resource_name = "modular_boards_v3_demo_Cube_008"
+_surfaces = [{
+"aabb": AABB(0, 0, -10.153346, 2, 0.6, 10.453346),
+"attribute_data": PackedByteArray("/////398fzz//////z1/OP//////fH84/////389fzz//////x5/OP////9/K388/////38ffzz//////yt/OP////9/PP9N/////397/1n/////fz3/Wf////9/e/9N//////88f2v/////f3t/a///////e/93//////88/3f//////3z/IP//////Pn8d/////399fx3//////z7/IP//////KX98//////8df4D//////x1/fP//////Kf9//////38l/zv/////fyX/N///////fP9T/////389/1P/////f3v/cf////9/PH9x//////8jf4D//////yN/fA=="),
+"format": 34896613407,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAYAAYABAAZABgAGQAFABgAGQAHAAUACAAaABsACAALABoAGwAaAAkAGwAJAAoADAAcAB0ADAANABwAHQAcAA4AHQAOAA8AEAARABIAEAATABEAFAAeAB8AFAAXAB4AFQAfAB4AFQAWAB8A"),
+"lods": [0.18394488, PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAOAA8AEAARABIAEAATABEAFAAVABYAFAAXABUA")],
+"material": SubResource("StandardMaterial3D_5g8bp"),
+"name": "Modular",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 32,
+"vertex_data": PackedByteArray("AAAAAAX6/78AAP//4AH/vwAA//9L+v+/AAAAAEsB/7///wAAFPkn/QAA//9L+g/8/////2v5O/wAAAAABfr7/AAAAABLAVTV//8AABT5VNX//wAA4QRU1QAAAAAF+lTV/////5ICJtX/////a/lU1QAA//9L+lTVAAD//+ABKdX//wAA4QT/v/////9r+f+//////5IC/7///wAAFPn/vwAA///gAfn///8AAOEER/7/////kgIz/gAAAABLAXj9/3///8745///fwAA///j//9/AAD//1TV/38AAKwEVNX/f///zvhR1f9///8AACTV/38AAKwE6fz/f///AABM/v9/////f////3////9///+vDHEGonsMjc0MTQZ+ewSNqipU1aoqVNWqKlTVqipU1eKqjaqqqqqqqqqqqt2qkKr/fwAA/38AAP9/AAD/fwAAzIDnCyeAawy+f44MyoH6BhGBxo0CgXONqipU1aoqVNWtqqiq46qNqm+BYA2qgM4N")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_56iju")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6shyv"]
+size = Vector3(2, 0.6, 10.453346)
+
+[node name="plank1" type="RigidBody3D" unique_id=1065539808]
+collision_layer = 2
+collision_mask = 2
+freeze = true
+
+[node name="Short_Plank2" type="MeshInstance3D" parent="." unique_id=407477617]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+material_override = ExtResource("1_3ws61")
+mesh = SubResource("ArrayMesh_x4w6m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1856871343]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.1, 0.030000001, -0.4926673)
+shape = SubResource("BoxShape3D_6shyv")

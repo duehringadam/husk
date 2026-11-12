@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://d4n4ub6iqw1bu"]
 
 [ext_resource type="Material" uid="uid://bidq" path="res://scenes/Hivemind/CastleOfEternalMists/URP/Art/Materials/Instances/M_Bricks_A.tres" id="2_bidq"]
+[ext_resource type="Material" uid="uid://bis1" path="res://scenes/Hivemind/CastleOfEternalMists/URP/Art/Materials/Instances/M_BrickStoneWall_Damage.tres" id="2_hhwfu"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uykmm"]
 resource_name = "M_Bricks_A"
@@ -39,9 +40,19 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hhwfu"]
+points = PackedVector3Array(0.24993399, 8, 8, 0.3724291, 4.5614724, 6.5097885, 0.36455914, 5.6664057, 5.9827724, 0.35421154, 6.3610024, 5.1080656, 0.36047837, 6.602976, 4.0649962, 0.24993399, 8, -2.0098334e-07, -0.2500298, 8, 8, 0.24993399, -3.041991e-09, 8, 0.37031588, 3.4526234, 6.603759, 0.36761966, 4.9303055, 1.9240404, 0.36506918, 6.2521534, 2.7314014, 0.3647777, 6.4823804, 4.075959, 0.36710957, 5.579483, 5.898982, 0.36893132, 0.56930304, 1.5826153, 0.36383042, 6.430697, 4.2701645, -0.2500298, 8, -2.0098334e-07, 0.36332032, 5.8856697, 2.1456537, 0.36091557, 4.2654657, 1.3703991, 0.36127993, 4.138606, 1.3343772, 0.36193576, 2.3907597, 1.3077523, 0.24993399, -3.041991e-09, -2.0098334e-07, -0.34344965, 6.6397805, 4.0227094, -0.34592724, 6.602193, 4.181676, -0.35525465, 6.0963197, 5.450274, -0.35729504, 5.588097, 6.0649962, -0.36931863, 4.725137, 6.357087, -0.36611235, 4.735317, 6.4612374, -0.3542345, 3.4267814, 6.684417, -0.2500298, -3.041991e-09, 8, 0.34546706, 0.018794045, 1.5003914, 0.33205894, 0.023492556, 6.513704, 0.34845474, 0.06577917, 6.613156, 0.35377428, 0.19577134, 6.6953797, 0.36404905, 0.7635082, 6.670321, 0.36033264, 0.3155834, 6.4667187, 0.35472164, 0.025841814, 1.4729834, 0.35107806, 0.11354738, 1.3531712, 0.36237302, 1.3531715, 1.3547374, 0.3626645, 2.7353172, 1.3367264, -0.3460001, 4.9107285, 1.6021924, -0.34694743, 5.588097, 1.9937351, -0.34935215, 6.1456537, 2.598277, -0.2500298, -3.041991e-09, -2.0098334e-07, -0.37114042, 0.52858263, 1.3367264, -0.36093855, 1.9068128, 1.351605, -0.36560225, 5.37823, 5.7823024, -0.37201485, 4.6820674, 6.249021, -0.37172338, 3.28426, 6.372749, -0.3591168, 3.0806577, 6.577134, -0.3426481, 0.48707908, 6.635865, -0.32712668, 0.20516837, 6.6930304, -0.31094944, 0.05011746, 6.678935, -0.308399, 0.02819107, 6.5998435, -0.31051224, 0.0093970215, 1.6483945, -0.3537244, 4.716523, 1.8073608, -0.34957078, 5.6961627, 2.24119, -0.3167062, 0.020360216, 1.66249, -0.3682256, 0.4855129, 1.3711822, -0.31568605, 0.033672668, 6.3320284)
+
 [node name="SM_ArchWall_Gate_Bricks_8x8_AM_Bricks_A_M_BrickStoneWall_Damage" type="Node3D" unique_id=970797434]
 
 [node name="SM_ArchWall_Gate_Bricks_8x8_A_LOD0" type="MeshInstance3D" parent="." unique_id=1399120582]
 lod_bias = 0.05
 mesh = SubResource("ArrayMesh_5e5eb")
 surface_material_override/0 = ExtResource("2_bidq")
+surface_material_override/1 = ExtResource("2_hhwfu")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SM_ArchWall_Gate_Bricks_8x8_A_LOD0" unique_id=666312597]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SM_ArchWall_Gate_Bricks_8x8_A_LOD0/StaticBody3D" unique_id=762330643]
+shape = SubResource("ConvexPolygonShape3D_hhwfu")

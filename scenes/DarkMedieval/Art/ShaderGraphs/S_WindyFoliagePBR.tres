@@ -1,0 +1,2424 @@
+[gd_resource type="VisualShader" load_steps=130 format=3 uid="uid://bmo650y"]
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_ty1q4y"]
+default_input_values = [0, Quaternion( 0.00, 0.00, 0.00, 0.00 ), 1, Quaternion( 0.00, 0.00, 0.00, 0.00 ), 2, Quaternion( 0.00, 0.00, 0.00, 0.00 )]
+op_type = 5
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_d4n4ub5kkrjh5"]
+parameter_name = "Normal_Int"
+default_value_enabled = true
+default_value = 0
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_ccf5ge"]
+parameter_name = "AO_0"
+default_value_enabled = true
+default_value = 1
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_55jwg7"]
+parameter_name = "Metalness"
+default_value_enabled = true
+default_value = 1
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_d4n4ub48i5vtc"]
+size = Vector2(980, 420)
+expression = "//NormalStrengthNode:6
+output0 = vec3( input0.rg * input1, mix(1.0, input0.b, saturate(input1)));
+"
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_m7nyl5"]
+parameter_name = "Glosinnes"
+default_value_enabled = true
+default_value = -0.5104537
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_d4n4ub50kp3si"]
+size = Vector2(980, 210)
+expression = "//BooleanNode:8
+output0 = true;"
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_d4n4ub45d3nr1"]
+size = Vector2(980, 840)
+expression = "//CombineNode:9
+output0 = vec4( input0, input1, input2, input3 );
+output1 = vec3( input0, input1, input2 );
+output2 = vec2( input0, input1 );
+"
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_d4n4ub6bux32n"]
+constant = 0
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_bftdax7"]
+operator = 2
+default_input_values = [ 0, 0.0, 1, 2.0 ]
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_8bxypw"]
+operator = 2
+default_input_values = [ 0, 0.0, 1, 2.0 ]
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_d4n4ub5wft5rm"]
+size = Vector2(980, 840)
+expression = "//CombineNode:13
+output0 = vec4( input0, input1, input2, input3 );
+output1 = vec3( input0, input1, input2 );
+output2 = vec2( input0, input1 );
+"
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_d4n4ub6bux32o"]
+constant = 0
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_d4n4ub6h5wpx1"]
+operator = 2
+default_input_values = [ 0, 0.0, 1, 2.0 ]
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_d4n4ub5hl5007"]
+size = Vector2(980, 650)
+expression = "//BranchNode:16
+if ( input0 )
+	output0 = input1;
+else
+	output0 = input2;
+"
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_d4n4ub58np70e"]
+size = Vector2(980, 730)
+expression = "//SplitNode:17()
+output0 =  input0.x;
+output1 =  input0.y;
+output2 =  input0.z;
+output3 =  input0.w;
+"
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_bfcvy6y"]
+size = Vector2(980, 340)
+expression = "//InvertColorsNode:18
+vec4 InvertColors = vec4( 1, 0, 0, 0);
+output0 = abs(InvertColors.x - input0 );"
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_ig0xb5"]
+size = Vector2(980, 650)
+expression = "//BranchNode:19
+if ( input0 )
+	output0 = input1;
+else
+	output0 = input2;
+"
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_d4n4ub46qww25"]
+parameter_name = "Material_02_ORM"
+texture_type = 1
+color_default = 0
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_8pghc3"]
+parameter_name = "Material_01_ORM"
+texture_type = 1
+color_default = 0
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_d4n4ub5qxnae7"]
+expanded_output_ports = [0]
+texture_type = 1
+source = 5
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_1iiqfh"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_d4n4ub5aevvss"]
+default_input_values = [0, Quaternion( 0.00, 0.00, 0.00, 0.00 ), 1, Quaternion( 0.00, 0.00, 0.00, 0.00 ), 2, Quaternion( 0.00, 0.00, 0.00, 0.00 )]
+op_type = 5
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_d4n4ub5ngfxe3"]
+expanded_output_ports = [0]
+texture_type = 1
+source = 5
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_1iiqfi"]
+input_name = "uv2"
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_e50o13"]
+parameter_name = "EmissionColor"
+expanded_output_ports = [0]
+default_value_enabled = true
+default_value = Color(0,0,0,0)
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_nbcr7s"]
+operator = 2
+default_input_values = [0, Quaternion( 0.00, 0.00, 0.00, 0.00 ), 1, Quaternion( 2.00, 2.00, 2.00, 2.00 )]
+op_type = 2
+
+[sub_resource type="VisualShaderNodeBooleanParameter" id="VisualShaderNodeBooleanParameter_80tbii"]
+parameter_name = "Secondary_Material"
+expanded_output_ports = [0]
+default_value_enabled = true
+default_value = false
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_esbbsy"]
+parameter_name = "EmissionPower"
+default_value_enabled = true
+default_value = 0
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_blubbga"]
+size = Vector2(980, 730)
+expression = "//SplitNode:31()
+output0 =  input0.x;
+output1 =  input0.y;
+output2 =  input0.z;
+output3 =  input0.w;
+"
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_e6pjho"]
+parameter_name = "Color"
+expanded_output_ports = [0]
+default_value_enabled = true
+default_value = Color(1,1,1,0)
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_guue3"]
+operator = 2
+default_input_values = [0, Quaternion( 0.00, 0.00, 0.00, 0.00 ), 1, Quaternion( 2.00, 2.00, 2.00, 2.00 )]
+op_type = 2
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_d4n4ub57xue1a"]
+size = Vector2(980, 730)
+expression = "//SplitNode:34()
+output0 =  input0.x;
+output1 =  input0.y;
+output2 =  input0.z;
+output3 =  input0.w;
+"
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_d4n4ub540a4oa"]
+size = Vector2(980, 840)
+expression = "//CombineNode:35
+output0 = vec4( input0, input1, input2, input3 );
+output1 = vec3( input0, input1, input2 );
+output2 = vec2( input0, input1 );
+"
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_sfqpki"]
+parameter_name = "Material_02_Base_Colour"
+texture_type = 1
+color_default = 0
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_0nr6r1"]
+parameter_name = "Material_01_Base_Colour"
+texture_type = 1
+color_default = 0
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_d4n4ub6a7fmkc"]
+expanded_output_ports = [0]
+texture_type = 1
+source = 5
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_1iiqfj"]
+input_name = "uv2"
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_d4n4ub5leecto"]
+parameter_name = "Second_Material_Mask"
+texture_type = 1
+color_default = 0
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_ou1dm"]
+expanded_output_ports = [0]
+texture_type = 1
+source = 5
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_1iiqfk"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_d4n4ub5rg826m"]
+expanded_output_ports = [0]
+texture_type = 1
+source = 5
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_1iiqfl"]
+input_name = "uv2"
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_bmcqk7i"]
+default_input_values = [0, Quaternion( 0.00, 0.00, 0.00, 0.00 ), 1, Quaternion( 0.00, 0.00, 0.00, 0.00 ), 2, Quaternion( 0.00, 0.00, 0.00, 0.00 )]
+op_type = 5
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_d4n4ub5mws4mo"]
+size = Vector2(980, 1120)
+expression = "//NormalTexture:46:
+vec4 Normal46 = texture( input2, input0 );
+Normal46.xyz = UnpackNormalmap( Normal46 );
+output0 = Normal46;
+output1 = Normal46.r;
+output2 = Normal46.g;
+output3 = Normal46.b;
+output4 = Normal46.a;
+"
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_1iiqfm"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_d4n4ub5csr8nw"]
+parameter_name = "Material_01_Normal"
+texture_type = 2
+color_default = 0
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_d4n4ub5jflsmk"]
+size = Vector2(980, 1120)
+expression = "//NormalTexture:49:
+vec4 Normal49 = texture( input2, input0 );
+Normal49.xyz = UnpackNormalmap( Normal49 );
+output0 = Normal49;
+output1 = Normal49.r;
+output2 = Normal49.g;
+output3 = Normal49.b;
+output4 = Normal49.a;
+"
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_1iiqfn"]
+input_name = "uv2"
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_kd3f0g"]
+parameter_name = "Material_02_Normal"
+texture_type = 2
+color_default = 0
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_d4n4ub5tw2sjo"]
+default_input_values = [0, Quaternion( 0.00, 0.00, 0.00, 0.00 ), 1, Quaternion( 0.00, 0.00, 0.00, 0.00 ), 2, Quaternion( 0.00, 0.00, 0.00, 0.00 )]
+op_type = 5
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_d4n4ub5f1j62m"]
+size = Vector2(980, 650)
+expression = "//BranchNode:53
+if ( input0 )
+	output0 = input1;
+else
+	output0 = input2;
+"
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_vhsjsq"]
+size = Vector2(980, 650)
+expression = "//BranchNode:54
+if ( input0 )
+	output0 = input1;
+else
+	output0 = input2;
+"
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_oye8kg"]
+size = Vector2(980, 340)
+expression = "//FlipNode:55
+vec4 Flip = vec4( 1, 1, 0, 0);
+output0 = ( Flip.x * -2.0 + 1.0 ) * input0;"
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_d4n4ub6e78rcu"]
+expanded_output_ports = [0]
+texture_type = 1
+source = 5
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_1iiqfo"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_d4n4ub6f7h3ui"]
+parameter_name = "Opacity_Mask"
+texture_type = 1
+color_default = 0
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_d4n4ub56h1wc1"]
+size = Vector2(980, 650)
+expression = "//BranchNode:59
+if ( input0 )
+	output0 = input1;
+else
+	output0 = input2;
+"
+
+[sub_resource type="VisualShaderNodeVec4Constant" id="VisualShaderNodeVec4Constant_hca4g8"]
+expanded_output_ports = [0]
+constant = Quaternion(1, 1, 1, 1)
+
+[sub_resource type="VisualShaderNodeBooleanParameter" id="VisualShaderNodeBooleanParameter_bhq3qv5"]
+parameter_name = "Opacity_Mask_"
+expanded_output_ports = [0]
+default_value_enabled = true
+default_value = false
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_epo545"]
+expanded_output_ports = [0]
+texture_type = 1
+source = 5
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_1iiqfq"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_d4n4ub5sjefjw"]
+parameter_name = "EmissionTexture"
+texture_type = 1
+color_default = 0
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_evcpca"]
+parameter_name = "EmissionBlend"
+default_value_enabled = true
+default_value = 1
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_nhngvo"]
+operator = 2
+default_input_values = [0, Quaternion( 0.00, 0.00, 0.00, 0.00 ), 1, Quaternion( 2.00, 2.00, 2.00, 2.00 )]
+op_type = 2
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_d4n4ub46tyclg"]
+parameter_name = "OpacityPower"
+default_value_enabled = true
+default_value = 0
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_70tdmk"]
+size = Vector2(980, 650)
+expression = "//BranchNode:80
+if ( input0 )
+	output0 = input1;
+else
+	output0 = input2;
+"
+
+[sub_resource type="VisualShaderNodeBooleanParameter" id="VisualShaderNodeBooleanParameter_1hey4k"]
+parameter_name = "UseMat1BaseAlphaAsOpacity_"
+expanded_output_ports = [0]
+default_value_enabled = true
+default_value = false
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_8jeiws"]
+operator = 2
+default_input_values = [ 0, 0.0, 1, 2.0 ]
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_bfi7nuu"]
+operator = 2
+default_input_values = [0, Quaternion( 0.00, 0.00, 0.00, 0.00 ), 1, Quaternion( 2.00, 2.00, 2.00, 2.00 )]
+op_type = 2
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_d4n4ub6apqd6c"]
+parameter_name = "Brightness"
+default_value_enabled = true
+default_value = 1
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_ny7l6w"]
+size = Vector2(980, 650)
+expression = "//BranchNode:85
+if ( input0 )
+	output0 = input1;
+else
+	output0 = input2;
+"
+
+[sub_resource type="VisualShaderNodeBooleanParameter" id="VisualShaderNodeBooleanParameter_d4n4ub5fvml5i"]
+parameter_name = "MakeBaseAlphaOpacityNoise"
+expanded_output_ports = [0]
+default_value_enabled = true
+default_value = false
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_d4n4ub6bnjfpq"]
+size = Vector2(980, 420)
+expression = "//NoiseNode:87
+Unity_SimpleNoise_float( input0, input1, output0 );
+"
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_1iiqfr"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_d4n4ub6bux321"]
+constant = 1000
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_1b4epe"]
+operator = 2
+default_input_values = [0, Quaternion( 0.00, 0.00, 0.00, 0.00 ), 1, Quaternion( 2.00, 2.00, 2.00, 2.00 )]
+op_type = 2
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_0xg6iu"]
+parameter_name = "EmissionMore"
+default_value_enabled = true
+default_value = 1
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_10y7oi"]
+operator = 2
+default_input_values = [0, Quaternion( 0.00, 0.00, 0.00, 0.00 ), 1, Quaternion( 2.00, 2.00, 2.00, 2.00 )]
+op_type = 2
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_bhn2deu"]
+parameter_name = "SecondaryBaseMapPower"
+default_value_enabled = true
+default_value = 1
+
+[sub_resource type="VisualShaderNodeBooleanParameter" id="VisualShaderNodeBooleanParameter_d4n4ub565ttbg"]
+parameter_name = "ChangeBaseEmissionColor_"
+expanded_output_ports = [0]
+default_value_enabled = true
+default_value = false
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_gx85ne"]
+size = Vector2(980, 650)
+expression = "//BranchNode:95
+if ( input0 )
+	output0 = input1;
+else
+	output0 = input2;
+"
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_ua6d8c"]
+operator = 2
+default_input_values = [0, Quaternion( 0.00, 0.00, 0.00, 0.00 ), 1, Quaternion( 2.00, 2.00, 2.00, 2.00 )]
+op_type = 2
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_d4n4ub5sv3sr1"]
+parameter_name = "BaseEmissionColor"
+expanded_output_ports = [0]
+default_value_enabled = true
+default_value = Color(0,0.6332359,1,1)
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_bhth2fi"]
+operator = 0
+default_input_values = [0, Quaternion( 0.00, 0.00, 0.00, 0.00 ), 1, Quaternion( 0.00, 0.00, 0.00, 0.00 )]
+op_type = 2
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_d4n4ub51k1o3y"]
+parameter_name = "FinalSaturation"
+default_value_enabled = true
+default_value = 1
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_uilwf7"]
+size = Vector2(980, 470)
+expression = "//SaturationNode:100
+float luma = dot( input0, vec3(0.2126729, 0.7151522, 0.0721750));
+output0 = vec3(luma,luma,luma) + vec3(input1,input1,input1) * ( input0 - vec3(luma,luma,luma) );
+"
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_d4n4ub6d0f7lc"]
+size = Vector2(980, 870)
+expression = "//GradientNoiseNode:101
+vec2 uv = input0;
+vec3 Scale = vec3(input1,input1,input1);
+            vec2 p = uv * Scale.xy;
+            vec2 ip = floor(p);
+            vec2 fp = fract(p);
+            float d00 = dot(Unity_GradientNoise_Deterministic_Dir_float(ip), fp);
+            float d01 = dot(Unity_GradientNoise_Deterministic_Dir_float(ip + vec2(0.0, 1.0)), fp - vec2(0.0, 1.0));
+            float d10 = dot(Unity_GradientNoise_Deterministic_Dir_float(ip + vec2(1.0, 0.0)), fp - vec2(1.0, 0.0));
+            float d11 = dot(Unity_GradientNoise_Deterministic_Dir_float(ip + vec2(1.0, 1.0)), fp - vec2(1.0, 1.0));
+            fp = fp * fp * fp * (fp * (fp * 6.0 - 15.0) + 10.0);
+            output0 = mix(mix(d00, d01, fp.y), mix(d10, d11, fp.y), fp.x) + 0.5;"
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_d4n4ub5mjxibw"]
+operator = 0
+default_input_values = [ 0, 0.0, 1, 0.0 ]
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_d4n4ub6bux322"]
+constant = -0.5
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_bmj54fe"]
+operator = 2
+default_input_values = [ 0, 0.0, 1, 2.0 ]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_d4n4ub6f54i8o"]
+input_name = "time"
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_wbb5om"]
+size = Vector2(980, 500)
+expression = "//TilingAndOffsetNode:106
+output0 = input0 * input1 + input2;
+"
+
+[sub_resource type="VisualShaderNodeVec2Constant" id="VisualShaderNodeVec2Constant_d4n4ub53esekq"]
+expanded_output_ports = [0]
+constant = Vector2(1, 1)
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_d4n4ub5lxu0l5"]
+operator = 2
+default_input_values = [ 0, 0.0, 1, 2.0 ]
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_d4n4ub6fevbiy"]
+size = Vector2(980, 260)
+expression = "//PositionNode World:109
+output0 = ( vec4( VERTEX, 1.0) * MODEL_MATRIX ).xyz;
+"
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_d4n4ub5umxmis"]
+size = Vector2(980, 730)
+expression = "//SplitNode:110()
+output0 =  input0.x;
+output1 =  input0.y;
+output2 =  input0.z;
+output3 =  input0.w;
+"
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_d4n4ub51gg3ry"]
+size = Vector2(980, 840)
+expression = "//CombineNode:111
+output0 = vec4( input0, input1, input2, input3 );
+output1 = vec3( input0, input1, input2 );
+output2 = vec2( input0, input1 );
+"
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_d4n4ub6bux324"]
+constant = 0
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_d4n4ub6bux325"]
+constant = 0
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_d4n4ub48x7o17"]
+size = Vector2(980, 260)
+expression = "//PositionNode World:114
+output0 = ( vec4( VERTEX, 1.0) * MODEL_MATRIX ).xyz;
+"
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_bcoagxo"]
+size = Vector2(980, 730)
+expression = "//SplitNode:115()
+output0 =  input0.x;
+output1 =  input0.y;
+output2 =  input0.z;
+output3 =  input0.w;
+"
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_tsp3g3"]
+size = Vector2(980, 840)
+expression = "//CombineNode:116
+output0 = vec4( input0, input1, input2, input3 );
+output1 = vec3( input0, input1, input2 );
+output2 = vec2( input0, input1 );
+"
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_d4n4ub6bux326"]
+constant = 0
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_d4n4ub5nfoibe"]
+operator = 0
+default_input_values = [ 0, 0.0, 1, 0.0 ]
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_d4n4ub5ku5dnk"]
+size = Vector2(980, 390)
+expression = "//Transform World -> Object:119
+mat4 InvModelMatrix = inverse(MODEL_MATRIX);
+output0 = ( vec4(input0, 1.0) * InvModelMatrix ).xyz;
+"
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_d4n4ub5gwa613"]
+port_type = 0
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_d4n4ub5smfs17"]
+parameter_name = "WindSpeed_VS"
+default_value_enabled = true
+default_value = 0
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_bh1rqmy"]
+parameter_name = "WindDensity_VS"
+default_value_enabled = true
+default_value = 5
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_d4n4ub5p2i86c"]
+parameter_name = "WindStrength_VS"
+default_value_enabled = true
+default_value = 1
+
+[sub_resource type="VisualShaderNodeGlobalExpression" id="VisualShaderNodeGlobalExpression_d4n4ub5je680l"]
+size = Vector2(940, 380)
+expression = "//Exported with UnityToGodot 1.03 Get it from https://relativegames.gumroad.com/l/unitytogodot
+
+float saturate(float val)
+{
+    return clamp( val, 0.0, 1.0 );
+}
+vec2 saturate2(vec2 val)
+{
+    return clamp( val, 0.0, 1.0 );
+}
+vec3 saturate3(vec3 val)
+{
+    return clamp( val, 0.0, 1.0 );
+}
+void Unity_Hue(vec3 In, float pOffset, bool Normalized, out vec3 Out)
+{
+    // RGB to HSV
+    vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
+    vec4 P = mix(vec4(In.bg, K.wz), vec4(In.gb, K.xy), step(In.b, In.g));
+    vec4 Q = mix(vec4(P.xyw, In.r), vec4(In.r, P.yzx), step(P.x, In.r));
+    float D = Q.x - min(Q.w, Q.y);
+    float E2 = 1e-10;
+    float V = (D == 0.0) ? Q.x : (Q.x + E2);
+    vec3 hsv = vec3(abs(Q.z + (Q.w - Q.y)/(6.0 * D + E2)), D / (Q.x + E2), V);
+
+    float hue = hsv.x + pOffset / 360.0;
+    if ( Normalized )
+        hue = hsv.x + pOffset;
+
+    float temp = (hue > 1.0)
+                ? hue - 1.0
+                : hue;
+    hsv.x = (hue < 0.0)
+            ? hue + 1.0
+            : temp;
+
+    // HSV to RGB
+    vec4 K2 = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);
+    vec3 P2 = abs(fract(hsv.xxx + K2.xyz) * 6.0 - K2.www);
+    Out = hsv.z * mix(K2.xxx, saturate3(P2 - K2.xxx), hsv.y);
+}
+void Unity_Remap_float(float In, vec2 InMinMax, vec2 OutMinMax, out float Out)
+{
+    Out = OutMinMax.x + (In - InMinMax.x) * (OutMinMax.y - OutMinMax.x) / (InMinMax.y - InMinMax.x);
+}
+float Unity_SimpleNoise_RandomValue_float (vec2 uv)
+{
+    float angle = dot(uv, vec2(12.9898, 78.233));
+    //#if defined(SHADER_API_MOBILE) && (defined(SHADER_API_GLES) || defined(SHADER_API_GLES3) || defined(SHADER_API_VULKAN))
+        // 'sin()' has bad precision on Mali GPUs for inputs > 10000
+        //angle = mod(angle, 2.0 * PI); // Avoid large inputs to sin()
+    //#endif
+    return fract(sin(angle)*43758.5453);
+}
+        
+float Unity_SimpleNnoise_Interpolate_float (float a, float b, float t)
+{
+    return (1.0-t)*a + (t*b);
+}
+        
+        
+float Unity_SimpleNoise_ValueNoise_float (vec2 uv)
+{
+    vec2 i = floor(uv);
+    vec2 f = fract(uv);
+    f = f * f * (3.0 - 2.0 * f);
+        
+    uv = abs(fract(uv) - 0.5);
+    vec2 c0 = i + vec2(0.0, 0.0);
+    vec2 c1 = i + vec2(1.0, 0.0);
+    vec2 c2 = i + vec2(0.0, 1.0);
+    vec2 c3 = i + vec2(1.0, 1.0);
+    float r0 = Unity_SimpleNoise_RandomValue_float(c0);
+    float r1 = Unity_SimpleNoise_RandomValue_float(c1);
+    float r2 = Unity_SimpleNoise_RandomValue_float(c2);
+    float r3 = Unity_SimpleNoise_RandomValue_float(c3);
+        
+    float bottomOfGrid = Unity_SimpleNnoise_Interpolate_float(r0, r1, f.x);
+    float topOfGrid = Unity_SimpleNnoise_Interpolate_float(r2, r3, f.x);
+    float t = Unity_SimpleNnoise_Interpolate_float(bottomOfGrid, topOfGrid, f.y);
+    return t;
+}
+void Unity_SimpleNoise_float(vec2 pUV, float pScale, out float Out)
+{
+    float t = 0.0;
+        
+    float freq = pow(2.0, float(0));
+    float amp = pow(0.5, float(3-0));
+    t += Unity_SimpleNoise_ValueNoise_float(vec2(pUV.x*pScale/freq, pUV.y*pScale/freq))*amp;
+        
+    freq = pow(2.0, float(1));
+    amp = pow(0.5, float(3-1));
+    t += Unity_SimpleNoise_ValueNoise_float(vec2(pUV.x*pScale/freq, pUV.y*pScale/freq))*amp;
+        
+    freq = pow(2.0, float(2));
+    amp = pow(0.5, float(3-2));
+    t += Unity_SimpleNoise_ValueNoise_float(vec2(pUV.x*pScale/freq, pUV.y*pScale/freq))*amp;
+        
+    Out = t;
+}
+void Unity_Blend_Burn_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out =  vec4(1,1,1,1) - (vec4(1,1,1,1) - pBlend)/pBase;
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Darken_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = min(pBlend, pBase);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Difference_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = abs(pBlend - pBase);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Dodge_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = pBase / (vec4(1,1,1,1) - pBlend);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Divide_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = pBase / (pBlend + 0.000000000001);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Exclusion_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = pBlend + pBase - (vec4(2.0,2.0,2.0,2.0) * pBlend * pBase);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_HardLight_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    vec4 result1 = vec4(1,1,1,1) - vec4(2.0,2.0,2.0,2.0) * (vec4(1,1,1,1) - pBase) * (vec4(1,1,1,1) - pBlend);
+    vec4 result2 = vec4(2.0,2.0,2.0,2.0) * pBase * pBlend;
+    vec4 zeroOrOne = step(pBlend, vec4(0.5,0.5,0.5,0.5));
+    Out = result2 * zeroOrOne + ( vec4(1,1,1,1) - zeroOrOne) * result1;
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_HardMix_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = step( vec4(1,1,1,1) - pBase, pBlend);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Lighten_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = max(pBlend, pBase);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_LinearBurn_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = pBase + pBlend - vec4(1,1,1,1);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_LinearDodge_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = pBase + pBlend;
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_LinearLight_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    //Out = pBlend < vec4(0.5,0.5,0.5,0.5) ? max(pBase + (vec4(2,2,2,2) * pBlend) - vec4(1,1,1,1), vec4(0,0,0,0)) : min(pBase + vec4(2,2,2,2) * (pBlend - vec4(0.5,0.5,0.5,0.5)), vec4(1,1,1,1));
+    Out.x = pBlend.x < 0.5 ? max(pBase.x + (2.0 * pBlend.x) - 1.0, 0.0) : min(pBase.x + 2.0 * (pBlend.x - 0.5), 1.0);
+    Out.y = pBlend.y < 0.5 ? max(pBase.y + (2.0 * pBlend.y) - 1.0, 0.0) : min(pBase.y + 2.0 * (pBlend.y - 0.5), 1.0);
+    Out.z = pBlend.z < 0.5 ? max(pBase.z + (2.0 * pBlend.z) - 1.0, 0.0) : min(pBase.z + 2.0 * (pBlend.z - 0.5), 1.0);
+    Out.w = pBlend.w < 0.5 ? max(pBase.w + (2.0 * pBlend.w) - 1.0, 0.0) : min(pBase.w + 2.0 * (pBlend.w - 0.5), 1.0);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_LinearLightAddSub_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = pBlend + vec4(2.0,2.0,2.0,2.0) * pBase - vec4(1,1,1,1);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Multiply_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = pBase * pBlend;
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Negation_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = vec4(1,1,1,1) - abs(vec4(1,1,1,1) - pBlend - pBase);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Overlay_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    vec4 result1 = vec4(1,1,1,1) - vec4(2.0,2.0,2.0,2.0) * (vec4(1,1,1,1) - pBase) * (vec4(1,1,1,1) - pBlend);
+    vec4 result2 = vec4(2.0,2.0,2.0,2.0) * pBase * pBlend;
+    vec4 zeroOrOne = step(pBase, vec4(0.5,0.5,0.5,0.5));
+    Out = result2 * zeroOrOne + ( vec4(1,1,1,1) - zeroOrOne) * result1;
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_PinLight_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    vec4 check = step( vec4(0.5,0.5,0.5,0.5), pBlend);
+    vec4 result1 = check * max(vec4(2.0,2.0,2.0,2.0) * (pBase - vec4(0.5,0.5,0.5,0.5)), pBlend);
+    Out = result1 + (vec4(1,1,1,1) - check) * min(vec4(2.0,2.0,2.0,2.0) * pBase, pBlend);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Screen_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = vec4(1,1,1,1) - (vec4(1,1,1,1) - pBlend) * (vec4(1,1,1,1) - pBase);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_SoftLight_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    vec4 result1 = vec4(2.0,2.0,2.0,2.0) * pBase * pBlend + pBase * pBase * (vec4(1,1,1,1) - vec4(2.0,2.0,2.0,2.0) * pBlend);
+    vec4 result2 = sqrt(pBase) * (vec4(2.0,2.0,2.0,2.0) * pBlend - vec4(1,1,1,1)) + vec4(2.0,2.0,2.0,2.0) * pBase * (vec4(1,1,1,1) - pBlend);
+    vec4 zeroOrOne = step( vec4(0.5,0.5,0.5,0.5), pBlend);
+    Out = result2 * zeroOrOne + ( vec4(1,1,1,1) - zeroOrOne) * result1;
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Subtract_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = pBase - pBlend;
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_VividLight_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    vec4 result1 = vec4(1,1,1,1) - (vec4(1,1,1,1) - pBlend) / (vec4(2.0,2.0,2.0,2.0) * pBase);
+    vec4 result2 = pBlend / (vec4(2.0,2.0,2.0,2.0) * (vec4(1,1,1,1) - pBase));
+    vec4 zeroOrOne = step( vec4(0.5,0.5,0.5,0.5), pBase);
+    Out = result2 * zeroOrOne + (vec4(1,1,1,1) - zeroOrOne) * result1;
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Overwrite_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = mix(pBase, pBlend, pOpacity);
+}
+void Unity_Rotate_About_Axis_Degrees_float(vec3 In, vec3 Axis, float pRotation, out vec3 Out)
+{    
+    float s = sin(pRotation);
+    float c = cos(pRotation);
+    float one_minus_c = 1.0 - c;
+        
+    Axis = normalize(Axis);
+        
+    mat3 rot_mat = mat3( vec3( one_minus_c * Axis.x * Axis.x + c,            one_minus_c * Axis.x * Axis.y - Axis.z * s,     one_minus_c * Axis.z * Axis.x + Axis.y * s ),
+                        vec3( one_minus_c * Axis.x * Axis.y + Axis.z * s,   one_minus_c * Axis.y * Axis.y + c,              one_minus_c * Axis.y * Axis.z - Axis.x * s ),
+                        vec3( one_minus_c * Axis.z * Axis.x - Axis.y * s,   one_minus_c * Axis.y * Axis.z + Axis.x * s,     one_minus_c * Axis.z * Axis.z + c )
+                            );
+        
+    Out = In * rot_mat;
+}
+void Unity_Rotate_Radians_float(vec2 pUV, vec2 Center, float pRotation, out vec2 Out)
+{
+    //rotation matrix
+    pUV -= Center;
+    float s = sin(pRotation);
+    float c = cos(pRotation);
+        
+    //center rotation matrix
+    mat2 rMatrix = mat2( vec2(c, -s), vec2(s, c) );
+    rMatrix *= 0.5;
+    rMatrix += 0.5;
+    rMatrix = rMatrix*2.0 - 1.0;
+        
+    //multiply the UVs by the rotation matrix
+    pUV.xy = pUV.xy * rMatrix;
+    pUV += Center;
+        
+    Out = pUV;
+}
+const float FLT_MIN = 1.175494351e-38F;
+vec3 SafeNormalize(vec3 inVec)
+{
+    float dp3 = max(FLT_MIN, dot(inVec, inVec));
+    return inVec * inversesqrt(dp3);
+}
+vec3 TransformWorldToTangent(vec3 normalWS, mat3 tangentToWorld )
+{
+    bool doNormalize = true;
+    // Note matrix is in row major convention with left multiplication as it is build on the fly
+    vec3 row0 = tangentToWorld[0];
+    vec3 row1 = tangentToWorld[1];
+    vec3 row2 = tangentToWorld[2];
+
+    // these are the columns of the inverse matrix but scaled by the determinant
+    vec3 col0 = cross(row1, row2);
+    vec3 col1 = cross(row2, row0);
+    vec3 col2 = cross(row0, row1);
+
+    float determinant = dot(row0, col0);
+
+    // inverse transposed but scaled by determinant
+    // Will remove transpose part by using matrix as the first arg in the mul() below
+    // this makes it the exact inverse of what TransformTangentToWorld() does.
+    mat3 matTBN_I_T = mat3(col0, col1, col2);
+    vec3 result = normalWS * matTBN_I_T;
+    if (doNormalize)
+    {
+        float sgn = determinant < 0.0 ? (-1.0) : 1.0;
+        return SafeNormalize(sgn * result);
+    }
+    else
+        return result / determinant;
+}
+void Hash_Tchou_2_2_uint(uvec2 v, out uvec2 o)
+{
+    // ~8 alu (2 mul)
+    v.y ^= 1103515245U;
+    v.x += v.y;
+    v.x *= v.y;
+    v.x ^= v.x >> 5u;
+    v.x *= 0x27d4eb2du;
+    v.y ^= (v.x << 3u);
+    o = v;
+}
+void Hash_Tchou_2_2_float(vec2 i, out vec2 o)
+{
+    uvec2 r;
+    uvec2 v = uvec2(ivec2(round(i)));
+    Hash_Tchou_2_2_uint(v, r);
+    o.x = float(r.x >> 8u) * (1.0 / float(0x00ffffff));
+    o.y = float(r.y >> 8u) * (1.0 / float(0x00ffffff));
+}
+vec2 Unity_Voronoi_RandomVector_Deterministic_float(vec2 uv, float offset)
+{
+    Hash_Tchou_2_2_float(uv, uv);
+    return vec2(sin(uv.y * offset), cos(uv.x * offset)) * 0.5 + 0.5;
+}
+void Hash_LegacySine_2_2_float(vec2 i, out vec2 o)
+{
+    mat2 m = mat2( vec2( 15.27, 47.63), vec2( 99.41, 89.98) );
+    vec2 angles = i * m;
+
+    o = fract(sin(angles));
+}
+vec2 Unity_Voronoi_RandomVector_LegacySine_float(vec2 uv, float offset)
+{
+    Hash_LegacySine_2_2_float(uv, uv);
+    return vec2(sin(uv.y * offset), cos(uv.x * offset)) * 0.5 + 0.5;
+}
+float SafePositivePow_float( float pBase, float power)
+{
+    float FLT_EPS =  5.960464478e-8;
+    return pow(max(abs(pBase), float(FLT_EPS)), power);
+}
+struct Gradient
+{
+    int type;
+    int colorsLength;
+    int alphasLength;
+    vec4 colors[8];
+    vec2 alphas[8];
+};
+
+Gradient NewGradient(int type, int colorsLength, int alphasLength,
+    vec4 colors0, vec4 colors1, vec4 colors2, vec4 colors3, vec4 colors4, vec4 colors5, vec4 colors6, vec4 colors7,
+    vec2 alphas0, vec2 alphas1, vec2 alphas2, vec2 alphas3, vec2 alphas4, vec2 alphas5, vec2 alphas6, vec2 alphas7)
+{
+    vec4 colors[8] = { colors0, colors1, colors2, colors3, colors4, colors5, colors6, colors7 };
+	vec2 alphas[8] = { alphas0, alphas1, alphas2, alphas3, alphas4, alphas5, alphas6, alphas7 };
+    Gradient output = Gradient(    
+        type, colorsLength, alphasLength,
+        colors, alphas        
+    );
+    return output;
+}
+vec3 LinearToOklab(vec3 rgb)
+{
+    float l = 0.4122214708f * rgb.r + 0.5363325363f * rgb.g + 0.0514459929f * rgb.b;
+    float m = 0.2119034982f * rgb.r + 0.6806995451f * rgb.g + 0.1073969566f * rgb.b;
+    float s = 0.0883024619f * rgb.r + 0.2817188376f * rgb.g + 0.6299787005f * rgb.b;
+
+    float l_ = pow(l, 0.333333f);
+    float m_ = pow(m, 0.333333f);
+    float s_ = pow(s, 0.333333f);
+
+    return vec3(
+        0.2104542553f * l_ + 0.7936177850f * m_ - 0.0040720468f * s_,
+        1.9779984951f * l_ - 2.4285922050f * m_ + 0.4505937099f * s_,
+        0.0259040371f * l_ + 0.7827717662f * m_ - 0.8086757660f * s_);
+}
+
+vec3 OklabToLinear(vec3 lab)
+{
+    float l_ = lab.r + 0.3963377774f * lab.g + 0.2158037573f * lab.b;
+    float m_ = lab.r - 0.1055613458f * lab.g - 0.0638541728f * lab.b;
+    float s_ = lab.r - 0.0894841775f * lab.g - 1.2914855480f * lab.b;
+
+    float l = l_ * l_ * l_;
+    float m = m_ * m_ * m_;
+    float s = s_ * s_ * s_;
+
+    return vec3(
+         4.0767416621f * l - 3.3077115913f * m + 0.2309699292f * s,
+		-1.2684380046f * l + 2.6097574011f * m - 0.3413193965f * s,
+		-0.0041960863f * l - 0.7034186147f * m + 1.7076147010f * s);
+}
+void Hash_Tchou_2_1_uint(uvec2 v, out uint o)
+{
+    // ~6 alu (2 mul)
+    v.y ^= 1103515245U;
+    v.x += v.y;
+    v.x *= v.y;
+    v.x ^= v.x >> 5u;
+    v.x *= 0x27d4eb2du;
+    o = v.x;
+}
+void Hash_Tchou_2_1_float(vec2 i, out float o)
+{
+    uint r;
+    uvec2 v = uvec2(ivec2( round(i) ));
+    Hash_Tchou_2_1_uint(v, r);
+    o = float(r >> 8u) * (1.0 / float(0x00ffffff));
+}
+vec2 Unity_GradientNoise_Deterministic_Dir_float(vec2 p)
+{
+    float x; Hash_Tchou_2_1_float(p, x);
+    return normalize(vec2(x - floor(x + 0.5), abs(x) - 0.5));
+}
+vec3 UnpackNormalmap(vec4 packednormal)
+{
+    // This do the trick
+   //packednormal.x *= packednormal.w;
+
+    vec3 normal;
+    normal.xy = packednormal.xy * vec2( 2.0, 2.0 ) - vec2( 1.0, 1.0 );
+    normal.z = sqrt(1.0 - saturate(dot(normal.xy, normal.xy)));
+    return normalize( normal );
+}
+vec4 SampleNormalMap( sampler2D pNormalMap, vec2 puv )
+{
+    vec4 Ret = texture( pNormalMap, puv );
+    Ret.xyz = UnpackNormalmap( Ret );
+    return Ret;
+}
+float ComputeFogFactorZ0ToFar(float z, float RenderSettingsDensity)
+{
+    float start = 0.0;
+    float end = 1000.0;
+    vec4 unity_FogParams = vec4( RenderSettingsDensity / sqrt(log(2.0)),
+    RenderSettingsDensity / log(2.0),
+    -1.0/(end-start),
+    end/(end-start)
+    );
+
+    #if 1//defined(FOG_LINEAR)
+    // factor = (end-z)/(end-start) = z * (-1/(end-start)) + (end/(end-start))
+    float fogFactor = saturate(z * unity_FogParams.z + unity_FogParams.w);
+    return float(fogFactor);
+    #elif defined(FOG_EXP) || defined(FOG_EXP2)
+    // factor = exp(-(density*z)^2)
+    // -density * z computed at vertex
+    return float(unity_FogParams.x * z);
+    #else
+        return float(0.0);
+    #endif
+}
+float ComputeFogIntensity(float fogFactor)
+{
+    float fogIntensity = 0.0;
+    #if defined(FOG_LINEAR) || defined(FOG_EXP) || defined(FOG_EXP2)
+        #if defined(FOG_EXP)
+            // factor = exp(-density*z)
+            // fogFactor = density*z compute at vertex
+            fogIntensity = saturate(exp2(-fogFactor));
+        #elif defined(FOG_EXP2)
+            // factor = exp(-(density*z)^2)
+            // fogFactor = density*z compute at vertex
+            fogIntensity = saturate(exp2(-fogFactor * fogFactor));
+        #else//if defined(FOG_LINEAR)
+            fogIntensity = fogFactor;
+        #endif
+    #endif
+    return fogIntensity;
+}
+vec4 TransformWorldToShadowCoord(vec3 WorldPos)
+{
+	return vec4(0,0,0,0);
+}
+struct Light
+{
+    vec3 direction;
+    vec3 color;
+    float distanceAttenuation;
+    float shadowAttenuation;
+};
+Light GetMainLight(vec4 shadowCoord)
+{
+    Light MainLight;
+    MainLight.direction = vec3(0,-1,0);
+    MainLight.color = vec3(1,1,1);
+    MainLight.distanceAttenuation = 1.0f;
+    MainLight.shadowAttenuation = 1.0f;
+    return MainLight;
+}
+vec3 SHEvalLinearL0L1(vec3 N, vec4 shAr, vec4 shAg, vec4 shAb)
+{
+    vec4 vA = vec4(N, 1.0);
+
+    vec3 x1;
+    // Linear (L1) + constant (L0) polynomial terms
+    x1.r = dot(shAr, vA);
+    x1.g = dot(shAg, vA);
+    x1.b = dot(shAb, vA);
+
+    return x1;
+}
+vec3 SHEvalLinearL2(vec3 N, vec4 shBr, vec4 shBg, vec4 shBb, vec4 shC)
+{
+    vec3 x2;
+    // 4 of the quadratic (L2) polynomials
+    vec4 vB = N.xyzz * N.yzzx;
+    x2.r = dot(shBr, vB);
+    x2.g = dot(shBg, vB);
+    x2.b = dot(shBb, vB);
+
+    // Final (5th) quadratic (L2) polynomial
+    float vC = N.x * N.x - N.y * N.y;
+    vec3 x3 = shC.rgb * vC;
+
+    return x2 + x3;
+}
+vec3 SampleSH9(vec4 SHCoefficients[7], vec3 N)
+{
+    vec4 shAr = SHCoefficients[0];
+    vec4 shAg = SHCoefficients[1];
+    vec4 shAb = SHCoefficients[2];
+    vec4 shBr = SHCoefficients[3];
+    vec4 shBg = SHCoefficients[4];
+    vec4 shBb = SHCoefficients[5];
+    vec4 shCr = SHCoefficients[6];
+
+    // Linear + constant polynomial terms
+    vec3 res = SHEvalLinearL0L1(N, shAr, shAg, shAb);
+
+    // Quadratic polynomials
+    res += SHEvalLinearL2(N, shBr, shBg, shBb, shCr);
+
+#ifdef UNITY_COLORSPACE_GAMMA
+    res = LinearToSRGB(res);
+#endif
+
+    return res;
+}
+"
+
+[sub_resource type="VisualShaderNodeVectorFunc" id="VisualShaderNodeVectorFunc_d4n4ub5x3adn3"]
+op_type = 1
+function = 0
+
+[sub_resource type="VisualShaderNodeMultiplyAdd" id="VisualShaderNodeMultiplyAdd_d4n4ub5gn2xbj"]
+default_input_values = [0, Vector3(0, 0, 0), 1, Vector3(0.5, 0.5, 0.5), 2, Vector3(0.5, 0.5, 0.5)]
+op_type = 2
+
+[sub_resource type="VisualShaderNodeClamp" id="VisualShaderNodeClamp_d4n4ub5wrdjxg"]
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_d4n4ub5s0wiio"]
+function = 31
+
+[sub_resource type="VisualShaderNodeClamp" id="VisualShaderNodeClamp_d4n4ub5wrdjxi"]
+default_input_values = [0, Vector3(0, 0, 0), 1, Vector3(0, 0, 0), 2, Vector3(100000, 100000, 100000)]
+op_type = 4
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_d4n4ub54ne85i"]
+default_input_values = [0, Quaternion(0, 0, 0, 0), 1, Quaternion(100000, 100000, 100000, 100000)]
+op_type = 2
+operator = 2
+
+[resource]
+modes/blend = 0
+modes/cull = 0
+flags/depth_prepass_alpha = true
+flags/depth_test_disabled = false
+nodes/fragment/0/position = Vector2( 0, 0 )
+nodes/vertex/0/position   = Vector2( 0, 0 )
+nodes/fragment/2/node = SubResource("VisualShaderNodeMix_ty1q4y")
+nodes/fragment/2/position = Vector2(864, 1892)
+nodes/fragment/3/node = SubResource("VisualShaderNodeFloatParameter_d4n4ub5kkrjh5")
+nodes/fragment/3/position = Vector2(708, 1678)
+nodes/fragment/4/node = SubResource("VisualShaderNodeFloatParameter_ccf5ge")
+nodes/fragment/4/position = Vector2(-372, 3478)
+nodes/fragment/5/node = SubResource("VisualShaderNodeFloatParameter_55jwg7")
+nodes/fragment/5/position = Vector2(-391, 3586)
+nodes/fragment/6/node = SubResource("VisualShaderNodeExpression_d4n4ub48i5vtc")
+nodes/fragment/6/position = Vector2(1370, 3320)
+nodes/fragment/6/size = Vector2(980, 420)
+nodes/fragment/6/input_ports = "0,4,input0;1,0,input1;"
+nodes/fragment/6/output_ports = "0,4,output0;"
+nodes/fragment/6/expression = "//NormalStrengthNode:6
+output0 = vec3( input0.rg * input1, mix(1.0, input0.b, saturate(input1)));
+"
+nodes/fragment/7/node = SubResource("VisualShaderNodeFloatParameter_m7nyl5")
+nodes/fragment/7/position = Vector2(-398, 3535)
+nodes/fragment/8/node = SubResource("VisualShaderNodeExpression_d4n4ub50kp3si")
+nodes/fragment/8/position = Vector2(928, 2643)
+nodes/fragment/8/size = Vector2(980, 210)
+nodes/fragment/8/input_ports = ""
+nodes/fragment/8/output_ports = "0,6,output0;"
+nodes/fragment/8/expression = "//BooleanNode:8
+output0 = true;"
+nodes/fragment/9/node = SubResource("VisualShaderNodeExpression_d4n4ub45d3nr1")
+nodes/fragment/9/position = Vector2(211, 3292)
+nodes/fragment/9/size = Vector2(980, 840)
+nodes/fragment/9/input_ports = "0,0,input0;1,0,input1;2,0,input2;3,0,input3;"
+nodes/fragment/9/output_ports = "0,5,output0;1,4,output1;2,3,output2;"
+nodes/fragment/9/expression = "//CombineNode:9
+output0 = vec4( input0, input1, input2, input3 );
+output1 = vec3( input0, input1, input2 );
+output2 = vec2( input0, input1 );
+"
+nodes/fragment/10/node = SubResource("VisualShaderNodeFloatConstant_d4n4ub6bux32n")
+nodes/fragment/10/position = Vector2(-388, 3532)
+nodes/fragment/11/node = SubResource("VisualShaderNodeFloatOp_bftdax7")
+nodes/fragment/11/position = Vector2(201, 2932)
+nodes/fragment/12/node = SubResource("VisualShaderNodeFloatOp_8bxypw")
+nodes/fragment/12/position = Vector2(200, 2781)
+nodes/fragment/13/node = SubResource("VisualShaderNodeExpression_d4n4ub5wft5rm")
+nodes/fragment/13/position = Vector2(453, 2827)
+nodes/fragment/13/size = Vector2(980, 840)
+nodes/fragment/13/input_ports = "0,0,input0;1,0,input1;2,0,input2;3,0,input3;"
+nodes/fragment/13/output_ports = "0,5,output0;1,4,output1;2,3,output2;"
+nodes/fragment/13/expression = "//CombineNode:13
+output0 = vec4( input0, input1, input2, input3 );
+output1 = vec3( input0, input1, input2 );
+output2 = vec2( input0, input1 );
+"
+nodes/fragment/14/node = SubResource("VisualShaderNodeFloatConstant_d4n4ub6bux32o")
+nodes/fragment/14/position = Vector2(-146, 3067)
+nodes/fragment/15/node = SubResource("VisualShaderNodeFloatOp_d4n4ub6h5wpx1")
+nodes/fragment/15/position = Vector2(204, 3079)
+nodes/fragment/16/node = SubResource("VisualShaderNodeExpression_d4n4ub5hl5007")
+nodes/fragment/16/position = Vector2(1074, 2816)
+nodes/fragment/16/size = Vector2(980, 650)
+nodes/fragment/16/input_ports = "0,6,input0;1,5,input1;2,5,input2;"
+nodes/fragment/16/output_ports = "0,5,output0;"
+nodes/fragment/16/expression = "//BranchNode:16
+if ( input0 )
+	output0 = input1;
+else
+	output0 = input2;
+"
+nodes/fragment/17/node = SubResource("VisualShaderNodeExpression_d4n4ub58np70e")
+nodes/fragment/17/position = Vector2(-542, 2857)
+nodes/fragment/17/size = Vector2(980, 730)
+nodes/fragment/17/input_ports = "0,5,input0;"
+nodes/fragment/17/output_ports = "0,0,output0;1,0,output1;2,0,output2;3,0,output3;"
+nodes/fragment/17/expression = "//SplitNode:17()
+output0 =  input0.x;
+output1 =  input0.y;
+output2 =  input0.z;
+output3 =  input0.w;
+"
+nodes/fragment/18/node = SubResource("VisualShaderNodeExpression_bfcvy6y")
+nodes/fragment/18/position = Vector2(-325, 2904)
+nodes/fragment/18/size = Vector2(980, 340)
+nodes/fragment/18/input_ports = "0,0,input0;"
+nodes/fragment/18/output_ports = "0,0,output0;"
+nodes/fragment/18/expression = "//InvertColorsNode:18
+vec4 InvertColors = vec4( 1, 0, 0, 0);
+output0 = abs(InvertColors.x - input0 );"
+nodes/fragment/19/node = SubResource("VisualShaderNodeExpression_ig0xb5")
+nodes/fragment/19/position = Vector2(-865, 2858)
+nodes/fragment/19/size = Vector2(980, 650)
+nodes/fragment/19/input_ports = "0,6,input0;1,5,input1;2,5,input2;"
+nodes/fragment/19/output_ports = "0,5,output0;"
+nodes/fragment/19/expression = "//BranchNode:19
+if ( input0 )
+	output0 = input1;
+else
+	output0 = input2;
+"
+nodes/fragment/20/node = SubResource("VisualShaderNodeTexture2DParameter_d4n4ub46qww25")
+nodes/fragment/20/position = Vector2(-2145, 3223)
+nodes/fragment/21/node = SubResource("VisualShaderNodeTexture2DParameter_8pghc3")
+nodes/fragment/21/position = Vector2(-2158, 2676)
+nodes/fragment/22/node = SubResource("VisualShaderNodeTexture_d4n4ub5qxnae7")
+nodes/fragment/22/position = Vector2(-1813, 2632)
+nodes/fragment/23/node = SubResource("VisualShaderNodeInput_1iiqfh")
+nodes/fragment/23/position = Vector2(-2413, 2872)
+nodes/fragment/24/node = SubResource("VisualShaderNodeMix_d4n4ub5aevvss")
+nodes/fragment/24/position = Vector2(-1318, 2889)
+nodes/fragment/25/node = SubResource("VisualShaderNodeTexture_d4n4ub5ngfxe3")
+nodes/fragment/25/position = Vector2(-1813, 3186)
+nodes/fragment/26/node = SubResource("VisualShaderNodeInput_1iiqfi")
+nodes/fragment/26/position = Vector2(-2413, 3426)
+nodes/fragment/27/node = SubResource("VisualShaderNodeColorParameter_e50o13")
+nodes/fragment/27/position = Vector2(187, 2380)
+nodes/fragment/28/node = SubResource("VisualShaderNodeVectorOp_nbcr7s")
+nodes/fragment/28/position = Vector2(423, 2283)
+nodes/fragment/29/node = SubResource("VisualShaderNodeBooleanParameter_80tbii")
+nodes/fragment/29/position = Vector2(-895, 2799)
+nodes/fragment/30/node = SubResource("VisualShaderNodeFloatParameter_esbbsy")
+nodes/fragment/30/position = Vector2(196, 2439)
+nodes/fragment/31/node = SubResource("VisualShaderNodeExpression_blubbga")
+nodes/fragment/31/position = Vector2(1459, 2642)
+nodes/fragment/31/size = Vector2(980, 730)
+nodes/fragment/31/input_ports = "0,5,input0;"
+nodes/fragment/31/output_ports = "0,0,output0;1,0,output1;2,0,output2;3,0,output3;"
+nodes/fragment/31/expression = "//SplitNode:31()
+output0 =  input0.x;
+output1 =  input0.y;
+output2 =  input0.z;
+output3 =  input0.w;
+"
+nodes/fragment/32/node = SubResource("VisualShaderNodeColorParameter_e6pjho")
+nodes/fragment/32/position = Vector2(-1471, -435)
+nodes/fragment/33/node = SubResource("VisualShaderNodeVectorOp_guue3")
+nodes/fragment/33/position = Vector2(-985, -318)
+nodes/fragment/34/node = SubResource("VisualShaderNodeExpression_d4n4ub57xue1a")
+nodes/fragment/34/position = Vector2(92, 1203)
+nodes/fragment/34/size = Vector2(980, 730)
+nodes/fragment/34/input_ports = "0,5,input0;"
+nodes/fragment/34/output_ports = "0,0,output0;1,0,output1;2,0,output2;3,0,output3;"
+nodes/fragment/34/expression = "//SplitNode:34()
+output0 =  input0.x;
+output1 =  input0.y;
+output2 =  input0.z;
+output3 =  input0.w;
+"
+nodes/fragment/35/node = SubResource("VisualShaderNodeExpression_d4n4ub540a4oa")
+nodes/fragment/35/position = Vector2(524, 1182)
+nodes/fragment/35/size = Vector2(980, 840)
+nodes/fragment/35/input_ports = "0,0,input0;1,0,input1;2,0,input2;3,0,input3;"
+nodes/fragment/35/output_ports = "0,5,output0;1,4,output1;2,3,output2;"
+nodes/fragment/35/expression = "//CombineNode:35
+output0 = vec4( input0, input1, input2, input3 );
+output1 = vec3( input0, input1, input2 );
+output2 = vec2( input0, input1 );
+"
+nodes/fragment/36/node = SubResource("VisualShaderNodeTexture2DParameter_sfqpki")
+nodes/fragment/36/position = Vector2(-1508, 412)
+nodes/fragment/37/node = SubResource("VisualShaderNodeTexture2DParameter_0nr6r1")
+nodes/fragment/37/position = Vector2(-1770, -156)
+nodes/fragment/38/node = SubResource("VisualShaderNodeTexture_d4n4ub6a7fmkc")
+nodes/fragment/38/position = Vector2(-2780, 260)
+nodes/fragment/39/node = SubResource("VisualShaderNodeInput_1iiqfj")
+nodes/fragment/39/position = Vector2(-3380, 500)
+nodes/fragment/40/node = SubResource("VisualShaderNodeTexture2DParameter_d4n4ub5leecto")
+nodes/fragment/40/position = Vector2(-3118, 297)
+nodes/fragment/41/node = SubResource("VisualShaderNodeTexture_ou1dm")
+nodes/fragment/41/position = Vector2(-1460, -156)
+nodes/fragment/42/node = SubResource("VisualShaderNodeInput_1iiqfk")
+nodes/fragment/42/position = Vector2(-2060, 84)
+nodes/fragment/43/node = SubResource("VisualShaderNodeTexture_d4n4ub5rg826m")
+nodes/fragment/43/position = Vector2(-1197, 385)
+nodes/fragment/44/node = SubResource("VisualShaderNodeInput_1iiqfl")
+nodes/fragment/44/position = Vector2(-1797, 625)
+nodes/fragment/45/node = SubResource("VisualShaderNodeMix_bmcqk7i")
+nodes/fragment/45/position = Vector2(-339, 88)
+nodes/fragment/46/node = SubResource("VisualShaderNodeExpression_d4n4ub5mws4mo")
+nodes/fragment/46/position = Vector2(-1012, 930)
+nodes/fragment/46/size = Vector2(980, 1120)
+nodes/fragment/46/input_ports = "0,3,input0;1,0,input1;2,8,input2;"
+nodes/fragment/46/output_ports = "0,5,output0;1,0,output1;2,0,output2;3,0,output3;4,0,output4;"
+nodes/fragment/46/expression = "//NormalTexture:46:
+vec4 Normal46 = texture( input2, input0 );
+Normal46.xyz = UnpackNormalmap( Normal46 );
+output0 = Normal46;
+output1 = Normal46.r;
+output2 = Normal46.g;
+output3 = Normal46.b;
+output4 = Normal46.a;
+"
+nodes/fragment/47/node = SubResource("VisualShaderNodeInput_1iiqfm")
+nodes/fragment/47/position = Vector2(-1612, 1170)
+nodes/fragment/48/node = SubResource("VisualShaderNodeTexture2DParameter_d4n4ub5csr8nw")
+nodes/fragment/48/position = Vector2(-1640, 1281)
+nodes/fragment/49/node = SubResource("VisualShaderNodeExpression_d4n4ub5jflsmk")
+nodes/fragment/49/position = Vector2(-1183, 1790)
+nodes/fragment/49/size = Vector2(980, 1120)
+nodes/fragment/49/input_ports = "0,3,input0;1,0,input1;2,8,input2;"
+nodes/fragment/49/output_ports = "0,5,output0;1,0,output1;2,0,output2;3,0,output3;4,0,output4;"
+nodes/fragment/49/expression = "//NormalTexture:49:
+vec4 Normal49 = texture( input2, input0 );
+Normal49.xyz = UnpackNormalmap( Normal49 );
+output0 = Normal49;
+output1 = Normal49.r;
+output2 = Normal49.g;
+output3 = Normal49.b;
+output4 = Normal49.a;
+"
+nodes/fragment/50/node = SubResource("VisualShaderNodeInput_1iiqfn")
+nodes/fragment/50/position = Vector2(-1783, 2030)
+nodes/fragment/51/node = SubResource("VisualShaderNodeTexture2DParameter_kd3f0g")
+nodes/fragment/51/position = Vector2(-1543, 1830)
+nodes/fragment/52/node = SubResource("VisualShaderNodeMix_d4n4ub5tw2sjo")
+nodes/fragment/52/position = Vector2(-744, 1666)
+nodes/fragment/53/node = SubResource("VisualShaderNodeExpression_d4n4ub5f1j62m")
+nodes/fragment/53/position = Vector2(-194, 1549)
+nodes/fragment/53/size = Vector2(980, 650)
+nodes/fragment/53/input_ports = "0,6,input0;1,5,input1;2,5,input2;"
+nodes/fragment/53/output_ports = "0,5,output0;"
+nodes/fragment/53/expression = "//BranchNode:53
+if ( input0 )
+	output0 = input1;
+else
+	output0 = input2;
+"
+nodes/fragment/54/node = SubResource("VisualShaderNodeExpression_vhsjsq")
+nodes/fragment/54/position = Vector2(46, -100)
+nodes/fragment/54/size = Vector2(980, 650)
+nodes/fragment/54/input_ports = "0,6,input0;1,5,input1;2,5,input2;"
+nodes/fragment/54/output_ports = "0,5,output0;"
+nodes/fragment/54/expression = "//BranchNode:54
+if ( input0 )
+	output0 = input1;
+else
+	output0 = input2;
+"
+nodes/fragment/55/node = SubResource("VisualShaderNodeExpression_oye8kg")
+nodes/fragment/55/position = Vector2(247, 1396)
+nodes/fragment/55/size = Vector2(980, 340)
+nodes/fragment/55/input_ports = "0,0,input0;"
+nodes/fragment/55/output_ports = "0,0,output0;"
+nodes/fragment/55/expression = "//FlipNode:55
+vec4 Flip = vec4( 1, 1, 0, 0);
+output0 = ( Flip.x * -2.0 + 1.0 ) * input0;"
+nodes/fragment/56/node = SubResource("VisualShaderNodeTexture_d4n4ub6e78rcu")
+nodes/fragment/56/position = Vector2(152, 604)
+nodes/fragment/57/node = SubResource("VisualShaderNodeInput_1iiqfo")
+nodes/fragment/57/position = Vector2(-447, 844)
+nodes/fragment/58/node = SubResource("VisualShaderNodeTexture2DParameter_d4n4ub6f7h3ui")
+nodes/fragment/58/position = Vector2(-111, 640)
+nodes/fragment/59/node = SubResource("VisualShaderNodeExpression_d4n4ub56h1wc1")
+nodes/fragment/59/position = Vector2(1240, 604)
+nodes/fragment/59/size = Vector2(980, 650)
+nodes/fragment/59/input_ports = "0,6,input0;1,5,input1;2,5,input2;"
+nodes/fragment/59/output_ports = "0,5,output0;"
+nodes/fragment/59/expression = "//BranchNode:59
+if ( input0 )
+	output0 = input1;
+else
+	output0 = input2;
+"
+nodes/fragment/60/node = SubResource("VisualShaderNodeVec4Constant_hca4g8")
+nodes/fragment/60/position = Vector2(640, 844)
+nodes/fragment/61/node = SubResource("VisualShaderNodeBooleanParameter_bhq3qv5")
+nodes/fragment/61/position = Vector2(883, 452)
+nodes/fragment/62/node = SubResource("VisualShaderNodeTexture_epo545")
+nodes/fragment/62/position = Vector2(-445, 1929)
+nodes/fragment/63/node = SubResource("VisualShaderNodeInput_1iiqfq")
+nodes/fragment/63/position = Vector2(-1045, 2169)
+nodes/fragment/64/node = SubResource("VisualShaderNodeTexture2DParameter_d4n4ub5sjefjw")
+nodes/fragment/64/position = Vector2(-758, 2067)
+nodes/fragment/65/node = SubResource("VisualShaderNodeFloatParameter_evcpca")
+nodes/fragment/65/position = Vector2(620, 1986)
+nodes/fragment/77/node = SubResource("VisualShaderNodeVectorOp_nhngvo")
+nodes/fragment/77/position = Vector2(524, 604)
+nodes/fragment/78/node = SubResource("VisualShaderNodeFloatParameter_d4n4ub46tyclg")
+nodes/fragment/78/position = Vector2(152, 967)
+nodes/fragment/80/node = SubResource("VisualShaderNodeExpression_70tdmk")
+nodes/fragment/80/position = Vector2(1710, 514)
+nodes/fragment/80/size = Vector2(980, 650)
+nodes/fragment/80/input_ports = "0,6,input0;1,5,input1;2,5,input2;"
+nodes/fragment/80/output_ports = "0,5,output0;"
+nodes/fragment/80/expression = "//BranchNode:80
+if ( input0 )
+	output0 = input1;
+else
+	output0 = input2;
+"
+nodes/fragment/81/node = SubResource("VisualShaderNodeBooleanParameter_1hey4k")
+nodes/fragment/81/position = Vector2(1568, 249)
+nodes/fragment/82/node = SubResource("VisualShaderNodeFloatOp_8jeiws")
+nodes/fragment/82/position = Vector2(1222, 90)
+nodes/fragment/83/node = SubResource("VisualShaderNodeVectorOp_bfi7nuu")
+nodes/fragment/83/position = Vector2(1495, 2077)
+nodes/fragment/84/node = SubResource("VisualShaderNodeFloatParameter_d4n4ub6apqd6c")
+nodes/fragment/84/position = Vector2(1286, 2140)
+nodes/fragment/85/node = SubResource("VisualShaderNodeExpression_ny7l6w")
+nodes/fragment/85/position = Vector2(2347, 2712)
+nodes/fragment/85/size = Vector2(980, 650)
+nodes/fragment/85/input_ports = "0,6,input0;1,5,input1;2,5,input2;"
+nodes/fragment/85/output_ports = "0,5,output0;"
+nodes/fragment/85/expression = "//BranchNode:85
+if ( input0 )
+	output0 = input1;
+else
+	output0 = input2;
+"
+nodes/fragment/86/node = SubResource("VisualShaderNodeBooleanParameter_d4n4ub5fvml5i")
+nodes/fragment/86/position = Vector2(2296, 2439)
+nodes/fragment/87/node = SubResource("VisualShaderNodeExpression_d4n4ub6bnjfpq")
+nodes/fragment/87/position = Vector2(2149, -175)
+nodes/fragment/87/size = Vector2(980, 420)
+nodes/fragment/87/input_ports = "0,3,input0;1,0,input1;"
+nodes/fragment/87/output_ports = "0,0,output0;"
+nodes/fragment/87/expression = "//NoiseNode:87
+Unity_SimpleNoise_float( input0, input1, output0 );
+"
+nodes/fragment/88/node = SubResource("VisualShaderNodeInput_1iiqfr")
+nodes/fragment/88/position = Vector2(1549, 64)
+nodes/fragment/89/node = SubResource("VisualShaderNodeFloatConstant_d4n4ub6bux321")
+nodes/fragment/89/position = Vector2(1549, 304)
+nodes/fragment/90/node = SubResource("VisualShaderNodeVectorOp_1b4epe")
+nodes/fragment/90/position = Vector2(428, 1845)
+nodes/fragment/91/node = SubResource("VisualShaderNodeFloatParameter_0xg6iu")
+nodes/fragment/91/position = Vector2(439, 1719)
+nodes/fragment/92/node = SubResource("VisualShaderNodeVectorOp_10y7oi")
+nodes/fragment/92/position = Vector2(-693, 345)
+nodes/fragment/93/node = SubResource("VisualShaderNodeFloatParameter_bhn2deu")
+nodes/fragment/93/position = Vector2(-985, 600)
+nodes/fragment/94/node = SubResource("VisualShaderNodeBooleanParameter_d4n4ub565ttbg")
+nodes/fragment/94/position = Vector2(86, 1740)
+nodes/fragment/95/node = SubResource("VisualShaderNodeExpression_gx85ne")
+nodes/fragment/95/position = Vector2(-31, 1564)
+nodes/fragment/95/size = Vector2(980, 650)
+nodes/fragment/95/input_ports = "0,6,input0;1,5,input1;2,5,input2;"
+nodes/fragment/95/output_ports = "0,5,output0;"
+nodes/fragment/95/expression = "//BranchNode:95
+if ( input0 )
+	output0 = input1;
+else
+	output0 = input2;
+"
+nodes/fragment/96/node = SubResource("VisualShaderNodeVectorOp_ua6d8c")
+nodes/fragment/96/position = Vector2(27, 2006)
+nodes/fragment/97/node = SubResource("VisualShaderNodeColorParameter_d4n4ub5sv3sr1")
+nodes/fragment/97/position = Vector2(-195, 2328)
+nodes/fragment/98/node = SubResource("VisualShaderNodeVectorOp_bhth2fi")
+nodes/fragment/98/position = Vector2(2338, 333)
+nodes/fragment/99/node = SubResource("VisualShaderNodeFloatParameter_d4n4ub51k1o3y")
+nodes/fragment/99/position = Vector2(1668, 2263)
+nodes/fragment/100/node = SubResource("VisualShaderNodeExpression_uilwf7")
+nodes/fragment/100/position = Vector2(1911, 2152)
+nodes/fragment/100/size = Vector2(980, 470)
+nodes/fragment/100/input_ports = "0,4,input0;1,0,input1;"
+nodes/fragment/100/output_ports = "0,4,output0;"
+nodes/fragment/100/expression = "//SaturationNode:100
+float luma = dot( input0, vec3(0.2126729, 0.7151522, 0.0721750));
+output0 = vec3(luma,luma,luma) + vec3(input1,input1,input1) * ( input0 - vec3(luma,luma,luma) );
+"
+nodes/vertex/101/node = SubResource("VisualShaderNodeExpression_d4n4ub6d0f7lc")
+nodes/vertex/101/position = Vector2(4342, 337)
+nodes/vertex/101/size = Vector2(980, 870)
+nodes/vertex/101/input_ports = "0,3,input0;1,0,input1;"
+nodes/vertex/101/output_ports = "0,0,output0;"
+nodes/vertex/101/expression = "//GradientNoiseNode:101
+vec2 uv = input0;
+vec3 Scale = vec3(input1,input1,input1);
+            vec2 p = uv * Scale.xy;
+            vec2 ip = floor(p);
+            vec2 fp = fract(p);
+            float d00 = dot(Unity_GradientNoise_Deterministic_Dir_float(ip), fp);
+            float d01 = dot(Unity_GradientNoise_Deterministic_Dir_float(ip + vec2(0.0, 1.0)), fp - vec2(0.0, 1.0));
+            float d10 = dot(Unity_GradientNoise_Deterministic_Dir_float(ip + vec2(1.0, 0.0)), fp - vec2(1.0, 0.0));
+            float d11 = dot(Unity_GradientNoise_Deterministic_Dir_float(ip + vec2(1.0, 1.0)), fp - vec2(1.0, 1.0));
+            fp = fp * fp * fp * (fp * (fp * 6.0 - 15.0) + 10.0);
+            output0 = mix(mix(d00, d01, fp.y), mix(d10, d11, fp.y), fp.x) + 0.5;"
+nodes/vertex/101/size = Vector2(980, 870)
+nodes/vertex/101/input_ports = "0,3,input0;1,0,input1;"
+nodes/vertex/101/output_ports = "0,0,output0;"
+nodes/vertex/101/expression = "//GradientNoiseNode:101
+vec2 uv = input0;
+vec3 Scale = vec3(input1,input1,input1);
+            vec2 p = uv * Scale.xy;
+            vec2 ip = floor(p);
+            vec2 fp = fract(p);
+            float d00 = dot(Unity_GradientNoise_Deterministic_Dir_float(ip), fp);
+            float d01 = dot(Unity_GradientNoise_Deterministic_Dir_float(ip + vec2(0.0, 1.0)), fp - vec2(0.0, 1.0));
+            float d10 = dot(Unity_GradientNoise_Deterministic_Dir_float(ip + vec2(1.0, 0.0)), fp - vec2(1.0, 0.0));
+            float d11 = dot(Unity_GradientNoise_Deterministic_Dir_float(ip + vec2(1.0, 1.0)), fp - vec2(1.0, 1.0));
+            fp = fp * fp * fp * (fp * (fp * 6.0 - 15.0) + 10.0);
+            output0 = mix(mix(d00, d01, fp.y), mix(d10, d11, fp.y), fp.x) + 0.5;"
+nodes/vertex/102/node = SubResource("VisualShaderNodeFloatOp_d4n4ub5mjxibw")
+nodes/vertex/102/position = Vector2(4704, 337)
+nodes/vertex/103/node = SubResource("VisualShaderNodeFloatConstant_d4n4ub6bux322")
+nodes/vertex/103/position = Vector2(4104, 577)
+nodes/vertex/104/node = SubResource("VisualShaderNodeFloatOp_bmj54fe")
+nodes/vertex/104/position = Vector2(5131, 342)
+nodes/vertex/105/node = SubResource("VisualShaderNodeInput_d4n4ub6f54i8o")
+nodes/vertex/105/position = Vector2(3273, 373)
+nodes/vertex/106/node = SubResource("VisualShaderNodeExpression_wbb5om")
+nodes/vertex/106/position = Vector2(3979, 284)
+nodes/vertex/106/size = Vector2(980, 500)
+nodes/vertex/106/input_ports = "0,3,input0;1,3,input1;2,3,input2;"
+nodes/vertex/106/output_ports = "0,3,output0;"
+nodes/vertex/106/expression = "//TilingAndOffsetNode:106
+output0 = input0 * input1 + input2;
+"
+nodes/vertex/106/size = Vector2(980, 500)
+nodes/vertex/106/input_ports = "0,3,input0;1,3,input1;2,3,input2;"
+nodes/vertex/106/output_ports = "0,3,output0;"
+nodes/vertex/106/expression = "//TilingAndOffsetNode:106
+output0 = input0 * input1 + input2;
+"
+nodes/vertex/107/node = SubResource("VisualShaderNodeVec2Constant_d4n4ub53esekq")
+nodes/vertex/107/position = Vector2(3379, 524)
+nodes/vertex/108/node = SubResource("VisualShaderNodeFloatOp_d4n4ub5lxu0l5")
+nodes/vertex/108/position = Vector2(3576, 416)
+nodes/vertex/109/node = SubResource("VisualShaderNodeExpression_d4n4ub6fevbiy")
+nodes/vertex/109/position = Vector2(2948, -44)
+nodes/vertex/109/size = Vector2(980, 260)
+nodes/vertex/109/input_ports = ""
+nodes/vertex/109/output_ports = "0,4,output0;"
+nodes/vertex/109/expression = "//PositionNode World:109
+output0 = ( INV_VIEW_MATRIX * vec4( VERTEX, 1.0) ).xyz;
+"
+nodes/vertex/109/size = Vector2(980, 260)
+nodes/vertex/109/input_ports = ""
+nodes/vertex/109/output_ports = "0,4,output0;"
+nodes/vertex/109/expression = "//PositionNode World:109
+output0 = ( vec4( VERTEX, 1.0) * MODEL_MATRIX ).xyz;
+"
+nodes/vertex/110/node = SubResource("VisualShaderNodeExpression_d4n4ub5umxmis")
+nodes/vertex/110/position = Vector2(3298, -33)
+nodes/vertex/110/size = Vector2(980, 730)
+nodes/vertex/110/input_ports = "0,5,input0;"
+nodes/vertex/110/output_ports = "0,0,output0;1,0,output1;2,0,output2;3,0,output3;"
+nodes/vertex/110/expression = "//SplitNode:110()
+output0 =  input0.x;
+output1 =  input0.y;
+output2 =  input0.z;
+output3 =  input0.w;
+"
+nodes/vertex/110/size = Vector2(980, 730)
+nodes/vertex/110/input_ports = "0,5,input0;"
+nodes/vertex/110/output_ports = "0,0,output0;1,0,output1;2,0,output2;3,0,output3;"
+nodes/vertex/110/expression = "//SplitNode:110()
+output0 =  input0.x;
+output1 =  input0.y;
+output2 =  input0.z;
+output3 =  input0.w;
+"
+nodes/vertex/111/node = SubResource("VisualShaderNodeExpression_d4n4ub51gg3ry")
+nodes/vertex/111/position = Vector2(3566, -52)
+nodes/vertex/111/size = Vector2(980, 840)
+nodes/vertex/111/input_ports = "0,0,input0;1,0,input1;2,0,input2;3,0,input3;"
+nodes/vertex/111/output_ports = "0,5,output0;1,4,output1;2,3,output2;"
+nodes/vertex/111/expression = "//CombineNode:111
+output0 = vec4( input0, input1, input2, input3 );
+output1 = vec3( input0, input1, input2 );
+output2 = vec2( input0, input1 );
+"
+nodes/vertex/111/size = Vector2(980, 840)
+nodes/vertex/111/input_ports = "0,0,input0;1,0,input1;2,0,input2;3,0,input3;"
+nodes/vertex/111/output_ports = "0,5,output0;1,4,output1;2,3,output2;"
+nodes/vertex/111/expression = "//CombineNode:111
+output0 = vec4( input0, input1, input2, input3 );
+output1 = vec3( input0, input1, input2 );
+output2 = vec2( input0, input1 );
+"
+nodes/vertex/112/node = SubResource("VisualShaderNodeFloatConstant_d4n4ub6bux324")
+nodes/vertex/112/position = Vector2(2966, 187)
+nodes/vertex/113/node = SubResource("VisualShaderNodeFloatConstant_d4n4ub6bux325")
+nodes/vertex/113/position = Vector2(2966, 427)
+nodes/vertex/114/node = SubResource("VisualShaderNodeExpression_d4n4ub48x7o17")
+nodes/vertex/114/position = Vector2(4623, 882)
+nodes/vertex/114/size = Vector2(980, 260)
+nodes/vertex/114/input_ports = ""
+nodes/vertex/114/output_ports = "0,4,output0;"
+nodes/vertex/114/expression = "//PositionNode World:114
+output0 = ( INV_VIEW_MATRIX * vec4( VERTEX, 1.0) ).xyz;
+"
+nodes/vertex/114/size = Vector2(980, 260)
+nodes/vertex/114/input_ports = ""
+nodes/vertex/114/output_ports = "0,4,output0;"
+nodes/vertex/114/expression = "//PositionNode World:114
+output0 = ( vec4( VERTEX, 1.0) * MODEL_MATRIX ).xyz;
+"
+nodes/vertex/115/node = SubResource("VisualShaderNodeExpression_bcoagxo")
+nodes/vertex/115/position = Vector2(4964, 936)
+nodes/vertex/115/size = Vector2(980, 730)
+nodes/vertex/115/input_ports = "0,5,input0;"
+nodes/vertex/115/output_ports = "0,0,output0;1,0,output1;2,0,output2;3,0,output3;"
+nodes/vertex/115/expression = "//SplitNode:115()
+output0 =  input0.x;
+output1 =  input0.y;
+output2 =  input0.z;
+output3 =  input0.w;
+"
+nodes/vertex/115/size = Vector2(980, 730)
+nodes/vertex/115/input_ports = "0,5,input0;"
+nodes/vertex/115/output_ports = "0,0,output0;1,0,output1;2,0,output2;3,0,output3;"
+nodes/vertex/115/expression = "//SplitNode:115()
+output0 =  input0.x;
+output1 =  input0.y;
+output2 =  input0.z;
+output3 =  input0.w;
+"
+nodes/vertex/116/node = SubResource("VisualShaderNodeExpression_tsp3g3")
+nodes/vertex/116/position = Vector2(5755, 967)
+nodes/vertex/116/size = Vector2(980, 840)
+nodes/vertex/116/input_ports = "0,0,input0;1,0,input1;2,0,input2;3,0,input3;"
+nodes/vertex/116/output_ports = "0,5,output0;1,4,output1;2,3,output2;"
+nodes/vertex/116/expression = "//CombineNode:116
+output0 = vec4( input0, input1, input2, input3 );
+output1 = vec3( input0, input1, input2 );
+output2 = vec2( input0, input1 );
+"
+nodes/vertex/116/size = Vector2(980, 840)
+nodes/vertex/116/input_ports = "0,0,input0;1,0,input1;2,0,input2;3,0,input3;"
+nodes/vertex/116/output_ports = "0,5,output0;1,4,output1;2,3,output2;"
+nodes/vertex/116/expression = "//CombineNode:116
+output0 = vec4( input0, input1, input2, input3 );
+output1 = vec3( input0, input1, input2 );
+output2 = vec2( input0, input1 );
+"
+nodes/vertex/117/node = SubResource("VisualShaderNodeFloatConstant_d4n4ub6bux326")
+nodes/vertex/117/position = Vector2(5155, 1207)
+nodes/vertex/118/node = SubResource("VisualShaderNodeFloatOp_d4n4ub5nfoibe")
+nodes/vertex/118/position = Vector2(5470, 588)
+nodes/vertex/119/node = SubResource("VisualShaderNodeExpression_d4n4ub5ku5dnk")
+nodes/vertex/119/position = Vector2(6129, 967)
+nodes/vertex/119/size = Vector2(980, 390)
+nodes/vertex/119/input_ports = "0,4,input0;"
+nodes/vertex/119/output_ports = "0,4,output0;"
+nodes/vertex/119/expression = "//Transform World -> Object:119
+mat4 InvModelMatrix = inverse(MODEL_MATRIX);
+output0 = ( vec4(input0, 1.0) * InvModelMatrix ).xyz;
+"
+nodes/vertex/119/size = Vector2(980, 390)
+nodes/vertex/119/input_ports = "0,4,input0;"
+nodes/vertex/119/output_ports = "0,4,output0;"
+nodes/vertex/119/expression = "//Transform World -> Object:119
+mat4 InvModelMatrix = inverse(MODEL_MATRIX);
+output0 = ( vec4(input0, 1.0) * InvModelMatrix ).xyz;
+"
+nodes/vertex/120/node = SubResource("VisualShaderNodeReroute_d4n4ub5gwa613")
+nodes/vertex/120/position = Vector2(4975, 778)
+nodes/vertex/121/node = SubResource("VisualShaderNodeFloatParameter_d4n4ub5smfs17")
+nodes/vertex/121/position = Vector2(3031, 973)
+nodes/vertex/122/node = SubResource("VisualShaderNodeFloatParameter_bh1rqmy")
+nodes/vertex/122/position = Vector2(3774, 1094)
+nodes/vertex/123/node = SubResource("VisualShaderNodeFloatParameter_d4n4ub5p2i86c")
+nodes/vertex/123/position = Vector2(4416, 850)
+nodes/vertex/124/node = SubResource("VisualShaderNodeGlobalExpression_d4n4ub5je680l")
+nodes/vertex/124/position = Vector2(264, 288)
+nodes/vertex/124/size = Vector2(940, 380)
+nodes/vertex/124/input_ports = ""
+nodes/vertex/124/output_ports = ""
+nodes/vertex/124/expression = "//Exported with UnityToGodot 1.03 Get it from https://relativegames.gumroad.com/l/unitytogodot
+
+float saturate(float val)
+{
+    return clamp( val, 0.0, 1.0 );
+}
+vec2 saturate2(vec2 val)
+{
+    return clamp( val, 0.0, 1.0 );
+}
+vec3 saturate3(vec3 val)
+{
+    return clamp( val, 0.0, 1.0 );
+}
+void Unity_Hue(vec3 In, float pOffset, bool Normalized, out vec3 Out)
+{
+    // RGB to HSV
+    vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
+    vec4 P = mix(vec4(In.bg, K.wz), vec4(In.gb, K.xy), step(In.b, In.g));
+    vec4 Q = mix(vec4(P.xyw, In.r), vec4(In.r, P.yzx), step(P.x, In.r));
+    float D = Q.x - min(Q.w, Q.y);
+    float E2 = 1e-10;
+    float V = (D == 0.0) ? Q.x : (Q.x + E2);
+    vec3 hsv = vec3(abs(Q.z + (Q.w - Q.y)/(6.0 * D + E2)), D / (Q.x + E2), V);
+
+    float hue = hsv.x + pOffset / 360.0;
+    if ( Normalized )
+        hue = hsv.x + pOffset;
+
+    float temp = (hue > 1.0)
+                ? hue - 1.0
+                : hue;
+    hsv.x = (hue < 0.0)
+            ? hue + 1.0
+            : temp;
+
+    // HSV to RGB
+    vec4 K2 = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);
+    vec3 P2 = abs(fract(hsv.xxx + K2.xyz) * 6.0 - K2.www);
+    Out = hsv.z * mix(K2.xxx, saturate3(P2 - K2.xxx), hsv.y);
+}
+void Unity_Remap_float(float In, vec2 InMinMax, vec2 OutMinMax, out float Out)
+{
+    Out = OutMinMax.x + (In - InMinMax.x) * (OutMinMax.y - OutMinMax.x) / (InMinMax.y - InMinMax.x);
+}
+float Unity_SimpleNoise_RandomValue_float (vec2 uv)
+{
+    float angle = dot(uv, vec2(12.9898, 78.233));
+    //#if defined(SHADER_API_MOBILE) && (defined(SHADER_API_GLES) || defined(SHADER_API_GLES3) || defined(SHADER_API_VULKAN))
+        // 'sin()' has bad precision on Mali GPUs for inputs > 10000
+        //angle = mod(angle, 2.0 * PI); // Avoid large inputs to sin()
+    //#endif
+    return fract(sin(angle)*43758.5453);
+}
+        
+float Unity_SimpleNnoise_Interpolate_float (float a, float b, float t)
+{
+    return (1.0-t)*a + (t*b);
+}
+        
+        
+float Unity_SimpleNoise_ValueNoise_float (vec2 uv)
+{
+    vec2 i = floor(uv);
+    vec2 f = fract(uv);
+    f = f * f * (3.0 - 2.0 * f);
+        
+    uv = abs(fract(uv) - 0.5);
+    vec2 c0 = i + vec2(0.0, 0.0);
+    vec2 c1 = i + vec2(1.0, 0.0);
+    vec2 c2 = i + vec2(0.0, 1.0);
+    vec2 c3 = i + vec2(1.0, 1.0);
+    float r0 = Unity_SimpleNoise_RandomValue_float(c0);
+    float r1 = Unity_SimpleNoise_RandomValue_float(c1);
+    float r2 = Unity_SimpleNoise_RandomValue_float(c2);
+    float r3 = Unity_SimpleNoise_RandomValue_float(c3);
+        
+    float bottomOfGrid = Unity_SimpleNnoise_Interpolate_float(r0, r1, f.x);
+    float topOfGrid = Unity_SimpleNnoise_Interpolate_float(r2, r3, f.x);
+    float t = Unity_SimpleNnoise_Interpolate_float(bottomOfGrid, topOfGrid, f.y);
+    return t;
+}
+void Unity_SimpleNoise_float(vec2 pUV, float pScale, out float Out)
+{
+    float t = 0.0;
+        
+    float freq = pow(2.0, float(0));
+    float amp = pow(0.5, float(3-0));
+    t += Unity_SimpleNoise_ValueNoise_float(vec2(pUV.x*pScale/freq, pUV.y*pScale/freq))*amp;
+        
+    freq = pow(2.0, float(1));
+    amp = pow(0.5, float(3-1));
+    t += Unity_SimpleNoise_ValueNoise_float(vec2(pUV.x*pScale/freq, pUV.y*pScale/freq))*amp;
+        
+    freq = pow(2.0, float(2));
+    amp = pow(0.5, float(3-2));
+    t += Unity_SimpleNoise_ValueNoise_float(vec2(pUV.x*pScale/freq, pUV.y*pScale/freq))*amp;
+        
+    Out = t;
+}
+void Unity_Blend_Burn_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out =  vec4(1,1,1,1) - (vec4(1,1,1,1) - pBlend)/pBase;
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Darken_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = min(pBlend, pBase);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Difference_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = abs(pBlend - pBase);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Dodge_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = pBase / (vec4(1,1,1,1) - pBlend);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Divide_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = pBase / (pBlend + 0.000000000001);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Exclusion_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = pBlend + pBase - (vec4(2.0,2.0,2.0,2.0) * pBlend * pBase);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_HardLight_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    vec4 result1 = vec4(1,1,1,1) - vec4(2.0,2.0,2.0,2.0) * (vec4(1,1,1,1) - pBase) * (vec4(1,1,1,1) - pBlend);
+    vec4 result2 = vec4(2.0,2.0,2.0,2.0) * pBase * pBlend;
+    vec4 zeroOrOne = step(pBlend, vec4(0.5,0.5,0.5,0.5));
+    Out = result2 * zeroOrOne + ( vec4(1,1,1,1) - zeroOrOne) * result1;
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_HardMix_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = step( vec4(1,1,1,1) - pBase, pBlend);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Lighten_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = max(pBlend, pBase);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_LinearBurn_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = pBase + pBlend - vec4(1,1,1,1);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_LinearDodge_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = pBase + pBlend;
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_LinearLight_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    //Out = pBlend < vec4(0.5,0.5,0.5,0.5) ? max(pBase + (vec4(2,2,2,2) * pBlend) - vec4(1,1,1,1), vec4(0,0,0,0)) : min(pBase + vec4(2,2,2,2) * (pBlend - vec4(0.5,0.5,0.5,0.5)), vec4(1,1,1,1));
+    Out.x = pBlend.x < 0.5 ? max(pBase.x + (2.0 * pBlend.x) - 1.0, 0.0) : min(pBase.x + 2.0 * (pBlend.x - 0.5), 1.0);
+    Out.y = pBlend.y < 0.5 ? max(pBase.y + (2.0 * pBlend.y) - 1.0, 0.0) : min(pBase.y + 2.0 * (pBlend.y - 0.5), 1.0);
+    Out.z = pBlend.z < 0.5 ? max(pBase.z + (2.0 * pBlend.z) - 1.0, 0.0) : min(pBase.z + 2.0 * (pBlend.z - 0.5), 1.0);
+    Out.w = pBlend.w < 0.5 ? max(pBase.w + (2.0 * pBlend.w) - 1.0, 0.0) : min(pBase.w + 2.0 * (pBlend.w - 0.5), 1.0);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_LinearLightAddSub_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = pBlend + vec4(2.0,2.0,2.0,2.0) * pBase - vec4(1,1,1,1);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Multiply_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = pBase * pBlend;
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Negation_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = vec4(1,1,1,1) - abs(vec4(1,1,1,1) - pBlend - pBase);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Overlay_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    vec4 result1 = vec4(1,1,1,1) - vec4(2.0,2.0,2.0,2.0) * (vec4(1,1,1,1) - pBase) * (vec4(1,1,1,1) - pBlend);
+    vec4 result2 = vec4(2.0,2.0,2.0,2.0) * pBase * pBlend;
+    vec4 zeroOrOne = step(pBase, vec4(0.5,0.5,0.5,0.5));
+    Out = result2 * zeroOrOne + ( vec4(1,1,1,1) - zeroOrOne) * result1;
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_PinLight_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    vec4 check = step( vec4(0.5,0.5,0.5,0.5), pBlend);
+    vec4 result1 = check * max(vec4(2.0,2.0,2.0,2.0) * (pBase - vec4(0.5,0.5,0.5,0.5)), pBlend);
+    Out = result1 + (vec4(1,1,1,1) - check) * min(vec4(2.0,2.0,2.0,2.0) * pBase, pBlend);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Screen_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = vec4(1,1,1,1) - (vec4(1,1,1,1) - pBlend) * (vec4(1,1,1,1) - pBase);
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_SoftLight_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    vec4 result1 = vec4(2.0,2.0,2.0,2.0) * pBase * pBlend + pBase * pBase * (vec4(1,1,1,1) - vec4(2.0,2.0,2.0,2.0) * pBlend);
+    vec4 result2 = sqrt(pBase) * (vec4(2.0,2.0,2.0,2.0) * pBlend - vec4(1,1,1,1)) + vec4(2.0,2.0,2.0,2.0) * pBase * (vec4(1,1,1,1) - pBlend);
+    vec4 zeroOrOne = step( vec4(0.5,0.5,0.5,0.5), pBlend);
+    Out = result2 * zeroOrOne + ( vec4(1,1,1,1) - zeroOrOne) * result1;
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Subtract_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = pBase - pBlend;
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_VividLight_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    vec4 result1 = vec4(1,1,1,1) - (vec4(1,1,1,1) - pBlend) / (vec4(2.0,2.0,2.0,2.0) * pBase);
+    vec4 result2 = pBlend / (vec4(2.0,2.0,2.0,2.0) * (vec4(1,1,1,1) - pBase));
+    vec4 zeroOrOne = step( vec4(0.5,0.5,0.5,0.5), pBase);
+    Out = result2 * zeroOrOne + (vec4(1,1,1,1) - zeroOrOne) * result1;
+    Out = mix(pBase, Out, pOpacity);
+}
+void Unity_Blend_Overwrite_vec4(vec4 pBase, vec4 pBlend, float pOpacity, out vec4 Out)
+{
+    Out = mix(pBase, pBlend, pOpacity);
+}
+void Unity_Rotate_About_Axis_Degrees_float(vec3 In, vec3 Axis, float pRotation, out vec3 Out)
+{    
+    float s = sin(pRotation);
+    float c = cos(pRotation);
+    float one_minus_c = 1.0 - c;
+        
+    Axis = normalize(Axis);
+        
+    mat3 rot_mat = mat3( vec3( one_minus_c * Axis.x * Axis.x + c,            one_minus_c * Axis.x * Axis.y - Axis.z * s,     one_minus_c * Axis.z * Axis.x + Axis.y * s ),
+                        vec3( one_minus_c * Axis.x * Axis.y + Axis.z * s,   one_minus_c * Axis.y * Axis.y + c,              one_minus_c * Axis.y * Axis.z - Axis.x * s ),
+                        vec3( one_minus_c * Axis.z * Axis.x - Axis.y * s,   one_minus_c * Axis.y * Axis.z + Axis.x * s,     one_minus_c * Axis.z * Axis.z + c )
+                            );
+        
+    Out = In * rot_mat;
+}
+void Unity_Rotate_Radians_float(vec2 pUV, vec2 Center, float pRotation, out vec2 Out)
+{
+    //rotation matrix
+    pUV -= Center;
+    float s = sin(pRotation);
+    float c = cos(pRotation);
+        
+    //center rotation matrix
+    mat2 rMatrix = mat2( vec2(c, -s), vec2(s, c) );
+    rMatrix *= 0.5;
+    rMatrix += 0.5;
+    rMatrix = rMatrix*2.0 - 1.0;
+        
+    //multiply the UVs by the rotation matrix
+    pUV.xy = pUV.xy * rMatrix;
+    pUV += Center;
+        
+    Out = pUV;
+}
+const float FLT_MIN = 1.175494351e-38F;
+vec3 SafeNormalize(vec3 inVec)
+{
+    float dp3 = max(FLT_MIN, dot(inVec, inVec));
+    return inVec * inversesqrt(dp3);
+}
+vec3 TransformWorldToTangent(vec3 normalWS, mat3 tangentToWorld )
+{
+    bool doNormalize = true;
+    // Note matrix is in row major convention with left multiplication as it is build on the fly
+    vec3 row0 = tangentToWorld[0];
+    vec3 row1 = tangentToWorld[1];
+    vec3 row2 = tangentToWorld[2];
+
+    // these are the columns of the inverse matrix but scaled by the determinant
+    vec3 col0 = cross(row1, row2);
+    vec3 col1 = cross(row2, row0);
+    vec3 col2 = cross(row0, row1);
+
+    float determinant = dot(row0, col0);
+
+    // inverse transposed but scaled by determinant
+    // Will remove transpose part by using matrix as the first arg in the mul() below
+    // this makes it the exact inverse of what TransformTangentToWorld() does.
+    mat3 matTBN_I_T = mat3(col0, col1, col2);
+    vec3 result = normalWS * matTBN_I_T;
+    if (doNormalize)
+    {
+        float sgn = determinant < 0.0 ? (-1.0) : 1.0;
+        return SafeNormalize(sgn * result);
+    }
+    else
+        return result / determinant;
+}
+void Hash_Tchou_2_2_uint(uvec2 v, out uvec2 o)
+{
+    // ~8 alu (2 mul)
+    v.y ^= 1103515245U;
+    v.x += v.y;
+    v.x *= v.y;
+    v.x ^= v.x >> 5u;
+    v.x *= 0x27d4eb2du;
+    v.y ^= (v.x << 3u);
+    o = v;
+}
+void Hash_Tchou_2_2_float(vec2 i, out vec2 o)
+{
+    uvec2 r;
+    uvec2 v = uvec2(ivec2(round(i)));
+    Hash_Tchou_2_2_uint(v, r);
+    o.x = float(r.x >> 8u) * (1.0 / float(0x00ffffff));
+    o.y = float(r.y >> 8u) * (1.0 / float(0x00ffffff));
+}
+vec2 Unity_Voronoi_RandomVector_Deterministic_float(vec2 uv, float offset)
+{
+    Hash_Tchou_2_2_float(uv, uv);
+    return vec2(sin(uv.y * offset), cos(uv.x * offset)) * 0.5 + 0.5;
+}
+void Hash_LegacySine_2_2_float(vec2 i, out vec2 o)
+{
+    mat2 m = mat2( vec2( 15.27, 47.63), vec2( 99.41, 89.98) );
+    vec2 angles = i * m;
+
+    o = fract(sin(angles));
+}
+vec2 Unity_Voronoi_RandomVector_LegacySine_float(vec2 uv, float offset)
+{
+    Hash_LegacySine_2_2_float(uv, uv);
+    return vec2(sin(uv.y * offset), cos(uv.x * offset)) * 0.5 + 0.5;
+}
+float SafePositivePow_float( float pBase, float power)
+{
+    float FLT_EPS =  5.960464478e-8;
+    return pow(max(abs(pBase), float(FLT_EPS)), power);
+}
+struct Gradient
+{
+    int type;
+    int colorsLength;
+    int alphasLength;
+    vec4 colors[8];
+    vec2 alphas[8];
+};
+
+Gradient NewGradient(int type, int colorsLength, int alphasLength,
+    vec4 colors0, vec4 colors1, vec4 colors2, vec4 colors3, vec4 colors4, vec4 colors5, vec4 colors6, vec4 colors7,
+    vec2 alphas0, vec2 alphas1, vec2 alphas2, vec2 alphas3, vec2 alphas4, vec2 alphas5, vec2 alphas6, vec2 alphas7)
+{
+    vec4 colors[8] = { colors0, colors1, colors2, colors3, colors4, colors5, colors6, colors7 };
+	vec2 alphas[8] = { alphas0, alphas1, alphas2, alphas3, alphas4, alphas5, alphas6, alphas7 };
+    Gradient output = Gradient(    
+        type, colorsLength, alphasLength,
+        colors, alphas        
+    );
+    return output;
+}
+vec3 LinearToOklab(vec3 rgb)
+{
+    float l = 0.4122214708f * rgb.r + 0.5363325363f * rgb.g + 0.0514459929f * rgb.b;
+    float m = 0.2119034982f * rgb.r + 0.6806995451f * rgb.g + 0.1073969566f * rgb.b;
+    float s = 0.0883024619f * rgb.r + 0.2817188376f * rgb.g + 0.6299787005f * rgb.b;
+
+    float l_ = pow(l, 0.333333f);
+    float m_ = pow(m, 0.333333f);
+    float s_ = pow(s, 0.333333f);
+
+    return vec3(
+        0.2104542553f * l_ + 0.7936177850f * m_ - 0.0040720468f * s_,
+        1.9779984951f * l_ - 2.4285922050f * m_ + 0.4505937099f * s_,
+        0.0259040371f * l_ + 0.7827717662f * m_ - 0.8086757660f * s_);
+}
+
+vec3 OklabToLinear(vec3 lab)
+{
+    float l_ = lab.r + 0.3963377774f * lab.g + 0.2158037573f * lab.b;
+    float m_ = lab.r - 0.1055613458f * lab.g - 0.0638541728f * lab.b;
+    float s_ = lab.r - 0.0894841775f * lab.g - 1.2914855480f * lab.b;
+
+    float l = l_ * l_ * l_;
+    float m = m_ * m_ * m_;
+    float s = s_ * s_ * s_;
+
+    return vec3(
+         4.0767416621f * l - 3.3077115913f * m + 0.2309699292f * s,
+		-1.2684380046f * l + 2.6097574011f * m - 0.3413193965f * s,
+		-0.0041960863f * l - 0.7034186147f * m + 1.7076147010f * s);
+}
+void Hash_Tchou_2_1_uint(uvec2 v, out uint o)
+{
+    // ~6 alu (2 mul)
+    v.y ^= 1103515245U;
+    v.x += v.y;
+    v.x *= v.y;
+    v.x ^= v.x >> 5u;
+    v.x *= 0x27d4eb2du;
+    o = v.x;
+}
+void Hash_Tchou_2_1_float(vec2 i, out float o)
+{
+    uint r;
+    uvec2 v = uvec2(ivec2( round(i) ));
+    Hash_Tchou_2_1_uint(v, r);
+    o = float(r >> 8u) * (1.0 / float(0x00ffffff));
+}
+vec2 Unity_GradientNoise_Deterministic_Dir_float(vec2 p)
+{
+    float x; Hash_Tchou_2_1_float(p, x);
+    return normalize(vec2(x - floor(x + 0.5), abs(x) - 0.5));
+}
+vec3 UnpackNormalmap(vec4 packednormal)
+{
+    // This do the trick
+   //packednormal.x *= packednormal.w;
+
+    vec3 normal;
+    normal.xy = packednormal.xy * vec2( 2.0, 2.0 ) - vec2( 1.0, 1.0 );
+    normal.z = sqrt(1.0 - saturate(dot(normal.xy, normal.xy)));
+    return normalize( normal );
+}
+vec4 SampleNormalMap( sampler2D pNormalMap, vec2 puv )
+{
+    vec4 Ret = texture( pNormalMap, puv );
+    Ret.xyz = UnpackNormalmap( Ret );
+    return Ret;
+}
+float ComputeFogFactorZ0ToFar(float z, float RenderSettingsDensity)
+{
+    float start = 0.0;
+    float end = 1000.0;
+    vec4 unity_FogParams = vec4( RenderSettingsDensity / sqrt(log(2.0)),
+    RenderSettingsDensity / log(2.0),
+    -1.0/(end-start),
+    end/(end-start)
+    );
+
+    #if 1//defined(FOG_LINEAR)
+    // factor = (end-z)/(end-start) = z * (-1/(end-start)) + (end/(end-start))
+    float fogFactor = saturate(z * unity_FogParams.z + unity_FogParams.w);
+    return float(fogFactor);
+    #elif defined(FOG_EXP) || defined(FOG_EXP2)
+    // factor = exp(-(density*z)^2)
+    // -density * z computed at vertex
+    return float(unity_FogParams.x * z);
+    #else
+        return float(0.0);
+    #endif
+}
+float ComputeFogIntensity(float fogFactor)
+{
+    float fogIntensity = 0.0;
+    #if defined(FOG_LINEAR) || defined(FOG_EXP) || defined(FOG_EXP2)
+        #if defined(FOG_EXP)
+            // factor = exp(-density*z)
+            // fogFactor = density*z compute at vertex
+            fogIntensity = saturate(exp2(-fogFactor));
+        #elif defined(FOG_EXP2)
+            // factor = exp(-(density*z)^2)
+            // fogFactor = density*z compute at vertex
+            fogIntensity = saturate(exp2(-fogFactor * fogFactor));
+        #else//if defined(FOG_LINEAR)
+            fogIntensity = fogFactor;
+        #endif
+    #endif
+    return fogIntensity;
+}
+vec4 TransformWorldToShadowCoord(vec3 WorldPos)
+{
+	return vec4(0,0,0,0);
+}
+struct Light
+{
+    vec3 direction;
+    vec3 color;
+    float distanceAttenuation;
+    float shadowAttenuation;
+};
+Light GetMainLight(vec4 shadowCoord)
+{
+    Light MainLight;
+    MainLight.direction = vec3(0,-1,0);
+    MainLight.color = vec3(1,1,1);
+    MainLight.distanceAttenuation = 1.0f;
+    MainLight.shadowAttenuation = 1.0f;
+    return MainLight;
+}
+vec3 SHEvalLinearL0L1(vec3 N, vec4 shAr, vec4 shAg, vec4 shAb)
+{
+    vec4 vA = vec4(N, 1.0);
+
+    vec3 x1;
+    // Linear (L1) + constant (L0) polynomial terms
+    x1.r = dot(shAr, vA);
+    x1.g = dot(shAg, vA);
+    x1.b = dot(shAb, vA);
+
+    return x1;
+}
+vec3 SHEvalLinearL2(vec3 N, vec4 shBr, vec4 shBg, vec4 shBb, vec4 shC)
+{
+    vec3 x2;
+    // 4 of the quadratic (L2) polynomials
+    vec4 vB = N.xyzz * N.yzzx;
+    x2.r = dot(shBr, vB);
+    x2.g = dot(shBg, vB);
+    x2.b = dot(shBb, vB);
+
+    // Final (5th) quadratic (L2) polynomial
+    float vC = N.x * N.x - N.y * N.y;
+    vec3 x3 = shC.rgb * vC;
+
+    return x2 + x3;
+}
+vec3 SampleSH9(vec4 SHCoefficients[7], vec3 N)
+{
+    vec4 shAr = SHCoefficients[0];
+    vec4 shAg = SHCoefficients[1];
+    vec4 shAb = SHCoefficients[2];
+    vec4 shBr = SHCoefficients[3];
+    vec4 shBg = SHCoefficients[4];
+    vec4 shBb = SHCoefficients[5];
+    vec4 shCr = SHCoefficients[6];
+
+    // Linear + constant polynomial terms
+    vec3 res = SHEvalLinearL0L1(N, shAr, shAg, shAb);
+
+    // Quadratic polynomials
+    res += SHEvalLinearL2(N, shBr, shBg, shBb, shCr);
+
+#ifdef UNITY_COLORSPACE_GAMMA
+    res = LinearToSRGB(res);
+#endif
+
+    return res;
+}
+"
+nodes/fragment/125/node = SubResource("VisualShaderNodeVectorFunc_d4n4ub5x3adn3")
+nodes/fragment/125/position = Vector2(-240, 0)
+nodes/fragment/126/node = SubResource("VisualShaderNodeMultiplyAdd_d4n4ub5gn2xbj")
+nodes/fragment/126/position = Vector2(-240, 0)
+nodes/fragment/127/node = SubResource("VisualShaderNodeClamp_d4n4ub5wrdjxg")
+nodes/fragment/127/position = Vector2(-360, 0)
+nodes/fragment/128/node = SubResource("VisualShaderNodeFloatFunc_d4n4ub5s0wiio")
+nodes/fragment/128/position = Vector2(-240, 0)
+nodes/fragment/129/node = SubResource("VisualShaderNodeClamp_d4n4ub5wrdjxi")
+nodes/fragment/129/position = Vector2(-360, 0)
+nodes/fragment/130/node = SubResource("VisualShaderNodeVectorOp_d4n4ub54ne85i")
+nodes/fragment/130/position = Vector2(-240, 0)
+nodes/vertex/connections = PackedInt32Array(
+103, 0, 102, 1,
+107, 0, 106, 1,
+112, 0, 111, 2,
+113, 0, 111, 3,
+117, 0, 116, 3,
+115, 0, 118, 1,
+115, 1, 116, 1,
+115, 2, 116, 2,
+105, 0, 108, 0,
+110, 0, 111, 0,
+110, 1, 111, 1,
+104, 0, 118, 0,
+122, 0, 101, 1,
+114, 0, 115, 0,
+111, 2, 106, 0,
+118, 0, 116, 0,
+120, 0, 104, 1,
+116, 1, 119, 0,
+123, 0, 120, 0,
+106, 0, 101, 0,
+109, 0, 110, 0,
+102, 0, 104, 0,
+121, 0, 108, 1,
+119, 0, 0, 0,
+101, 0, 102, 0,
+108, 0, 106, 2)
+nodes/fragment/connections = PackedInt32Array(
+10, 0, 9, 3,
+14, 0, 13, 3,
+23, 0, 22, 0,
+26, 0, 25, 0,
+39, 0, 38, 0,
+42, 0, 41, 0,
+44, 0, 43, 0,
+47, 0, 46, 0,
+50, 0, 49, 0,
+57, 0, 56, 0,
+60, 0, 59, 2,
+63, 0, 62, 0,
+88, 0, 87, 0,
+89, 0, 87, 1,
+49, 0, 52, 1,
+45, 0, 54, 1,
+11, 0, 13, 1,
+12, 0, 13, 0,
+96, 0, 95, 1,
+48, 0, 46, 2,
+17, 0, 12, 0,
+17, 1, 18, 0,
+17, 2, 15, 0,
+25, 0, 24, 1,
+43, 0, 92, 0,
+91, 0, 90, 0,
+16, 0, 31, 0,
+27, 0, 28, 0,
+46, 0, 52, 0,
+46, 0, 53, 2,
+97, 0, 96, 1,
+82, 0, 80, 1,
+7, 0, 11, 1,
+7, 0, 9, 1,
+92, 0, 45, 1,
+100, 0, 0, 0,
+85, 0, 0, 1,
+34, 0, 35, 0,
+34, 1, 55, 0,
+34, 2, 35, 2,
+34, 3, 35, 3,
+52, 0, 53, 1,
+29, 0, 54, 0,
+24, 0, 19, 1,
+5, 0, 9, 2,
+5, 0, 15, 1,
+31, 0, 0, 6,
+31, 1, 127, 0,
+31, 2, 0, 2,
+18, 0, 11, 0,
+22, 0, 24, 0,
+22, 0, 19, 2,
+90, 0, 2, 0,
+4, 0, 12, 1,
+4, 0, 9, 0,
+28, 0, 2, 1,
+9, 0, 16, 2,
+98, 0, 85, 1,
+51, 0, 49, 2,
+29, 0, 53, 0,
+8, 0, 16, 0,
+36, 0, 43, 2,
+94, 0, 95, 0,
+81, 0, 80, 0,
+58, 0, 56, 2,
+40, 0, 38, 2,
+37, 0, 41, 2,
+3, 0, 6, 1,
+21, 0, 22, 2,
+65, 0, 2, 2,
+53, 0, 34, 0,
+61, 0, 59, 0,
+38, 0, 45, 2,
+38, 0, 52, 2,
+38, 0, 24, 2,
+6, 0, 125, 0,
+13, 0, 16, 1,
+56, 0, 77, 0,
+78, 0, 82, 1,
+78, 0, 77, 1,
+54, 0, 83, 0,
+84, 0, 83, 1,
+86, 0, 85, 0,
+55, 0, 35, 1,
+29, 0, 19, 0,
+41, 0, 33, 1,
+41, 4, 82, 0,
+32, 0, 33, 0,
+19, 0, 17, 0,
+59, 0, 80, 2,
+83, 0, 100, 0,
+80, 0, 85, 2,
+80, 0, 98, 1,
+30, 0, 28, 1,
+64, 0, 62, 2,
+2, 0, 129, 0,
+77, 0, 59, 1,
+95, 0, 90, 1,
+93, 0, 92, 1,
+33, 0, 45, 0,
+33, 0, 54, 2,
+35, 0, 6, 0,
+62, 0, 96, 0,
+62, 0, 95, 2,
+99, 0, 100, 1,
+15, 0, 13, 2,
+87, 0, 98, 0,
+20, 0, 25, 2,
+125, 0, 126, 0,
+126, 0, 0, 9,
+127, 0, 128, 0,
+128, 0, 0, 3,
+129, 0, 130, 0,
+130, 0, 0, 5)

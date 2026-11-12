@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode blend_mix, depth_draw_opaque, cull_disabled;
+render_mode blend_mix, depth_draw_opaque, cull_disabled, shadows_disabled;
 
 global uniform vec4 overlay_color;
 uniform vec4 albedo : source_color;
