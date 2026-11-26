@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://ckj86tch1kfph" path="res://scenes/VFX/Scenes/VFX_Fire_Constant_A3.tscn" id="5_h70t2"]
 [ext_resource type="Texture2D" uid="uid://cb6uibjeyk6lq" path="res://scenes/VFX/fire/FireVFX/assets/BinbunVFX/fire_effects/src/texture/flame/flame_01.tres" id="6_a3fal"]
 [ext_resource type="Shader" uid="uid://bq0qsgtwfb2j" path="res://scenes/VFX/fire/FireVFX/assets/BinbunVFX/fire_effects/src/shader/fire/first_person_flame_particle.gdshader" id="6_ts0cw"]
-[ext_resource type="Texture2D" uid="uid://tj2xrbtj0eqr" path="res://shaders/blood vfx shaders/blood_buildup_noise_2.tres" id="8_ts0cw"]
 [ext_resource type="AudioStream" uid="uid://sppeegtsqrlm" path="res://sfx/spells/fire/crackling-fire-sound-307026.mp3" id="9_6reqq"]
 [ext_resource type="Script" uid="uid://tpesy3ixn6lc" path="res://scenes/3DForge/Prefabs/flickering_light.gd" id="9_h70t2"]
 
@@ -156,7 +155,6 @@ update_scale = false
 script = ExtResource("2_jidm4")
 
 [node name="sparks" parent="Fire_03" unique_id=1581460957 instance=ExtResource("3_ts0cw")]
-amount = 6
 draw_pass_2 = SubResource("TubeTrailMesh_jidm4")
 
 [node name="Flame_Core" type="MeshInstance3D" parent="Fire_03" unique_id=569875409 groups=["effect_mesh"]]
@@ -180,9 +178,9 @@ max_distance = 5.0
 bus = &"SFX"
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Fire_03" unique_id=1138468221 node_paths=PackedStringArray("light")]
-light_color = Color(1, 0.3882353, 0, 1)
-light_projector = ExtResource("8_ts0cw")
-omni_range = 0.4
+light_color = Color(1, 0.64705884, 0, 1)
+shadow_enabled = true
+omni_range = 1.5
 script = ExtResource("9_h70t2")
 noise = SubResource("NoiseTexture3D_kur6e")
 light = NodePath(".")
@@ -212,5 +210,6 @@ top_level = false
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1285625525]
 stream = ExtResource("9_6reqq")
 volume_db = -20.0
+max_db = 0.0
 autoplay = true
 bus = &"SFX"

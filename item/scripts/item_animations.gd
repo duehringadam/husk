@@ -11,6 +11,7 @@ var heavy_attack: String = ""
 var mainhand_lower: String = ""
 var mainhand_ranged_aim: String = ""
 var mainhand_ranged_shoot: String = ""
+var mainhand_kick: String = ""
 
 var block_start: String = ""
 var block_hit: String = ""
@@ -31,6 +32,7 @@ var offhand_block_hit: String = ""
 var offhand_block_idle: String = ""
 var offhand_block_stun: String = ""
 var offhand_cant_use: String = ""
+var offhand_kick: String = ""
 
 @export_group("Animation Libraries")
 ##
@@ -59,6 +61,7 @@ func _get_property_list() -> Array[Dictionary]:
 	properties.append({ "name": "idle", "type": TYPE_STRING, "hint": PROPERTY_HINT_ENUM, "hint_string": anim_hint_string })
 	properties.append({ "name": "equip", "type": TYPE_STRING, "hint": PROPERTY_HINT_ENUM, "hint_string": anim_hint_string })
 	properties.append({ "name": "mainhand_lower", "type": TYPE_STRING, "hint": PROPERTY_HINT_ENUM, "hint_string": anim_hint_string })
+	properties.append({ "name": "mainhand_kick", "type": TYPE_STRING, "hint": PROPERTY_HINT_ENUM, "hint_string": anim_hint_string })
 	
 	# Attack Subgroup
 	properties.append({ "name": "Attack Animations", "type": TYPE_NIL, "usage": PROPERTY_USAGE_SUBGROUP, "hint_string": "Mainhand Animations_" })
@@ -83,6 +86,7 @@ func _get_property_list() -> Array[Dictionary]:
 	properties.append({ "name": "Offhand Animations", "type": TYPE_NIL, "usage": PROPERTY_USAGE_GROUP, "hint_string": "" })
 	properties.append({ "name": "activate", "type": TYPE_STRING, "hint": PROPERTY_HINT_ENUM, "hint_string": anim_hint_string })
 	properties.append({ "name": "deactivate", "type": TYPE_STRING, "hint": PROPERTY_HINT_ENUM, "hint_string": anim_hint_string })
+	properties.append({ "name": "offhand_kick", "type": TYPE_STRING, "hint": PROPERTY_HINT_ENUM, "hint_string": anim_hint_string })
 	
 	# Offhand Blocking Subgroup
 	properties.append({ "name": "offhand_idle", "type": TYPE_STRING, "hint": PROPERTY_HINT_ENUM, "hint_string": anim_hint_string })

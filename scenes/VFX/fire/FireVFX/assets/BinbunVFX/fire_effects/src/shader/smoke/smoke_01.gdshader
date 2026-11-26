@@ -1,8 +1,8 @@
 shader_type spatial;
 render_mode blend_mix;
 
-uniform sampler2D noise_texture_1;
-uniform sampler2D noise_texture_2;
+uniform sampler2D noise_texture_1: filter_nearest_mipmap_anisotropic;
+uniform sampler2D noise_texture_2: filter_nearest_mipmap_anisotropic;
 uniform vec2 mask_from = vec2(0.5);
 uniform float mask_scale = 0.4;
 uniform float edge_softness = 1.0;

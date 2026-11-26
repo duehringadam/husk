@@ -26,10 +26,11 @@ func take_damage(damage_types: Dictionary[DamageTypes.DAMAGE_TYPES, float], stat
 				health_component.modify_health(-actual)
 				health_component.damage_source = source.source
 			limb_collider = get_child(local_shape_idx)
-			limb_collider.bone_take_damage(damage_types, actual)
+			limb_collider.bone_take_damage(damage_types, actual, source)
 			if source.owner is PhysicsProjectile:
 				projectile_damage_taken.emit(stance_damage)
 			sum += actual
+	limb_collider.react(source)
 	damage_types_taken.emit(damage_types)
 	if stance_component != null:
 		stance_component.modify_stance(-stance_damage, source)

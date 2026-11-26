@@ -10,6 +10,7 @@ uniform float lightness = 0.0;
 uniform vec2 mask_from = vec2(0.5);
 uniform float mask_scale = 0.4;
 global uniform float FOV : hint_range(20, 120) = 75;
+
 void vertex() {
 	mat4 modified_model_view = VIEW_MATRIX * mat4(
 	INV_VIEW_MATRIX[0],
@@ -41,5 +42,5 @@ void fragment() {
 	ALBEDO = main_color;
 	EMISSION = ALBEDO * 3.0 * pow(COLOR.a, 16.0);
 	ALPHA = smoothstep(0.3, edge_softness, masked_noise) * pow(COLOR.a, 2.0);
-	DEPTH = 1.0 - (1.0 - FRAGCOORD.z) * 0.6;
+	DEPTH = 1.0 - (1.0 - FRAGCOORD.z) * 0.7;
 }

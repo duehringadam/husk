@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dtuv0q76720mr" path="res://Player/scripts/weapon_scene.gd" id="1_2kl34"]
 [ext_resource type="Material" uid="uid://fqtf2drlm4d1" path="res://item/weapons/one hand/longsword/longsword_first_person.tres" id="2_hofhg"]
-[ext_resource type="ArrayMesh" uid="uid://c3s8f75nggqu3" path="res://item/weapons/one hand/SM_Sword_3/SM_Sword_3.tres" id="3_hofhg"]
+[ext_resource type="ArrayMesh" uid="uid://bu7ccrgnivpgv" path="res://item/weapons/one hand/longsword/SM_Sword_2/SM_Sword_2_lowpoly.tres" id="3_hofhg"]
 [ext_resource type="Texture2D" uid="uid://bheudhnmjwpme" path="res://scenes/VFX/textures/T_VFX_Noise_14.PNG" id="6_hofhg"]
 [ext_resource type="Shader" uid="uid://bd6eynp1qsy0g" path="res://addons/GPUTrail-main/shaders/trail.gdshader" id="7_hofhg"]
 [ext_resource type="Shader" uid="uid://bfwwv62cr7k2o" path="res://shaders/blood vfx shaders/ss_Disolver_subUV_small_Liquid_Treshold_p.gdshader" id="8_8pwv3"]
@@ -54,30 +54,26 @@ shader_parameter/flags = 42
 [sub_resource type="QuadMesh" id="QuadMesh_xsco4"]
 material = SubResource("ShaderMaterial_du014")
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ri8l3"]
-radius = 0.109079
-height = 1.510392
-
 [sub_resource type="Gradient" id="Gradient_37c5c"]
 interpolation_mode = 2
 offsets = PackedFloat32Array(0.191589, 0.523364)
 colors = PackedColorArray(1, 1, 1, 1, 0.366595, 0.366595, 0.366595, 1)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_hofhg"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_mqupt"]
 gradient = SubResource("Gradient_37c5c")
 
 [sub_resource type="Gradient" id="Gradient_qf0bv"]
 offsets = PackedFloat32Array(0, 0.560748)
 colors = PackedColorArray(0.42, 0.042, 0.0482999, 1, 0.91, 0.2002, 0.22386, 1)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_mqupt"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_yupo6"]
 gradient = SubResource("Gradient_qf0bv")
 
 [sub_resource type="Gradient" id="Gradient_buev4"]
 offsets = PackedFloat32Array(0.205607, 0.509346, 0.752336, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0.215902, 0.215902, 0.215902, 1, 1, 1, 1, 1, 0, 0, 0, 1)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_yupo6"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dpe55"]
 gradient = SubResource("Gradient_buev4")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tm5be"]
@@ -86,14 +82,14 @@ shader = ExtResource("8_8pwv3")
 shader_parameter/Scale = Vector2(1, 1)
 shader_parameter/Speed_XY = Vector2(0, 0)
 shader_parameter/Disolver_Texture = ExtResource("9_hofhg")
-shader_parameter/Color_1D_Gradient = SubResource("GradientTexture1D_mqupt")
+shader_parameter/Color_1D_Gradient = SubResource("GradientTexture1D_yupo6")
 shader_parameter/Metallic_Texture = ExtResource("10_mqupt")
 shader_parameter/Texture_Roughtness = ExtResource("12_dpe55")
-shader_parameter/Roughtness_1D_Gradient = SubResource("GradientTexture1D_yupo6")
+shader_parameter/Roughtness_1D_Gradient = SubResource("GradientTexture1D_dpe55")
 shader_parameter/Normal_Texture = ExtResource("11_yupo6")
 shader_parameter/Normal_Map_Depth = 1.0
 shader_parameter/Color_Intensity = 1.0
-shader_parameter/ColorTime_1D_Gradient = SubResource("GradientTexture1D_hofhg")
+shader_parameter/ColorTime_1D_Gradient = SubResource("GradientTexture1D_mqupt")
 shader_parameter/subuv_grid = Vector2i(2, 2)
 shader_parameter/use_subuv = true
 
@@ -101,7 +97,7 @@ shader_parameter/use_subuv = true
 _data = [Vector2(0, 0), 0.0, 0.5080472, 0, 0, Vector2(1, 0.32584274), -0.15492655, -0.15492655, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_dpe55"]
+[sub_resource type="CurveTexture" id="CurveTexture_0w2mj"]
 texture_mode = 1
 curve = SubResource("Curve_4jope")
 
@@ -109,7 +105,7 @@ curve = SubResource("Curve_4jope")
 _data = [Vector2(0, 1), 0.0, 0.528277, 0, 0, Vector2(1, 0), -0.052317, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_0w2mj"]
+[sub_resource type="CurveTexture" id="CurveTexture_3yt4p"]
 curve = SubResource("Curve_kwvjp")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8pwv3"]
@@ -125,8 +121,8 @@ angular_velocity_min = -1.60933e-05
 angular_velocity_max = -1.60933e-05
 gravity = Vector3(0, -4, 0)
 scale_min = 0.5
-scale_curve = SubResource("CurveTexture_0w2mj")
-alpha_curve = SubResource("CurveTexture_dpe55")
+scale_curve = SubResource("CurveTexture_3yt4p")
+alpha_curve = SubResource("CurveTexture_0w2mj")
 anim_speed_min = 1.0
 anim_speed_max = 1.0
 
@@ -141,6 +137,10 @@ stream_1/stream = ExtResource("10_ifrio")
 stream_2/stream = ExtResource("11_hf718")
 stream_3/stream = ExtResource("12_tb07w")
 stream_4/stream = ExtResource("13_8pwv3")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ri8l3"]
+radius = 0.109079
+height = 1.510392
 
 [node name="sword_viewmodel" type="Node3D" unique_id=1229960457 node_paths=PackedStringArray("damage_sound", "swing_sound", "block_sound", "equip_sound", "damage_component", "blood_drip", "bloodtimer", "weapon_mesh", "trail")]
 transform = Transform3D(-5.4639237e-08, 0, -1.25, 0, 1.25, 0, 1.25, 0, -5.4639237e-08, 0, 0, 0)
@@ -194,16 +194,12 @@ stance_damage_value = 0.33
 damage_interval = 0.15000000000000002
 metadata/_custom_type_script = "uid://dlsydctoxqbwy"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube2/DamageComponent" unique_id=1191822061]
-transform = Transform3D(0.99999607, 1.4714897e-07, 3.0361116e-07, -1.7601997e-07, 0.99999774, 7.5691787e-07, -6.891787e-08, 3.4279947e-07, 1.0000019, -2.188608e-08, -0.14910054, -5.1077222e-08)
-shape = SubResource("CapsuleShape3D_ri8l3")
-debug_color = Color(12.204194, 0.42517358, 15.742509, 1)
-
 [node name="Blood_Hits_H1" type="GPUParticles3D" parent="Cube2" unique_id=1070103251]
 transform = Transform3D(0.99999964, 1.4210855e-14, -7.1054274e-15, 0, 0.99999976, -4.2351647e-22, -3.5527137e-15, 0, 0.9999999, -8.460143e-09, -0.09677294, -0.0017595587)
 material_override = SubResource("ShaderMaterial_tm5be")
 emitting = false
-amount = 4
+amount = 2
+lifetime = 3.0
 randomness = 1.0
 fixed_fps = 60
 transform_align = 3

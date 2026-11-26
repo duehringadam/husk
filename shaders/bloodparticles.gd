@@ -30,8 +30,12 @@ func take_damage() -> void:
 	get_tree().current_scene.add_child(decal)
 
 	decal.global_position = hit_point
-
-	decal.global_transform.basis = Basis.looking_at(hit_normal, Vector3.UP)
+	
+	var up := Vector3.UP
+	if abs(hit_normal.dot(Vector3.UP)) > 0.999:
+		up = Vector3.RIGHT # or Vector3.FORWARD
+		
+	decal.global_transform.basis = Basis.looking_at(hit_normal, up)
 	
 	decal.rotate_object_local(Vector3.RIGHT, deg_to_rad(-90))
 

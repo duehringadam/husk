@@ -14,11 +14,12 @@ func _ready() -> void:
 	animation_tree["parameters/playback"].connect("state_finished", _anim_finished)
 
 func _on_attack_state_entered() -> void:
-	if attack_cooldown.time_left > 0:
-		state_chart.send_event("back_away")
-		
-	attack_cooldown.wait_time = attack_cooldown_time
-	attack_cooldown.start()
+	#print("ENTER:" + str(attack_cooldown.time_left))
+	#if attack_cooldown.time_left > 0:
+		#state_chart.send_event("back_away")
+	#elif attack_cooldown.time_left <= 0:
+		#attack_cooldown.wait_time = attack_cooldown_time
+		#attack_cooldown.start()
 	
 	if source_npc.has_shield:
 		source_npc.is_blocking = false
@@ -37,6 +38,7 @@ func _on_attack_state_entered() -> void:
 		animation_tree.set("parameters/conditions/combo_attack", true)
 	
 func _on_attack_state_exited() -> void:
+	attack_counter = 1
 	animation_tree.set("parameters/conditions/combo_attack", false)
 	animation_tree.set("parameters/conditions/attack", false)
 	source_npc.activate_mainhand_weapon(false)

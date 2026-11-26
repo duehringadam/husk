@@ -39,19 +39,12 @@ uniform float blend_normal_scale : hint_range(-16.0, 16.0) = 1.0;
 // --- New Blend Roughness Uniform ---
 uniform float blend_roughness : hint_range(0.0, 1.0) = 0.5;
 
-// --- Vertical Blend Controls ---
-uniform float blend_offset : hint_range(-1.5, 1.0, 0.05) = -0.5;
-uniform float blend_smoothness : hint_range(0.01, 5.0, 0.05) = 0.5;
+// --- Vertex Color Blend Controls (-0.5 to 1.5 allows sliding completely off the mesh) ---
+uniform float blend_offset : hint_range(-0.5, 1.5, 0.01) = -0.2;
+uniform float blend_smoothness : hint_range(0.01, 1.0, 0.01) = 0.2;
 uniform bool invert_blend_direction = false;
 
-// Changed to a vec2 to pass both the local Y and the scale factor
-varying vec2 local_y_and_scale;
-
 void vertex() {
-	// Extract the absolute Y-scale factor from the model's transformation matrix
-	float y_scale = length(MODEL_MATRIX[1].xyz);
-	local_y_and_scale = vec2(VERTEX.y, y_scale);
-
 	// Custom camera projection calculation
 	float scale = 1.0 / tan(FOV * 0.5 * PI / -180.0);
 	PROJECTION_MATRIX[0][0] = scale / (-VIEWPORT_SIZE.x / VIEWPORT_SIZE.y);
@@ -72,21 +65,14 @@ void fragment() {
 	vec3 blend_rgb = blend_tex.rgb * BlendColor.rgb;
 	float blend_alpha = blend_tex.a * BlendColor.a;
 
-	// --- FIX HERE: Divide local_y by the extracted y_scale ---
-	float normalized_y = local_y_and_scale.x / local_y_and_scale.y;
+	// 3. Calculate the mask using Vertex Color (Red channel)
+	float mask_input = invert_blend_direction ? (1.0 - COLOR.r) : COLOR.r;
+	float vertical_mask = smoothstep(blend_offset - blend_smoothness, blend_offset + blend_smoothness, mask_input);
 
-	// 3. Calculate the vertical height mask using the normalized coordinate
-	float vertical_mask = smoothstep(blend_offset - blend_smoothness, blend_offset + blend_smoothness, normalized_y);
-
-	// 4. Handle direction inversion if selected
-	if (invert_blend_direction) {
-		vertical_mask = 1.0 - vertical_mask;
-	}
-
-	// 5. Compute final overlay factor
+	// 4. Compute final overlay factor
 	float final_overlay_weight = blend_alpha * vertical_mask;
 
-	// 6. Layer the blend texture color over the base color
+	// 5. Layer the blend texture color over the base color
 	ALBEDO = mix(base_color, blend_rgb, final_overlay_weight);
 
 	// Original material properties
@@ -94,15 +80,14 @@ void fragment() {
 	METALLIC = metallic_tex * metallic;
 	SPECULAR = specular;
 
-	// 7. Calculate and Mix Roughness Channel
+	// 6. Calculate and Mix Roughness Channel
 	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
 	float base_roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
 	float final_base_roughness = base_roughness_tex * roughness;
 	
-	// Blend the calculated base roughness with the new custom blend value
 	ROUGHNESS = mix(final_base_roughness, blend_roughness, final_overlay_weight);
 
-	// 8. Process and Mix the Normal Maps
+	// 7. Process and Mix the Normal Maps
 	vec3 base_normal = texture(texture_normal, base_uv).rgb;
 	vec3 blend_normal = texture(BlendNormal, blend_uv).rgb;
 	

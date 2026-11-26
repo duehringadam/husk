@@ -282,15 +282,13 @@ shader_parameter/uv1_scale = Vector3(0, 0, 0)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(0, 0, 0)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
-shader_parameter/FOV = 75.0
 shader_parameter/BlendTexture = ExtResource("4_ebnxs")
-shader_parameter/BlendColor = Color(0.9, 0, 0, 1)
 shader_parameter/blend_uv_scale = Vector2(2, 2)
 shader_parameter/blend_uv_offset = Vector2(0, 0)
 shader_parameter/BlendNormal = ExtResource("3_6wr7t")
 shader_parameter/blend_normal_scale = 1.0
 shader_parameter/blend_roughness = 0.5
-shader_parameter/blend_offset = -1.0
+shader_parameter/blend_offset = 1.499999955296
 shader_parameter/blend_smoothness = 0.00999999977648
 shader_parameter/invert_blend_direction = true
 
@@ -331,15 +329,13 @@ shader_parameter/uv1_scale = Vector3(0, 0, 0)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(0, 0, 0)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
-shader_parameter/FOV = 75.0
 shader_parameter/BlendTexture = ExtResource("4_ebnxs")
-shader_parameter/BlendColor = Color(0.9, 0, 0, 1)
 shader_parameter/blend_uv_scale = Vector2(2, 2)
 shader_parameter/blend_uv_offset = Vector2(-0.855, 0.465)
 shader_parameter/BlendNormal = ExtResource("3_6wr7t")
 shader_parameter/blend_normal_scale = 1.0
 shader_parameter/blend_roughness = 0.22400001064
-shader_parameter/blend_offset = -1.0
+shader_parameter/blend_offset = 1.499999955296
 shader_parameter/blend_smoothness = 0.00999999977648
 shader_parameter/invert_blend_direction = true
 
@@ -21885,7 +21881,7 @@ transform = Transform3D(0.46467146, 0.87546974, -0.13278958, -0.017884104, 0.159
 transform = Transform3D(0.035707187, -0.003662018, 0.06585277, 0.065547064, 0.010281255, -0.034969684, -0.007319857, 0.07420165, 0.00809532, 0, 0, 0)
 
 [node name="varsoi_male" type="Node3D" parent="Root/Standing Melee Attack Kick Ver_ 1" unique_id=85423772]
-transform = Transform3D(14.289507, 0.27168205, 0.4757552, -0.4304686, -2.1137493, 14.136366, 0.3388969, -14.140308, -2.1040194, 0.12347473, -0.8484094, 5.0997753)
+transform = Transform3D(14.289508, 0.27168205, 0.4757552, -0.43046862, -2.1137493, 14.136366, 0.3388969, -14.140308, -2.1040194, 0.12347473, -0.8484094, 5.0997753)
 
 [node name="Skeleton3D" type="Skeleton3D" parent="Root/Standing Melee Attack Kick Ver_ 1/varsoi_male" unique_id=1167163448]
 bones/0/name = "root"
@@ -22716,19 +22712,14 @@ stream = ExtResource("5_cyivd")
 volume_db = 6.0
 max_db = 6.0
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Root/Standing Melee Attack Kick Ver_ 1/varsoi_male/Skeleton3D/BoneAttachment3D" unique_id=918722723]
-collision_mask = 12
-
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Root/Standing Melee Attack Kick Ver_ 1/varsoi_male/Skeleton3D/BoneAttachment3D/StaticBody3D" unique_id=1932857124]
-transform = Transform3D(0.9997401, -0.014713239, -0.017419314, 0.013438921, 0.9973852, -0.0711334, 0.018419392, 0.07088109, 0.997323, 0.021642178, 0.42526847, -0.051219285)
-shape = SubResource("CapsuleShape3D_xg154")
-debug_color = Color(1, 0, 0, 0.41960785)
-
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Root/Standing Melee Attack Kick Ver_ 1" unique_id=1406935326]
 libraries/ = SubResource("AnimationLibrary_rnngo")
 autoplay = &"RESET"
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1832335950]
+volume_db = 6.0
+max_db = 6.0
+bus = &"SFX"
 
 [node name="kick_timer" type="Timer" parent="." unique_id=1033206226]
 unique_name_in_owner = true

@@ -1,9 +1,39 @@
 [gd_resource type="Resource" script_class="item" format=3 uid="uid://rjdggj2h078e"]
 
 [ext_resource type="Script" uid="uid://dcfd18dx8x1bm" path="res://item/scripts/item.gd" id="1_hrhdy"]
+[ext_resource type="Script" uid="uid://vqsnjxr1425q" path="res://item/scripts/item_animations.gd" id="1_rabns"]
 [ext_resource type="Texture2D" uid="uid://b5esdvtqwvepd" path="res://item/icons/magic/explosion.svg/icons/ffffff/000000/1x1/lorc/burning-blobs.svg" id="2_rabns"]
+[ext_resource type="AnimationLibrary" uid="uid://brptxm7won7ul" path="res://Player/hands/animations/hands/non_directional_hands/non_directional_hands.res" id="2_vbup0"]
 [ext_resource type="PackedScene" uid="uid://bjs54af6e8ib1" path="res://item/weapons/torch/torch.tscn" id="3_vbup0"]
 [ext_resource type="Script" uid="uid://bbtfrupllo3w6" path="res://item/scripts/item_stat.gd" id="4_tdixe"]
+
+[sub_resource type="Resource" id="Resource_v4udn"]
+script = ExtResource("1_rabns")
+target_libraries = Array[AnimationLibrary]([ExtResource("2_vbup0")])
+idle = ""
+equip = ""
+mainhand_lower = ""
+mainhand_kick = null
+attack_1 = ""
+attack_2 = ""
+attack_3 = ""
+heavy_attack = ""
+mainhand_ranged_aim = ""
+mainhand_ranged_shoot = ""
+block_start = ""
+block_hit = ""
+block_stun = ""
+activate = "torch_ATTACK"
+deactivate = "torch_deactivate"
+offhand_kick = "torch_kick"
+offhand_idle = "torch_IDLE"
+offhand_equip = "torch_TO"
+offhand_block_hit = ""
+offhand_block_idle = ""
+offhand_block_stun = ""
+offhand_cant_use = ""
+offhand_lower = "spell_lower"
+metadata/_custom_type_script = "uid://vqsnjxr1425q"
 
 [sub_resource type="Resource" id="Resource_uhtxs"]
 script = ExtResource("4_tdixe")
@@ -17,6 +47,7 @@ item_icon = ExtResource("2_rabns")
 item_type = 1
 item_stats = SubResource("Resource_uhtxs")
 item_scene = ExtResource("3_vbup0")
+animations = SubResource("Resource_v4udn")
 position = Vector3(-0.022877514, 0.1358062, 0.01798147)
 rotation = Vector3(-0.015175995, -0.018091528, 0.012206954)
 metadata/_custom_type_script = "uid://dcfd18dx8x1bm"

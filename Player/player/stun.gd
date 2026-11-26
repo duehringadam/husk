@@ -5,7 +5,7 @@ extends Node
 @export var animation_tree: AnimationTree
 @export var left_bone_attach: BoneAttachment3D
 @export var right_bone_attach: BoneAttachment3D
-@onready var stun_sfx: AudioStreamPlayer3D = $"../stunSFX"
+@onready var stun_sfx: AudioStreamPlayer3D = $"../../../../../stunSFX"
 @onready var stun_timer: Timer = $"../stunTimer"
 
 func _on_stun_state_entered() -> void:
@@ -35,7 +35,7 @@ func _on_stun_state_exited() -> void:
 
 
 func _on_stun_state_physics_processing(delta: float) -> void:
-	GamePiecesEventBus.slow_player_requested(4)
+	GamePiecesEventBus.slow_player_requested(10)
 
 
 func _on_stun_timer_timeout() -> void:

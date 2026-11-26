@@ -41,7 +41,6 @@ func _on_aggrotimer_timeout() -> void:
 	lose_aggro = true
 	is_aggro = false
 
-
 func _on_body_entered(body: Node3D) -> void:
 	if body is Player:
 		has_player = true

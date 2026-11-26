@@ -54,6 +54,7 @@ var telekinesis_hold_bool: bool = false
 @export var heavy_attack: AnimationNodeAnimation
 @export var mainhand_lower: AnimationNodeAnimation
 @export var twohand_equip: AnimationNodeAnimation
+@export var mainhand_kick: AnimationNodeAnimation
 
 @export_subgroup("mainhand block")
 @export var block_start: AnimationNodeAnimation
@@ -75,6 +76,7 @@ var telekinesis_hold_bool: bool = false
 @export var offhand_block_hit: AnimationNodeAnimation
 @export var offhand_block_stun: AnimationNodeAnimation
 @export var offhand_cant_use: AnimationNodeAnimation
+@export var offhand_kick: AnimationNodeAnimation
 
 var mainhand_animation_resources: ItemAnimations
 var offhand_animation_resources: ItemAnimations
@@ -101,9 +103,8 @@ func _set_item(new_item: item):
 					offhand_animation_resources = new_item.animations
 					equip_offhand(new_item)
 				ItemEquippableType.ITEM_EQUIPPABLE_TYPES.WEAPON:
-					mainhand_weapon = new_item
 					mainhand_animation_resources = new_item.animations
-					equip_mainhand(mainhand_weapon)
+					equip_mainhand(new_item)
 				ItemEquippableType.ITEM_EQUIPPABLE_TYPES.ARMOR:
 					if new_item.item_category == ItemEquippableType.ITEM_WEAPON_CATEGORY.CHEST_ARMOR:
 						equipped_armor = new_item
@@ -145,6 +146,7 @@ func equip_mainhand(new_item: item):
 		unequip_offhand()
 	if bone_attachment.get_child_count() > 0:
 		unequip_mainhand(new_item)
+	mainhand_weapon = new_item
 	
 	var item_add = new_item.item_scene.instantiate()
 	
@@ -175,8 +177,10 @@ func set_mainhand_animations():
 			idle.animation = mainhand_animation_resources.idle
 			equip.animation = mainhand_animation_resources.equip
 			mainhand_ranged_aim.animation = mainhand_animation_resources.mainhand_ranged_aim
+			mainhand_kick.animation = mainhand_animation_resources.mainhand_kick
 			mainhand_ranged_shoot.animation = mainhand_animation_resources.mainhand_ranged_shoot
 		else:
+			mainhand_kick.animation = mainhand_animation_resources.mainhand_kick
 			idle.animation = mainhand_animation_resources.idle
 			equip.animation = mainhand_animation_resources.equip
 			attack_1.animation = mainhand_animation_resources.attack_1
@@ -196,12 +200,14 @@ func set_mainhand_animations():
 			animation_tree.set("parameters/mainhandBlockBlendTree/Blend2/blend_amount", 0.0)
 			animation_tree.set("parameters/stunBlendTree/Blend2/blend_amount", 0.0)
 			animation_tree.set("parameters/idle/Blend2/blend_amount", 0.0)
+			animation_tree.set("parameters/kickBlendTree/AnimationNodeBlend2/blend_amount",0.0)
 		else:
 			animation_tree.set("parameters/attackBlendTree/offhandBlend/blend_amount", 1.0)
 			animation_tree.set("parameters/heavyAttackBlendTree/offhandBlend/blend_amount", 1.0)
 			animation_tree.set("parameters/mainhandBlockBlendTree/Blend2/blend_amount", 1.0)
 			animation_tree.set("parameters/stunBlendTree/Blend2/blend_amount", 1.0)
 			animation_tree.set("parameters/idle/Blend2/blend_amount", 1.0)
+			animation_tree.set("parameters/kickBlendTree/AnimationNodeBlend2/blend_amount",1.0)
 			
 	if offhand_weapon == null:
 		offhand_equip.animation = &"offhand_empty"
@@ -235,6 +241,7 @@ func set_offhand_animations():
 		offhand_block_idle.animation = offhand_animation_resources.offhand_block_idle
 		offhand_block_stun.animation = offhand_animation_resources.offhand_block_stun
 		offhand_cant_use.animation = offhand_animation_resources.offhand_cant_use
+		offhand_kick.animation = offhand_animation_resources.offhand_kick
 		
 		animation_tree.set("parameters/attackBlendTree/offhandBlend/blend_amount", 1.0)
 		animation_tree.set("parameters/heavyAttackBlendTree/offhandBlend/blend_amount", 1.0)
@@ -283,6 +290,9 @@ func equip_offhand(new_item: item):
 func unequip_mainhand(replacement_item: item = null):
 	for i in bone_attachment.get_children():
 		i.queue_free()
+	if mainhand_weapon.item_left_scene:
+		for i in left_bone_attachment.get_children():
+			i.queue_free()
 	mainhand_weapon = replacement_item
 	unequip_item.emit(null)
 	set_mainhand_animations()
@@ -316,7 +326,7 @@ func _on_damage_dealt(target: hurtbox_component) -> void:
 			bone_attachment.get_child(0).bloodtimer.start()
 	
 	var hands_material = hands.material_override
-	hands_material["shader_parameter/blend_offset"] += 0.075
+	hands_material["shader_parameter/blend_offset"] -= 0.075
 	
 
 

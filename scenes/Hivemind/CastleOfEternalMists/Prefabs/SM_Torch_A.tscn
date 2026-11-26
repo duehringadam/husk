@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cmrc6hxb0a6wm" path="res://components/percent_hp_damage_component.gd" id="2_a4fpb"]
 [ext_resource type="Material" uid="uid://biya" path="res://scenes/Hivemind/CastleOfEternalMists/URP/Art/Materials/Instances/M_IronTrim.tres" id="2_biya"]
-[ext_resource type="Texture2D" uid="uid://bgpuc5rjm2yh5" path="res://scenes/misc/Textures/Fire_SubUV_new.png" id="3_2x00u"]
-[ext_resource type="Texture2D" uid="uid://dgnarq1axwhae" path="res://scenes/misc/Textures/T_Fire01_Tiled_D_Yellow.png" id="5_hmcyp"]
-[ext_resource type="Texture2D" uid="uid://185sjxt7oawt" path="res://scenes/misc/Textures/T_Fire01_SubUV_normal.png" id="6_0nhv8"]
+[ext_resource type="Shader" uid="uid://bey0mqdeth2o0" path="res://addons/emberset/shaders/fx_surface_add.gdshader" id="3_2x00u"]
+[ext_resource type="Texture2D" uid="uid://b3cj7i8ouqaw5" path="res://addons/emberset/textures/noise_wisp.png" id="4_hkj55"]
+[ext_resource type="Texture2D" uid="uid://cfywcy2dpqir8" path="res://addons/emberset/textures/noise_soft.png" id="5_a4fpb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_near1"]
 resource_name = "M_IronTrim"
@@ -30,74 +30,70 @@ blend_shape_mode = 0
 [sub_resource type="SphereShape3D" id="SphereShape3D_ohhyp"]
 radius = 0.1
 
-[sub_resource type="Curve" id="Curve_67hdg"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 2
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2x00u"]
+render_priority = 0
+shader = ExtResource("3_2x00u")
+shader_parameter/noise_a = ExtResource("4_hkj55")
+shader_parameter/noise_b = ExtResource("5_a4fpb")
+shader_parameter/color_core = Color(1, 0.93, 0.7, 1)
+shader_parameter/color_mid = Color(1, 0.5, 0.08, 1)
+shader_parameter/color_edge = Color(0.8, 0.1, 0.02, 1)
+shader_parameter/emission = 1.15
+shader_parameter/alpha = 1.0
+shader_parameter/fade = 1.0
+shader_parameter/uv_mode = 0
+shader_parameter/swirl = 0.0
+shader_parameter/scale_a = Vector2(0.5, 1)
+shader_parameter/scroll_a = Vector2(0, 1)
+shader_parameter/scale_b = Vector2(0.5, 1)
+shader_parameter/scroll_b = Vector2(0.15, 0.8)
+shader_parameter/distort = 0.40400001919
+shader_parameter/blend_b = 0.5
+shader_parameter/fade_x = 0.34400001634
+shader_parameter/fade_top = 0.75
+shader_parameter/fade_bottom = 0.3790000180025
+shader_parameter/taper = 0.5170000245575
+shader_parameter/ring = Vector2(0, 0)
+shader_parameter/gain = 1.0
+shader_parameter/erosion = 0.1
+shader_parameter/erosion_life = 0.51200002432
+shader_parameter/softness = 0.15
+shader_parameter/ramp_width = 0.5240000241914801
+shader_parameter/fresnel = 0.0
+shader_parameter/billboard = true
 
-[sub_resource type="CurveTexture" id="CurveTexture_2x00u"]
-curve = SubResource("Curve_67hdg")
+[sub_resource type="Gradient" id="Gradient_hkj55"]
+offsets = PackedFloat32Array(0, 0.15, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
-[sub_resource type="Gradient" id="Gradient_q40tb"]
-colors = PackedColorArray(1, 1, 0, 1, 0, 0, 0, 1)
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_34ik0"]
+gradient = SubResource("Gradient_hkj55")
+width = 64
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_hkj55"]
-gradient = SubResource("Gradient_q40tb")
+[sub_resource type="Curve" id="Curve_a4fpb"]
+_data = [Vector2(0, 0.45), 0.0, 0.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.7), 0.0, 0.0, 0, 0]
+point_count = 3
 
-[sub_resource type="Curve" id="Curve_f5vj7"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.20224726), 0.0, 0.0, 0, 0]
-point_count = 2
+[sub_resource type="CurveTexture" id="CurveTexture_ib7hw"]
+width = 64
+curve = SubResource("Curve_a4fpb")
 
-[sub_resource type="CurveTexture" id="CurveTexture_a4fpb"]
-curve = SubResource("Curve_f5vj7")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2x00u"]
-lifetime_randomness = 1.0
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cmxxp"]
 emission_shape = 1
-emission_sphere_radius = 0.05
-angle_min = -720.0
-angle_max = 720.0
+emission_sphere_radius = 0.14
+inherit_velocity_ratio = -0.1
 direction = Vector3(0, 1, 0)
-gravity = Vector3(0, 2, 0)
-linear_accel_min = -2.23517e-06
-linear_accel_max = -2.23517e-06
-scale_min = 0.5
-scale_max = 1.5
-scale_curve = SubResource("CurveTexture_a4fpb")
-color_ramp = SubResource("GradientTexture1D_hkj55")
-alpha_curve = SubResource("CurveTexture_2x00u")
-anim_speed_min = 1.0
-anim_speed_max = 1.0
-turbulence_noise_speed = Vector3(0, 1, 0)
+initial_velocity_min = 0.25
+initial_velocity_max = 0.5
+gravity = Vector3(0, 0.25, 0)
+scale_min = 0.7
+scale_max = 1.1
+scale_curve = SubResource("CurveTexture_ib7hw")
+color_ramp = SubResource("GradientTexture1D_34ik0")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hkj55"]
-resource_local_to_scene = true
-transparency = 1
-diffuse_mode = 3
-specular_mode = 1
-vertex_color_use_as_albedo = true
-vertex_color_is_srgb = true
-albedo_color = Color(1, 0.5176471, 0, 1)
-albedo_texture = ExtResource("3_2x00u")
-emission_enabled = true
-emission = Color(1, 0.29748532, 0, 1)
-emission_energy_multiplier = 0.39
-emission_texture = ExtResource("5_hmcyp")
-normal_texture = ExtResource("6_0nhv8")
-backlight = Color(1, 1, 1, 1)
-billboard_mode = 3
-billboard_keep_scale = true
-particles_anim_h_frames = 6
-particles_anim_v_frames = 6
-particles_anim_loop = true
-grow_amount = -0.264
-proximity_fade_distance = 0.01
-distance_fade_max_distance = 1.0
-stencil_flags = 2
-
-[sub_resource type="QuadMesh" id="QuadMesh_a4fpb"]
-resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_hkj55")
-size = Vector2(0.2, 0.2)
+[sub_resource type="QuadMesh" id="QuadMesh_0yse0"]
+size = Vector2(2, 3.5)
+center_offset = Vector3(0, 0.75, 0)
 
 [node name="SM_Torch_A" type="Node3D" unique_id=1142107888]
 
@@ -125,18 +121,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03285253, 0.032521367, -0.
 shape = SubResource("SphereShape3D_ohhyp")
 debug_color = Color(0.9764706, 0, 0, 0.41960785)
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="SM_Torch_A_LOD0" unique_id=897028893]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27138656, 0.2199561, 0)
-amount = 16
-process_material = SubResource("ParticleProcessMaterial_2x00u")
-draw_pass_1 = SubResource("QuadMesh_a4fpb")
-
-[node name="OmniLight3D" type="OmniLight3D" parent="SM_Torch_A_LOD0/GPUParticles3D" unique_id=274809955]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19999999, 0, 0)
+[node name="OmniLight3D" type="OmniLight3D" parent="SM_Torch_A_LOD0" unique_id=274809955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47138655, 0.2199561, 0)
 light_color = Color(1, 0.62352943, 0, 1)
 light_energy = 0.75
 light_volumetric_fog_energy = 0.0
 light_bake_mode = 1
 omni_range = 10.0
+
+[node name="Flames" type="GPUParticles3D" parent="." unique_id=217521819]
+transform = Transform3D(0.14999992, 2.1653264e-09, 0, 6.2165824e-09, 0.15000002, 0, 0, 0, 0.15000007, -0.2745291, 0.21921913, -0.0160357)
+material_override = SubResource("ShaderMaterial_2x00u")
+cast_shadow = 0
+amount = 16
+randomness = 1.0
+fixed_fps = 60
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_cmxxp")
+draw_pass_1 = SubResource("QuadMesh_0yse0")
 
 [connection signal="tree_exiting" from="SM_Torch_A_LOD0/DamageComponent" to="SM_Torch_A_LOD0/DamageComponent" method="_on_tree_exiting"]

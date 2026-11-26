@@ -3,12 +3,10 @@ extends humanoid_npc
 @onready var vocalizations: AudioStreamPlayer3D = $vocalizations
 @onready var collision_shape_3d: CollisionShape3D = $CollisionShape3D
 
-
 func _physics_process(delta: float) -> void:
 	direction = navigation_agent.get_next_path_position() - global_transform.origin
 	direction = direction.normalized()
 	velocity = velocity.lerp(direction * SPEED, delta * 10)
-	
 	if !is_on_floor():
 		velocity.y -= ProjectSettings.get_setting("physics/3d/default_gravity")*delta
 	_push_rigid_bodies()
@@ -161,8 +159,15 @@ func _on_hurtbox_component_damage_blocked() -> void:
 			if current_state == "runBlendTree":
 				animation_tree.set("parameters/runBlendTree/shieldWalkHit/request",AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
+
 func sleep(duration: float):
 	state_chart.set_expression_property("death_special", true)
 	state_chart.send_event("sleep")
 	%sleepTimer.wait_time = duration
 	%sleepTimer.start()
+
+
+func _on_approach_detector_rapid_approach_detected() -> void:
+	if not target:
+		target = Global.player
+	state_chart.send_event("chase")

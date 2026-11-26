@@ -47,7 +47,7 @@ void fragment() {
 	EMISSION = ALBEDO * 1.0;
 
 	ALPHA = smoothstep(0.05, edge_softness, masked_noise);
-	DEPTH = 1.0 - (1.0 - FRAGCOORD.z) * 0.6;
+	DEPTH = 1.0 - (1.0 - FRAGCOORD.z) * 0.7;
 }
 
 //void light() {

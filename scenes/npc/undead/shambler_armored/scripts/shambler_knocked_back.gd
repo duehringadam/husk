@@ -13,6 +13,7 @@ func _ready() -> void:
 	animation_tree["parameters/playback"].connect("state_finished", _anim_finished)
 
 func _on_knocked_back_state_entered() -> void:
+	source_npc.physical_bone_simulator.influence = 0.0
 	source_npc.SPEED =0
 	animation_tree.set("parameters/conditions/stagger", true)
 	var kb_source: Node3D = state_chart.get_expression_property("knockback_source")

@@ -31,11 +31,15 @@ func _update_blocking(value: bool):
 	pass
 
 func _update_main_weapon(weapon: npc_weapon):
-	if weapon == null:return
+	if weapon == null:
+		return
 	await ready
 	main_weapon = weapon
 	animation_tree.tree_root = weapon.main_weapon_animation_state_machine
 	
+	if mainhand.get_child_count() > 0:
+		for i in mainhand.get_children():
+			i.queue_free()
 	if weapon.main_weapon_scene != null:
 		main_weapon_add = weapon.main_weapon_scene.instantiate()
 		main_weapon_add.position = weapon.main_weapon_position

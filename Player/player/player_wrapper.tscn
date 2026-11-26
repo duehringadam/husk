@@ -21,7 +21,7 @@ depth = 128
 noise = SubResource("FastNoiseLite_3no7l")
 seamless = true
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_kv8av"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fpumy"]
 resource_local_to_scene = true
 render_priority = 1
 shader = ExtResource("6_fpumy")
@@ -158,14 +158,8 @@ angular_limit_x/enabled = false
 angular_limit_y/enabled = false
 angular_limit_z/enabled = false
 
-[node name="Skeleton3D" parent="Head/Neck/Camera3D/playerHands/ghoul_arms2(1)/Armature" parent_id_path=PackedInt32Array(1178015951, 1078713948) index="0" unique_id=2092613228]
-bones/26/scale = Vector3(0.99999994, 1, 1)
-
-[node name="Hands" parent="Head/Neck/Camera3D/playerHands/ghoul_arms2(1)/Armature/Skeleton3D" index="0" unique_id=239782853]
-material_overlay = SubResource("ShaderMaterial_kv8av")
-
-[node name="leftBoneAttach" parent="Head/Neck/Camera3D/playerHands/ghoul_arms2(1)/Armature/Skeleton3D" index="2" unique_id=175715778]
-transform = Transform3D(0.58634454, 0.80181986, 0.11525061, 0.00064206374, -0.14273363, 0.98976016, 0.8100596, -0.5802667, -0.08420673, -0.61138296, -1.4548509, 0.61573076)
+[node name="Hands" parent="Head/Neck/Camera3D/playerHands/ghoul_arms2(1)/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1178015951, 2092613228) index="0" unique_id=239782853]
+material_overlay = SubResource("ShaderMaterial_fpumy")
 
 [node name="inventory" parent="hud" parent_id_path=PackedInt32Array(89617392) index="8" unique_id=227349631 node_paths=PackedStringArray("equipped_items")]
 equipped_items = {
@@ -176,7 +170,7 @@ equipped_items = {
 "offhand_equipped": null
 }
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." index="17" unique_id=1276511056]
+[node name="OmniLight3D2" type="OmniLight3D" parent="." index="17" unique_id=1276511056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1513219, 0)
 visible = false
 layers = 3
@@ -184,11 +178,6 @@ light_color = Color(0.8516858, 0.9016887, 1, 1)
 light_energy = 0.5
 shadow_enabled = true
 omni_range = 10.0
-
-[node name="OmniLight3D2" type="OmniLight3D" parent="." index="22" unique_id=1133606428]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0999999, -0.100000024)
-light_energy = 0.1
-shadow_enabled = true
 
 [connection signal="pickable_grabbed" from="Head/Neck/Camera3D/RayCast3D/RayCast3DInteractionController" to="Head/Neck/Camera3D/playerHands" method="_on_ray_cast_3d_interaction_controller_pickable_grabbed"]
 

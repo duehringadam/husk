@@ -13,4 +13,4 @@ func _process(delta: float) -> void:
 	var sample = noise.noise.get_noise_1d(time_passed)
 	sample = abs(sample)
 	
-	light.light_energy = clampf(sample, .1, 1.5)
+	light.light_energy = clampf(sample, .25, 1.5)

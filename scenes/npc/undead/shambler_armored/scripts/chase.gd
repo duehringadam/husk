@@ -57,7 +57,7 @@ func _on_chase_state_physics_processing(delta: float) -> void:
 	var target_pos := NavigationServer3D.map_get_closest_point(get_tree().current_scene.get_world_3d().get_navigation_map(),target.global_position)
 	
 	
-	var is_inside_navmesh: bool = target_pos.distance_to(target.global_position) < .5
+	var is_inside_navmesh: bool = target_pos.distance_to(target.global_position) < 1.0
 
 	if !is_inside_navmesh:
 		state_chart.send_event("back_away")
@@ -70,7 +70,7 @@ func _on_chase_state_physics_processing(delta: float) -> void:
 	if source_npc.global_position.distance_to(target.global_position) <= attack_range && source_npc.right_arm:
 		state_chart.send_event("attack")
 		
-	elif source_npc.global_position.distance_to(target.global_position) <= attack_range && !source_npc.right_arm:
+	elif source_npc.global_position.distance_to(target.global_position) > attack_range && !source_npc.right_arm:
 		state_chart.send_event("back_away")
 		
 	if source_npc.global_position.distance_to(target.global_position) >= lose_sight_range:

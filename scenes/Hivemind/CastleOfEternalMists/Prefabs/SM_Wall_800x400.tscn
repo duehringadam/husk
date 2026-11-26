@@ -23,9 +23,19 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_w50be"]
+size = Vector3(0.5000001, 4, 8)
+
 [node name="SM_Wall_800x400" type="Node3D" unique_id=1641570058]
 
 [node name="SM_Wall_800x400_LOD0" type="MeshInstance3D" parent="." unique_id=777166400]
 lod_bias = 0.05
 mesh = SubResource("ArrayMesh_w50be")
 surface_material_override/0 = ExtResource("2_bi55")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SM_Wall_800x400_LOD0" unique_id=1008412266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 2, 4)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SM_Wall_800x400_LOD0/StaticBody3D" unique_id=953107893]
+shape = SubResource("BoxShape3D_w50be")

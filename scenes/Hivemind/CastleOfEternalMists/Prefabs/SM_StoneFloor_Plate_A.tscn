@@ -38,6 +38,9 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_uu6jt"]
+size = Vector3(3.8662424, 0.2, 2.5550032)
+
 [node name="SM_StoneFloor_Plate_A" type="Node3D" unique_id=216652866]
 
 [node name="SM_StoneFloor_Plate_A_LOD0" type="MeshInstance3D" parent="." unique_id=2107046385]
@@ -45,3 +48,11 @@ lod_bias = 0.05
 mesh = SubResource("ArrayMesh_uu6jt")
 surface_material_override/0 = ExtResource("2_bjdo")
 surface_material_override/1 = ExtResource("2_uu6jt")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SM_StoneFloor_Plate_A_LOD0" unique_id=263149252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05581796, -0.006072521, -0.02668941)
+collision_layer = 2
+metadata/ground_type = "stone"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SM_StoneFloor_Plate_A_LOD0/StaticBody3D" unique_id=176097679]
+shape = SubResource("BoxShape3D_uu6jt")

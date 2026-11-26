@@ -23,6 +23,7 @@ var tween: Tween
 func _ready() -> void:
 	damage_component.source = Global.player
 	equip_sound.play()
+	trail.visible = false
 
 func activate(value: bool):
 	trail.visible = value

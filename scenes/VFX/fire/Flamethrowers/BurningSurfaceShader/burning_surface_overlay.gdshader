@@ -1,27 +1,27 @@
 shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_back;
 
-uniform vec3 ember_core : source_color = vec3(1.0, 0.95, 0.4);
-uniform vec3 ember_mid : source_color = vec3(1.0, 0.55, 0.1);
-uniform vec3 ember_edge : source_color = vec3(1.0, 0.25, 0.0);
-uniform vec3 char_color : source_color = vec3(0.12, 0.08, 0.05);
+instance uniform vec3 ember_core : source_color = vec3(1.0, 0.95, 0.4);
+instance uniform vec3 ember_mid : source_color = vec3(1.0, 0.55, 0.1);
+instance uniform vec3 ember_edge : source_color = vec3(1.0, 0.25, 0.0);
+instance uniform vec3 char_color : source_color = vec3(0.12, 0.08, 0.05);
 
-uniform float progress : hint_range(0.0, 1.0) = 0.65;
+instance uniform float progress : hint_range(0.0, 1.0) = 0.0;
 
-uniform float wave_density : hint_range(1.0, 50.0) = 15.0;
-uniform float wave_speed : hint_range(0.0, 10.0) = 3.0;
-uniform float wave_amplitude : hint_range(0.0, 1.0) = 0.35;
+instance uniform float wave_density : hint_range(1.0, 50.0) = 15.0;
+instance uniform float wave_speed : hint_range(0.0, 10.0) = 3.0;
+instance uniform float wave_amplitude : hint_range(0.0, 1.0) = 0.35;
 
-uniform float ember_brightness : hint_range(0.0, 30.0) = 18.0;
-uniform float noise_scale : hint_range(0.01, 12.0) = 0.2;
-uniform float edge_sharpness : hint_range(0.01, 1.0) = 0.22;
-uniform float char_opacity : hint_range(0.0, 1.0) = 0.85;
-uniform float turbulence : hint_range(0.0, 2.0) = 1.1;
-uniform float flicker_speed : hint_range(0.0, 15.0) = 8.5;
+instance uniform float ember_brightness : hint_range(0.0, 30.0) = 18.0;
+instance uniform float noise_scale : hint_range(0.01, 12.0) = 0.2;
+instance uniform float edge_sharpness : hint_range(0.01, 1.0) = 0.22;
+instance uniform float char_opacity : hint_range(0.0, 1.0) = 0.85;
+instance uniform float turbulence : hint_range(0.0, 2.0) = 1.1;
+instance uniform float flicker_speed : hint_range(0.0, 15.0) = 8.5;
 
 // --- NEW TIME CONTROL UNIFORMS ---
-uniform float time_scale_noise_slow : hint_range(0.0, 5.0) = 1.0;
-uniform float time_scale_noise_fast : hint_range(0.0, 5.0) = 1.0;
+instance uniform float time_scale_noise_slow : hint_range(0.0, 5.0) = 1.0;
+instance uniform float time_scale_noise_fast : hint_range(0.0, 5.0) = 1.0;
 uniform float time_scale_turbulence : hint_range(0.0, 5.0) = 1.0;
 uniform float time_scale_flicker    : hint_range(0.0, 5.0) = 1.0;
 

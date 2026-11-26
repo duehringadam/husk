@@ -964,7 +964,7 @@ unique_name_in_owner = true
 [node name="Camera3D" type="Camera3D" parent="Head/Neck" unique_id=1569056309 node_paths=PackedStringArray("target_camera")]
 unique_name_in_owner = true
 transform = Transform3D(0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0, 1, 0, 0, 0)
-cull_mask = 524285
+cull_mask = 524287
 current = true
 far = 6000.0
 script = ExtResource("2_yjj6r")
@@ -994,21 +994,20 @@ unique_name_in_owner = true
 
 [node name="Skeleton3D" parent="Head/Neck/Camera3D/playerHands/ghoul_arms2(1)/Armature" parent_id_path=PackedInt32Array(1178015951, 1078713948) index="0" unique_id=2092613228]
 bones/0/scale = Vector3(0.99999976, 1, 1.0000001)
+bones/26/scale = Vector3(0.99999994, 1, 1)
 
 [node name="Hands" parent="Head/Neck/Camera3D/playerHands/ghoul_arms2(1)/Armature/Skeleton3D" index="0" unique_id=239782853]
 material_overlay = SubResource("ShaderMaterial_yjj6r")
 
 [node name="rightBoneAttach" parent="Head/Neck/Camera3D/playerHands/ghoul_arms2(1)/Armature/Skeleton3D" index="1" unique_id=1069817460]
-transform = Transform3D(-5.6022685e-08, -0.9999931, 0.004389607, 2.8218602e-07, 0.004389594, 0.99998796, -0.999997, 5.726929e-08, 2.8193733e-07, 0.42589125, -1.5634501, 0.23740922)
+transform = Transform3D(-5.6022458e-08, -0.9999931, 0.004389607, 2.821861e-07, 0.004389595, 0.99998826, -0.99999666, 5.726963e-08, 2.8193728e-07, 0.42589125, -1.5634505, 0.2374092)
 
 [node name="leftBoneAttach" parent="Head/Neck/Camera3D/playerHands/ghoul_arms2(1)/Armature/Skeleton3D" index="2" unique_id=175715778]
-transform = Transform3D(0.5863446, 0.80181986, 0.11525062, 0.0006420917, -0.14273366, 0.98976016, 0.81005967, -0.5802667, -0.084206715, -0.61138296, -1.4548509, 0.61573076)
-
-[node name="rope_bow_viewmodel" parent="Head/Neck/Camera3D/playerHands/ghoul_arms2(1)/Armature/Skeleton3D/leftBoneAttach" index="0" unique_id=1831362017]
-transform = Transform3D(-0.9879149, -0.1318617, -0.08148764, -0.12335565, 0.9871244, -0.1018451, 0.09386771, -0.090562284, -0.99145913, 0.01534754, 0.26218015, 0.064358234)
+transform = Transform3D(0.58634454, 0.8018197, 0.11525086, 0.00064213824, -0.14273335, 0.98976046, 0.8100599, -0.5802669, -0.08420689, -0.61138314, -1.4548514, 0.615731)
 
 [node name="AnimationTree" parent="Head/Neck/Camera3D/playerHands/ghoul_arms2(1)" parent_id_path=PackedInt32Array(1178015951, 264221670) index="3" unique_id=1330822349]
 parameters/heavyAttackBlendTree/offhandBlend/blend_amount = 0.0
+parameters/kickBlendTree/Blend2/blend_amount = 0.0
 parameters/rangedBlendTree/Transition/current_state = ""
 parameters/rangedBlendTree/Transition/current_index = -1
 parameters/stunBlendTree/Blend2/blend_amount = 0.0
@@ -1561,6 +1560,13 @@ transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, -0.99999994, 0, 0.99999994, 
 shape = SubResource("SeparationRayShape3D_863th")
 disabled = true
 debug_color = Color(1, 0, 0, 1)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=504827980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.068181, -0.099993885)
+light_color = Color(0.7529412, 0.8901961, 0.6862745, 1)
+light_energy = 0.15
+shadow_enabled = true
+omni_range = 10.0
 
 [connection signal="equip_item" from="Head/Neck/Camera3D/playerHands" to="hurtbox_component" method="_on_player_hands_equip_item"]
 [connection signal="unequip_item" from="Head/Neck/Camera3D/playerHands" to="hurtbox_component" method="_on_player_hands_unequip_item"]

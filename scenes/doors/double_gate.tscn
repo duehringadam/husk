@@ -9,6 +9,7 @@
 [ext_resource type="Material" uid="uid://biya" path="res://scenes/Hivemind/CastleOfEternalMists/URP/Art/Materials/Instances/M_IronTrim.tres" id="6_qw13a"]
 [ext_resource type="AudioStream" uid="uid://do4j6li4h0pqd" path="res://sfx/environment/doors/metal_gate_close.ogg" id="7_7hlt4"]
 [ext_resource type="PackedScene" uid="uid://mwv1ujywgrt8" path="res://scenes/doors/one_sided_door.tscn" id="7_qw13a"]
+[ext_resource type="PackedScene" uid="uid://dhws2ueoubwwx" path="res://components/bounding_box_component.tscn" id="10_7hlt4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_irx8r"]
 size = Vector3(0.12823837, 2, 1.3000001)
@@ -124,6 +125,9 @@ metadata/interaction_container = Object(Node,"unique_name_in_owner":false,"proce
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.09999995, 1.0396032, -0.54848135)
 shape = SubResource("BoxShape3D_qw13a")
 debug_color = Color(0.9929448, 0, 0.25141734, 0.41960785)
+
+[node name="bounding_box_component" parent="." unique_id=326409759 node_paths=PackedStringArray("mesh") instance=ExtResource("10_7hlt4")]
+mesh = NodePath("../LockableInteractableDoor/Door")
 
 [connection signal="on_complete" from="LockableInteractableDoor/InteractionContainer/Closed/Open" to="LockableInteractableDoor" method="interact"]
 [connection signal="on_complete" from="LockableInteractableDoor/InteractionContainer/Open/Close" to="LockableInteractableDoor" method="interact"]

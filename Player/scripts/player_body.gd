@@ -47,16 +47,11 @@ func kick():
 	Global.player.stamina_component.modify_stamina(-30)
 	kick_damage_component.source = Global.player
 	SignalBus.emit_signal("kick_active", true)
-	var tween = get_tree().create_tween()
-	tween.tween_property(Global.player.camera,"fov",Global.camera_fov+10,.25)
 	is_kicking = true
 	animation_player.play("kick_new")
 	kick_timer.start()
 	await animation_player.animation_finished
 	SignalBus.emit_signal("kick_active", false)
-	tween.kill()
-	tween = get_tree().create_tween()
-	tween.tween_property(Global.player.camera,"fov",Global.camera_fov,.25)
 	is_kicking = false
 	
 	#var anim = animation_tree.get_animation("standing_kick")

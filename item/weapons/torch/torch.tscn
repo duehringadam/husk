@@ -4,13 +4,18 @@
 [ext_resource type="ArrayMesh" uid="uid://cx8krbdibowew" path="res://item/weapons/torch/torch_new_mesh.tres" id="2_8yado"]
 [ext_resource type="Shader" uid="uid://cba8frjri8tvn" path="res://shaders/player_shaders/shaders/first_person_arms.gdshader" id="3_8yado"]
 [ext_resource type="Texture2D" uid="uid://q22kupkxmx3w" path="res://item/weapons/torch/torch2.png" id="4_37hdr"]
-[ext_resource type="Material" uid="uid://djkfuqngh8ec2" path="res://item/spells/flame_spray/flame_spray_transparent_flame.tres" id="5_7g3t6"]
+[ext_resource type="Texture2D" uid="uid://bxpohr0jdwsy5" path="res://scenes/VFX/textures/T_Decal_Blood651aas_N.png" id="4_rk44x"]
+[ext_resource type="Texture2D" uid="uid://4aq0cvyrocvb" path="res://scenes/VFX/textures/T_Decal_Blood651aas.png" id="5_0avkb"]
 [ext_resource type="AudioStream" uid="uid://b1m60rkx5rn63" path="res://sfx/spells/fire/floraphonic-dragon-breathes-fire-3-191459.mp3" id="6_fx0yu"]
-[ext_resource type="Texture2D" uid="uid://bgpuc5rjm2yh5" path="res://scenes/misc/Textures/Fire_SubUV_new.png" id="7_8yado"]
-[ext_resource type="Texture2D" uid="uid://185sjxt7oawt" path="res://scenes/misc/Textures/T_Fire01_SubUV_normal.png" id="8_37hdr"]
+[ext_resource type="Script" uid="uid://boxi7d4dogpjl" path="res://scenes/VFX/fire/FireVFX/assets/BinbunVFX/fire_effects/src/script/vfx_fire_controller.gd" id="7_0avkb"]
+[ext_resource type="Shader" uid="uid://uhisdeey2wid" path="res://scenes/VFX/fire/FireVFX/assets/BinbunVFX/fire_effects/src/shader/smoke/smoke_01.gdshader" id="8_d08c8"]
+[ext_resource type="Script" uid="uid://tpesy3ixn6lc" path="res://scenes/3DForge/Prefabs/flickering_light.gd" id="9_0avkb"]
+[ext_resource type="Shader" uid="uid://ncxcy6nr0jg7" path="res://addons/emberset/shaders/fx_surface_add_first_person.gdshader" id="9_34ik0"]
 [ext_resource type="Script" uid="uid://dlsydctoxqbwy" path="res://components/damage_component.gd" id="9_37hdr"]
+[ext_resource type="Texture2D" uid="uid://b3cj7i8ouqaw5" path="res://addons/emberset/textures/noise_wisp.png" id="10_ib7hw"]
 [ext_resource type="AudioStream" uid="uid://b61abobdp5fx6" path="res://sfx/weapons/one handed/torch/Intense Torch Swoosh B.wav" id="10_vqvll"]
 [ext_resource type="AudioStream" uid="uid://cow2akq51ubg4" path="res://sfx/weapons/one handed/torch/Very Gentle Torch Loop.wav" id="11_ltult"]
+[ext_resource type="Texture2D" uid="uid://cfywcy2dpqir8" path="res://addons/emberset/textures/noise_soft.png" id="11_nqdb4"]
 [ext_resource type="AudioStream" uid="uid://bu2dp2npx52xl" path="res://sfx/weapons/one handed/torch/Torch Light C.wav" id="12_rk44x"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y56or"]
@@ -29,217 +34,162 @@ shader_parameter/uv1_scale = Vector3(0, 0, 0)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(0, 0, 0)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
-shader_parameter/FOV = 75.0
-shader_parameter/progress = 0.0
-shader_parameter/noise_softness = 0.05
+shader_parameter/BlendTexture = ExtResource("5_0avkb")
+shader_parameter/blend_uv_scale = Vector2(0, 0)
+shader_parameter/blend_uv_offset = Vector2(0, 0)
+shader_parameter/BlendNormal = ExtResource("4_rk44x")
+shader_parameter/blend_normal_scale = 1.0
+shader_parameter/blend_roughness = 0.5
+shader_parameter/blend_offset = 1.0
+shader_parameter/blend_smoothness = 0.00999999977648
+shader_parameter/invert_blend_direction = false
 
-[sub_resource type="Curve" id="Curve_tfl6a"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.48953974, 0.3820225), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_0eavj"]
-curve = SubResource("Curve_tfl6a")
-
-[sub_resource type="Gradient" id="Gradient_nd0mg"]
-colors = PackedColorArray(0.99999994, 0.86646223, 0.36267662, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_mkrx0"]
-gradient = SubResource("Gradient_nd0mg")
-
-[sub_resource type="Curve" id="Curve_n1efj"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.20224726), 0.0, 0.0, 0, 0]
+[sub_resource type="Curve" id="Curve_uq1ga"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.61603, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_rf353"]
-curve = SubResource("Curve_n1efj")
+[sub_resource type="CurveTexture" id="CurveTexture_oavus"]
+curve = SubResource("Curve_uq1ga")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kmm7d"]
-lifetime_randomness = 1.0
-emission_shape = 1
-emission_sphere_radius = 0.05
-angle_min = -720.0
-angle_max = 720.0
-direction = Vector3(0, 1, 0)
-gravity = Vector3(0, 4.8, 0)
-linear_accel_min = -2.23517e-06
-linear_accel_max = -2.23517e-06
-scale_min = 0.5
-scale_max = 1.5
-scale_curve = SubResource("CurveTexture_rf353")
-color_ramp = SubResource("GradientTexture1D_mkrx0")
-alpha_curve = SubResource("CurveTexture_0eavj")
-anim_speed_min = 1.0
-anim_speed_max = 1.0
-turbulence_noise_speed = Vector3(0, 1, 0)
+[sub_resource type="Gradient" id="Gradient_nv44e"]
+colors = PackedColorArray(1, 0, 0, 1, 0, 0, 0, 1)
 
-[sub_resource type="QuadMesh" id="QuadMesh_281om"]
-material = ExtResource("5_7g3t6")
-size = Vector2(0.25, 0.25)
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_83wed"]
+gradient = SubResource("Gradient_nv44e")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7g3t6"]
-lifetime_randomness = 1.0
-emission_shape = 1
-emission_sphere_radius = 0.05
-angle_min = -720.0
-angle_max = 720.0
-direction = Vector3(0, 1, 0)
-gravity = Vector3(0, 4.8, 0)
-linear_accel_min = -2.23517e-06
-linear_accel_max = -2.23517e-06
-scale_min = 0.5
-scale_max = 1.5
-scale_curve = SubResource("CurveTexture_rf353")
-color_ramp = SubResource("GradientTexture1D_mkrx0")
-alpha_curve = SubResource("CurveTexture_0eavj")
-anim_speed_min = 1.0
-anim_speed_max = 1.0
-turbulence_noise_speed = Vector3(0, 1, 0)
+[sub_resource type="Curve" id="Curve_qvroc"]
+_data = [Vector2(0, 0), 0.0, -0.108083, 0, 0, Vector2(0.731801, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.435691), 0.0, 0.0, 0, 0]
+point_count = 3
 
-[sub_resource type="Shader" id="Shader_ypiio"]
-code = "// NOTE: Shader automatically converted from Godot Engine 4.6.stable's StandardMaterial3D.
+[sub_resource type="CurveTexture" id="CurveTexture_bmxii"]
+curve = SubResource("Curve_qvroc")
 
-shader_type spatial;
-render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ib7hw"]
+direction = Vector3(1, 1, 0)
+spread = 2.0
+gravity = Vector3(0, 0.5, 0)
+scale_curve = SubResource("CurveTexture_bmxii")
+color_initial_ramp = SubResource("GradientTexture1D_83wed")
+alpha_curve = SubResource("CurveTexture_oavus")
 
-uniform vec4 albedo : source_color;
-uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
-uniform ivec2 albedo_texture_size;
-uniform float point_size : hint_range(0.1, 128.0, 0.1);
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_nv44e"]
+noise_type = 2
+fractal_type = 3
+fractal_octaves = 2
+fractal_ping_pong_strength = 6.235
 
-uniform float roughness : hint_range(0.0, 1.0);
-uniform sampler2D texture_metallic : hint_default_white, filter_linear_mipmap, repeat_enable;
-uniform vec4 metallic_texture_channel;
-uniform sampler2D texture_roughness : hint_roughness_r, filter_linear_mipmap, repeat_enable;
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_83wed"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_nv44e")
+seamless = true
 
-uniform float specular : hint_range(0.0, 1.0, 0.01);
-uniform float metallic : hint_range(0.0, 1.0, 0.01);
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_qvroc"]
+noise_type = 2
+fractal_octaves = 1
 
-uniform int particles_anim_h_frames : hint_range(1, 128);
-uniform int particles_anim_v_frames : hint_range(1, 128);
-uniform bool particles_anim_loop;
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bmxii"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_qvroc")
+seamless = true
+invert = true
+seamless_blend_skirt = 1.0
 
-uniform sampler2D texture_emission : source_color, hint_default_black, filter_linear_mipmap, repeat_enable;
-uniform vec4 emission : source_color;
-uniform float emission_energy : hint_range(0.0, 100.0, 0.01);
-
-uniform sampler2D texture_normal : hint_roughness_normal, filter_linear_mipmap, repeat_enable;
-uniform float normal_scale : hint_range(-16.0, 16.0);
-
-uniform vec3 uv1_scale;
-uniform vec3 uv1_offset;
-uniform vec3 uv2_scale;
-uniform vec3 uv2_offset;
-
-void vertex() {
-	// Vertex Color is sRGB: Enabled
-	if (!OUTPUT_IS_SRGB) {
-		COLOR.rgb = mix(
-				pow((COLOR.rgb + vec3(0.055)) * (1.0 / (1.0 + 0.055)), vec3(2.4)),
-				COLOR.rgb * (1.0 / 12.92),
-				lessThan(COLOR.rgb, vec3(0.04045)));
-	}
-
-	UV = UV * uv1_scale.xy + uv1_offset.xy;
-
-	// Billboard Mode: Particles
-	mat4 mat_world = mat4(
-			normalize(INV_VIEW_MATRIX[0]),
-			normalize(INV_VIEW_MATRIX[1]),
-			normalize(INV_VIEW_MATRIX[2]),
-			MODEL_MATRIX[3]);
-	mat_world = mat_world * mat4(
-			vec4(cos(INSTANCE_CUSTOM.x), -sin(INSTANCE_CUSTOM.x), 0.0, 0.0),
-			vec4(sin(INSTANCE_CUSTOM.x), cos(INSTANCE_CUSTOM.x), 0.0, 0.0),
-			vec4(0.0, 0.0, 1.0, 0.0),
-			vec4(0.0, 0.0, 0.0, 1.0));
-	MODELVIEW_MATRIX = VIEW_MATRIX * mat_world;
-
-	// Billboard Keep Scale: Enabled
-	MODELVIEW_MATRIX = MODELVIEW_MATRIX * mat4(
-			vec4(length(MODEL_MATRIX[0].xyz), 0.0, 0.0, 0.0),
-			vec4(0.0, length(MODEL_MATRIX[1].xyz), 0.0, 0.0),
-			vec4(0.0, 0.0, length(MODEL_MATRIX[2].xyz), 0.0),
-			vec4(0.0, 0.0, 0.0, 1.0));
-
-	MODELVIEW_NORMAL_MATRIX = mat3(MODELVIEW_MATRIX);
-
-	float h_frames = float(particles_anim_h_frames);
-	float v_frames = float(particles_anim_v_frames);
-	float particle_total_frames = float(particles_anim_h_frames * particles_anim_v_frames);
-	float particle_frame = floor(INSTANCE_CUSTOM.z * float(particle_total_frames));
-	if (!particles_anim_loop) {
-		particle_frame = clamp(particle_frame, 0.0, particle_total_frames - 1.0);
-	} else {
-		particle_frame = mod(particle_frame, particle_total_frames);
-	}
-	UV /= vec2(h_frames, v_frames);
-	UV += vec2(mod(particle_frame, h_frames) / h_frames, floor((particle_frame + 0.5) / h_frames) / v_frames);
-}
-
-void fragment() {
-	vec2 base_uv = UV;
-
-	vec4 albedo_tex = texture(texture_albedo, base_uv);
-
-	// Vertex Color Use as Albedo: Enabled
-	albedo_tex *= COLOR;
-
-	ALBEDO = albedo.rgb * albedo_tex.rgb;
-
-	float metallic_tex = dot(texture(texture_metallic, base_uv), metallic_texture_channel);
-	METALLIC = metallic_tex * metallic;
-	SPECULAR = specular;
-
-	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
-	float roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
-	ROUGHNESS = roughness_tex * roughness;
-
-	// Normal Map: Enabled
-	NORMAL_MAP = texture(texture_normal, base_uv).rgb;
-	NORMAL_MAP_DEPTH = normal_scale;
-
-	// Emission: Enabled
-	vec3 emission_tex = texture(texture_emission, base_uv).rgb;
-	// Emission Operator: Add
-	EMISSION = (emission.rgb + emission_tex) * emission_energy;
-	ALPHA *= albedo.a * albedo_tex.a;
-	DEPTH = 1.0 - (1.0 - FRAGCOORD.z) * 0.6;
-}
-"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_fx0yu"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nyy2s"]
 render_priority = 0
-shader = SubResource("Shader_ypiio")
-shader_parameter/albedo = Color(0.14572594, 0.15511778, 0.13840595, 1)
-shader_parameter/texture_albedo = ExtResource("7_8yado")
-shader_parameter/albedo_texture_size = Vector2i(512, 512)
-shader_parameter/point_size = 0.0
-shader_parameter/roughness = 0.0
-shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
-shader_parameter/specular = 0.5
-shader_parameter/metallic = 0.0
-shader_parameter/particles_anim_h_frames = 6
-shader_parameter/particles_anim_v_frames = 6
-shader_parameter/particles_anim_loop = true
-shader_parameter/emission = Color(0.11647535, 0.110223286, 0.10300217, 1)
-shader_parameter/emission_energy = 0.0
-shader_parameter/texture_normal = ExtResource("8_37hdr")
-shader_parameter/normal_scale = 0.0
-shader_parameter/uv1_scale = Vector3(1, 1, 1)
-shader_parameter/uv1_offset = Vector3(0, 0, 0)
-shader_parameter/uv2_scale = Vector3(1, 1, 1)
-shader_parameter/uv2_offset = Vector3(0, 0, 0)
+shader = ExtResource("8_d08c8")
+shader_parameter/noise_texture_1 = SubResource("NoiseTexture2D_83wed")
+shader_parameter/noise_texture_2 = SubResource("NoiseTexture2D_bmxii")
+shader_parameter/mask_from = Vector2(0.5, 0.5)
+shader_parameter/mask_scale = 0.4
+shader_parameter/edge_softness = 1.0
 
-[sub_resource type="QuadMesh" id="QuadMesh_vqvll"]
-material = SubResource("ShaderMaterial_fx0yu")
-size = Vector2(0.25, 0.25)
+[sub_resource type="QuadMesh" id="QuadMesh_nqdb4"]
+material = SubResource("ShaderMaterial_nyy2s")
+size = Vector2(0.5, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v2ur7"]
+render_priority = 0
+shader = ExtResource("9_34ik0")
+shader_parameter/noise_a = ExtResource("10_ib7hw")
+shader_parameter/noise_b = ExtResource("11_nqdb4")
+shader_parameter/color_core = Color(1, 0.93, 0.7, 1)
+shader_parameter/color_mid = Color(1, 0.5, 0.08, 1)
+shader_parameter/color_edge = Color(0.8, 0.1, 0.02, 1)
+shader_parameter/emission = 1.15
+shader_parameter/alpha = 1.0
+shader_parameter/fade = 1.0
+shader_parameter/uv_mode = 0
+shader_parameter/swirl = 0.0
+shader_parameter/scale_a = Vector2(0.5, 1)
+shader_parameter/scroll_a = Vector2(0, 1)
+shader_parameter/scale_b = Vector2(0.5, 1)
+shader_parameter/scroll_b = Vector2(0.15, 0.8)
+shader_parameter/distort = 0.40400001919
+shader_parameter/blend_b = 0.5
+shader_parameter/fade_x = 0.34400001634
+shader_parameter/fade_top = 0.75
+shader_parameter/fade_bottom = 0.3790000180025
+shader_parameter/taper = 0.5170000245575
+shader_parameter/ring = Vector2(0, 0)
+shader_parameter/gain = 1.0
+shader_parameter/erosion = 0.1
+shader_parameter/erosion_life = 0.51200002432
+shader_parameter/softness = 0.15
+shader_parameter/ramp_width = 0.5240000241914801
+shader_parameter/fresnel = 0.0
+shader_parameter/billboard = true
+
+[sub_resource type="Gradient" id="Gradient_l4ma7"]
+offsets = PackedFloat32Array(0, 0.15, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_34ik0"]
+gradient = SubResource("Gradient_l4ma7")
+width = 64
+
+[sub_resource type="Curve" id="Curve_5f0ue"]
+_data = [Vector2(0, 0.45), 0.0, 0.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.7), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_ib7hw"]
+width = 64
+curve = SubResource("Curve_5f0ue")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1ndw3"]
+emission_shape = 1
+emission_sphere_radius = 0.14
+inherit_velocity_ratio = -0.1
+direction = Vector3(0, 1, 0)
+initial_velocity_min = 0.25
+initial_velocity_max = 0.5
+gravity = Vector3(0, 0.25, 0)
+scale_min = 0.7
+scale_max = 1.1
+scale_curve = SubResource("CurveTexture_ib7hw")
+color_ramp = SubResource("GradientTexture1D_34ik0")
+
+[sub_resource type="QuadMesh" id="QuadMesh_052vu"]
+size = Vector2(2, 3.5)
+center_offset = Vector3(0, 0.75, 0)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_kur6e"]
+frequency = 1.0
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_v4udn"]
+width = 256
+height = 256
+depth = 128
+noise = SubResource("FastNoiseLite_kur6e")
+seamless = true
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_j1pv0"]
 radius = 0.29785156
 height = 1.6591797
 
 [node name="torch2" type="Node3D" unique_id=1499434917]
-transform = Transform3D(1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000006, 0, 0, 0)
+transform = Transform3D(0.99992007, 0.012662666, 0, -0.012662666, 0.99992007, 0, 0, 0, 1.0000006, 0, 0, 0)
 script = ExtResource("1_j5772")
 
 [node name="torch" type="MeshInstance3D" parent="." unique_id=558480167]
@@ -248,33 +198,61 @@ cast_shadow = 0
 mesh = ExtResource("2_8yado")
 surface_material_override/0 = SubResource("ShaderMaterial_y56or")
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="torch" unique_id=322486797]
-transform = Transform3D(-0.062351882, 1.6576858, 6.456976, 2.2477472, 6.0843635, -1.5403192, -6.276, 2.162644, -0.6158135, 0.11984826, 2.6209245, 0.019013643)
+[node name="Fire_07" type="Node3D" parent="torch" unique_id=931395375]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 2.9006634, 0)
+script = ExtResource("7_0avkb")
+
+[node name="marker" type="RemoteTransform3D" parent="torch/Fire_07" unique_id=2067821333]
+transform = Transform3D(0.99999976, -2.7939677e-09, 0, -2.7939677e-09, 0.9999999, 0, 0, 0, 0.99999994, 0.022283584, -0.018748522, 0.019817054)
+remote_path = NodePath("../Flames")
+update_rotation = false
+update_scale = false
+
+[node name="Smoke" type="GPUParticles3D" parent="torch/Fire_07" unique_id=1246622880]
+transform = Transform3D(1.0000002, 7.1054274e-15, 0, 0, 1, 0, 0, 0, 1, -0.0069732442, -0.3210945, -0.014820904)
+sorting_offset = -0.1
+amount = 24
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_ib7hw")
+draw_pass_1 = SubResource("QuadMesh_nqdb4")
+
+[node name="Flames" type="GPUParticles3D" parent="torch/Fire_07" unique_id=66946757]
+transform = Transform3D(0.14999992, 2.1653264e-09, 0, 6.2165824e-09, 0.15000002, 0, 0, 0, 0.15000007, 0.025755994, 0.37503317, -0.0160357)
+top_level = true
+material_override = SubResource("ShaderMaterial_v2ur7")
 cast_shadow = 0
 amount = 16
-lifetime = 0.5
+randomness = 1.0
+fixed_fps = 60
 local_coords = true
-process_material = SubResource("ParticleProcessMaterial_kmm7d")
-draw_pass_1 = SubResource("QuadMesh_281om")
+process_material = SubResource("ParticleProcessMaterial_1ndw3")
+draw_pass_1 = SubResource("QuadMesh_052vu")
 
-[node name="firesfx" type="AudioStreamPlayer3D" parent="torch/GPUParticles3D" unique_id=1790808893]
+[node name="firesfx" type="AudioStreamPlayer3D" parent="torch/Fire_07" unique_id=1790808893]
+transform = Transform3D(-0.062351845, 1.6576849, 6.45698, 2.247746, 6.0843616, -1.5403177, -6.275997, 2.1626425, -0.61581415, 0, 0, 0)
 stream = ExtResource("6_fx0yu")
 max_distance = 5.0
 bus = &"SFX"
 
-[node name="OmniLight3D" type="OmniLight3D" parent="torch/GPUParticles3D" unique_id=1600120640]
-transform = Transform3D(0.9999993, 8.940697e-08, 1.1175871e-07, -2.9802322e-08, 0.9999994, 3.5390258e-07, 4.4703484e-08, -4.0978193e-08, 1.0000005, -0.017653786, 0.061298758, 0.075301334)
-light_color = Color(1, 0.3882353, 0, 1)
+[node name="OmniLight3D" type="OmniLight3D" parent="torch/Fire_07" unique_id=1600120640 node_paths=PackedStringArray("light")]
+transform = Transform3D(-0.009352744, 0.24865288, 0.9685476, 0.3371621, 0.91265476, -0.23104784, -0.9414002, 0.32439658, -0.09237214, 0.78413117, 0, 0)
+light_color = Color(1, 0.64705884, 0, 1)
 light_volumetric_fog_energy = 0.0
 shadow_enabled = true
 omni_range = 15.0
+script = ExtResource("9_0avkb")
+noise = SubResource("NoiseTexture3D_v4udn")
+light = NodePath(".")
 
-[node name="GPUParticles3D2" type="GPUParticles3D" parent="torch" unique_id=1823637282]
-transform = Transform3D(-0.062351882, 1.6576858, 6.456976, 2.2477472, 6.084364, -1.5403197, -6.276002, 2.162644, -0.6158135, 0.21131203, 2.9101725, 0.019013643)
-cast_shadow = 0
-amount = 16
-process_material = SubResource("ParticleProcessMaterial_7g3t6")
-draw_pass_1 = SubResource("QuadMesh_vqvll")
+[node name="OmniLight3D2" type="OmniLight3D" parent="torch/Fire_07" unique_id=891341718 node_paths=PackedStringArray("light")]
+transform = Transform3D(-0.009352744, 0.24865288, 0.9685476, 0.3371621, 0.91265476, -0.23104784, -0.9414002, 0.32439658, -0.09237214, -0.79094124, 0, 0)
+light_color = Color(1, 0.64705884, 0, 1)
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+omni_range = 15.0
+script = ExtResource("9_0avkb")
+noise = SubResource("NoiseTexture3D_v4udn")
+light = NodePath(".")
 
 [node name="DamageComponent" type="Area3D" parent="." unique_id=130713800]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74975884, 0)

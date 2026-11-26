@@ -8,6 +8,8 @@ extends Node
 @export var animation_tree: AnimationTree
 @export var state_chart: StateChart
 
+@export var approach_detector: ApproachDetector
+
 @onready var back_away_timer: Timer = %backAwayTimer
 
 var target
@@ -32,8 +34,6 @@ func _on_back_away_state_exited() -> void:
 func _on_back_away_state_physics_processing(delta: float) -> void:
 	if not target:
 		state_chart.send_event("idle")
-	
-		
 	
 	if target:
 		var to_target = (target.global_position - source_npc.global_position).normalized()

@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://c1umunjvds4lb"]
 
 [ext_resource type="Script" uid="uid://bhg2f71yxm1lc" path="res://components/current_level_area_component.gd" id="1_hw5ob"]
+[ext_resource type="Theme" uid="uid://duc0j73rblgge" path="res://fonts/text_theme.tres" id="2_4gfci"]
+[ext_resource type="Material" uid="uid://b4dw3kd6awhjn" path="res://Player/UI/ui_noise_mask.tres" id="2_h5yq5"]
+[ext_resource type="AudioStream" uid="uid://d25v1ianrb531" path="res://sfx/UI/Banish 004.wav" id="3_meph4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_j1pv0"]
 
@@ -9,5 +12,40 @@ script = ExtResource("1_hw5ob")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1348481280]
 shape = SubResource("BoxShape3D_j1pv0")
+
+[node name="Control" type="Control" parent="." unique_id=1573041805]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="RichTextLabel" parent="Control" unique_id=1912343267]
+material = ExtResource("2_h5yq5")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -654.0
+offset_top = -198.0
+offset_right = 654.0
+offset_bottom = -104.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_4gfci")
+bbcode_enabled = true
+text = "[u]Test[/u]"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="areaEnterSound" type="AudioStreamPlayer" parent="." unique_id=2095085180]
+stream = ExtResource("3_meph4")
+bus = &"SFX"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

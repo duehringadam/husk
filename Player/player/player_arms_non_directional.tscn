@@ -42,6 +42,8 @@
 [ext_resource type="AnimationNodeAnimation" uid="uid://b76b5u78eh7ts" path="res://Player/hands/animations/hands/non_directional_hands/animation tree resources/offhand/offhand_cant_use.tres" id="30_qs5di"]
 [ext_resource type="Script" uid="uid://bwkkao308b3d2" path="res://Player/scripts/weapon_block.gd" id="30_uaqwn"]
 [ext_resource type="AnimationNodeAnimation" uid="uid://c5qpx1kypunh7" path="res://Player/hands/animations/hands/non_directional_hands/animation tree resources/offhand/offhand_stun.tres" id="31_7k3g1"]
+[ext_resource type="AnimationNodeAnimation" uid="uid://bftv8fmo5645j" path="res://Player/hands/animations/hands/non_directional_hands/animation tree resources/mainhand/mainhand_kick.tres" id="32_nmoj1"]
+[ext_resource type="AnimationNodeAnimation" uid="uid://cini51hb2xlhm" path="res://Player/hands/animations/hands/non_directional_hands/animation tree resources/offhand/offhand_kick.tres" id="33_ddh47"]
 [ext_resource type="AnimationNodeAnimation" uid="uid://dh2cdgdbcqimm" path="res://Player/hands/animations/hands/non_directional_hands/animation tree resources/mainhand/ranged/mainhand_ranged_shoot.tres" id="34_pj710"]
 [ext_resource type="AnimationNodeAnimation" uid="uid://s0y8gffdohia" path="res://Player/hands/animations/hands/non_directional_hands/animation tree resources/mainhand/ranged/mainhand_ranged_aim.tres" id="35_truim"]
 [ext_resource type="Script" uid="uid://dxoqe73rfoqbm" path="res://Player/player/stun.gd" id="39_adxgc"]
@@ -50,6 +52,7 @@
 [ext_resource type="AudioStream" uid="uid://cxaiegc58ql2r" path="res://sfx/UI/Fantasy_Game_Item_Pickup_Leather_Armor.wav" id="43_qe8i1"]
 [ext_resource type="Script" uid="uid://iv2706kf1uf6" path="res://Player/scripts/aim_ranged.gd" id="47_cah3s"]
 [ext_resource type="Script" uid="uid://cxba501f26fol" path="res://Player/scripts/shoot.gd" id="48_ovbmv"]
+[ext_resource type="Script" uid="uid://bu710b1qq1p3k" path="res://Player/player/arms_kick.gd" id="50_pj710"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_yp3qj"]
 graph_offset = Vector2(-203.47998, 54.927208)
@@ -93,6 +96,16 @@ nodes/Blend2/position = Vector2(100, 140)
 nodes/offhandIdle/node = ExtResource("9_baoko")
 nodes/offhandIdle/position = Vector2(-240, 260)
 node_connections = [&"output", 0, &"Blend2", &"Blend2", 0, &"mainhandIdle", &"Blend2", 1, &"offhandIdle"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ovbmv"]
+graph_offset = Vector2(-557.33215, -142.05836)
+nodes/offhandKick/node = ExtResource("33_ddh47")
+nodes/offhandKick/position = Vector2(-280, 260)
+nodes/mainhandKick/node = ExtResource("32_nmoj1")
+nodes/mainhandKick/position = Vector2(-280, 80)
+nodes/AnimationNodeBlend2/node = ExtResource("14_2bxjj")
+nodes/AnimationNodeBlend2/position = Vector2(20, 100)
+node_connections = [&"output", 0, &"AnimationNodeBlend2", &"AnimationNodeBlend2", 0, &"mainhandKick", &"AnimationNodeBlend2", 1, &"offhandKick"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ugr0r"]
 graph_offset = Vector2(-423.87512, 155.16339)
@@ -341,6 +354,17 @@ xfade_time = 0.5
 advance_mode = 2
 advance_condition = &"idle"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xh7d3"]
+xfade_time = 0.1
+advance_mode = 2
+advance_condition = &"kick"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_olqhh"]
+xfade_time = 0.25
+switch_mode = 2
+advance_mode = 2
+advance_condition = &"idle"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ofbms"]
 states/End/position = Vector2(966, 113)
 states/Start/position = Vector2(95, 113)
@@ -350,6 +374,8 @@ states/heavyAttackBlendTree/node = SubResource("AnimationNodeBlendTree_ms0s2")
 states/heavyAttackBlendTree/position = Vector2(526, 0.6518707)
 states/idle/node = SubResource("AnimationNodeBlendTree_e6cnr")
 states/idle/position = Vector2(526, 113)
+states/kickBlendTree/node = SubResource("AnimationNodeBlendTree_ovbmv")
+states/kickBlendTree/position = Vector2(750.36816, -15.573425)
 states/mainhandBlockBlendTree/node = SubResource("AnimationNodeBlendTree_ugr0r")
 states/mainhandBlockBlendTree/position = Vector2(748, 113)
 states/mainhandNewEquip/node = SubResource("AnimationNodeBlendTree_baoko")
@@ -366,8 +392,8 @@ states/stunBlendTree/node = SubResource("AnimationNodeBlendTree_7k3g1")
 states/stunBlendTree/position = Vector2(774.36816, 208.84749)
 states/twoHandNewEquip/node = SubResource("AnimationNodeBlendTree_00qp1")
 states/twoHandNewEquip/position = Vector2(39.79895, -69.11978)
-transitions = ["startEquip", "idle", SubResource("AnimationNodeStateMachineTransition_aqvbn"), "Start", "startEquip", SubResource("AnimationNodeStateMachineTransition_qy4af"), "idle", "mainhandBlockBlendTree", SubResource("AnimationNodeStateMachineTransition_ugr0r"), "mainhandBlockBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_wo10k"), "idle", "offhandActivateBlendTree", SubResource("AnimationNodeStateMachineTransition_baoko"), "offhandActivateBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_630c4"), "attackBlendTree", "mainhandBlockBlendTree", SubResource("AnimationNodeStateMachineTransition_1vdwj"), "idle", "offhandNewEquip", SubResource("AnimationNodeStateMachineTransition_uiu8h"), "idle", "mainhandNewEquip", SubResource("AnimationNodeStateMachineTransition_srh5u"), "offhandNewEquip", "idle", SubResource("AnimationNodeStateMachineTransition_fghts"), "mainhandNewEquip", "idle", SubResource("AnimationNodeStateMachineTransition_2bxjj"), "idle", "twoHandNewEquip", SubResource("AnimationNodeStateMachineTransition_4lk0e"), "twoHandNewEquip", "idle", SubResource("AnimationNodeStateMachineTransition_adxgc"), "attackBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_cah3s"), "heavyAttackBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_wegtq"), "idle", "heavyAttackBlendTree", SubResource("AnimationNodeStateMachineTransition_ms0s2"), "heavyAttackBlendTree", "attackBlendTree", SubResource("AnimationNodeStateMachineTransition_ovbmv"), "mainhandBlockBlendTree", "heavyAttackBlendTree", SubResource("AnimationNodeStateMachineTransition_fjvcj"), "offhandActivateBlendTree", "stunBlendTree", SubResource("AnimationNodeStateMachineTransition_pj710"), "mainhandBlockBlendTree", "stunBlendTree", SubResource("AnimationNodeStateMachineTransition_truim"), "stunBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_7k3g1"), "idle", "rangedBlendTree", SubResource("AnimationNodeStateMachineTransition_nmoj1"), "rangedBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_ddh47")]
-graph_offset = Vector2(-19.631836, -50.78911)
+transitions = ["startEquip", "idle", SubResource("AnimationNodeStateMachineTransition_aqvbn"), "Start", "startEquip", SubResource("AnimationNodeStateMachineTransition_qy4af"), "idle", "mainhandBlockBlendTree", SubResource("AnimationNodeStateMachineTransition_ugr0r"), "mainhandBlockBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_wo10k"), "idle", "offhandActivateBlendTree", SubResource("AnimationNodeStateMachineTransition_baoko"), "offhandActivateBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_630c4"), "attackBlendTree", "mainhandBlockBlendTree", SubResource("AnimationNodeStateMachineTransition_1vdwj"), "idle", "offhandNewEquip", SubResource("AnimationNodeStateMachineTransition_uiu8h"), "idle", "mainhandNewEquip", SubResource("AnimationNodeStateMachineTransition_srh5u"), "offhandNewEquip", "idle", SubResource("AnimationNodeStateMachineTransition_fghts"), "mainhandNewEquip", "idle", SubResource("AnimationNodeStateMachineTransition_2bxjj"), "idle", "twoHandNewEquip", SubResource("AnimationNodeStateMachineTransition_4lk0e"), "twoHandNewEquip", "idle", SubResource("AnimationNodeStateMachineTransition_adxgc"), "attackBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_cah3s"), "heavyAttackBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_wegtq"), "idle", "heavyAttackBlendTree", SubResource("AnimationNodeStateMachineTransition_ms0s2"), "heavyAttackBlendTree", "attackBlendTree", SubResource("AnimationNodeStateMachineTransition_ovbmv"), "mainhandBlockBlendTree", "heavyAttackBlendTree", SubResource("AnimationNodeStateMachineTransition_fjvcj"), "offhandActivateBlendTree", "stunBlendTree", SubResource("AnimationNodeStateMachineTransition_pj710"), "mainhandBlockBlendTree", "stunBlendTree", SubResource("AnimationNodeStateMachineTransition_truim"), "stunBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_7k3g1"), "idle", "rangedBlendTree", SubResource("AnimationNodeStateMachineTransition_nmoj1"), "rangedBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_ddh47"), "idle", "kickBlendTree", SubResource("AnimationNodeStateMachineTransition_xh7d3"), "kickBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_olqhh")]
+graph_offset = Vector2(-19.631836, -139.57343)
 
 [node name="playerHands" type="Marker3D" unique_id=1178015951 node_paths=PackedStringArray("hands", "bone_attachment", "left_bone_attachment", "animation_tree", "anim_player", "skeleton", "state_chart")]
 script = ExtResource("1_uiu8h")
@@ -388,6 +414,7 @@ attack_3 = ExtResource("11_630c4")
 heavy_attack = ExtResource("7_qs5di")
 mainhand_lower = ExtResource("26_qu502")
 twohand_equip = ExtResource("27_00qp1")
+mainhand_kick = ExtResource("32_nmoj1")
 block_start = ExtResource("11_fjvcj")
 block_idle = ExtResource("25_4lk0e")
 block_hit = ExtResource("12_qixk0")
@@ -403,6 +430,7 @@ offhand_block_idle = ExtResource("30_1q6dl")
 offhand_block_hit = ExtResource("24_4lk0e")
 offhand_block_stun = ExtResource("31_7k3g1")
 offhand_cant_use = ExtResource("30_qs5di")
+offhand_kick = ExtResource("33_ddh47")
 
 [node name="ghoul_arms2(1)" type="Node3D" parent="." unique_id=264221670]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.085, -0.225, 0.48371398)
@@ -424,7 +452,7 @@ bones/1/rest = Transform3D(-1, -3.1696228e-08, 1.3430886e-06, -3.1696235e-08, 0.
 bones/1/enabled = true
 bones/1/position = Vector3(0.0020240515, 0.2949165, 0.37519693)
 bones/1/rotation = Quaternion(-1.5848117e-08, 1, 6.864228e-15, 4.3312573e-07)
-bones/1/scale = Vector3(0.99999595, 0.99999744, 1.0000002)
+bones/1/scale = Vector3(0.99999565, 0.99999774, 1.0000002)
 bones/2/name = "segment2.R"
 bones/2/parent = 1
 bones/2/rest = Transform3D(1, 1.4938675e-07, -2.9405498e-07, -1.4938675e-07, 1, 2.366522e-13, 2.9405498e-07, -1.9272428e-13, 1, 1.4420714e-09, 0.47012395, 3.0988854e-09)
@@ -592,7 +620,7 @@ bones/25/rest = Transform3D(1, -3.169624e-08, 1.3113022e-06, 3.169624e-08, 1, 4.
 bones/25/enabled = true
 bones/25/position = Vector3(0.0020240902, 0.2949165, -0.37519705)
 bones/25/rotation = Quaternion(-0.17544723, -0.12387856, -0.22810616, 0.94965255)
-bones/25/scale = Vector3(0.99999875, 0.9999999, 0.99999917)
+bones/25/scale = Vector3(0.9999991, 1.0000004, 0.9999988)
 bones/26/name = "segment2.L"
 bones/26/parent = 25
 bones/26/rest = Transform3D(1, -1.493868e-07, 2.384187e-07, 1.493868e-07, 1, 2.394232e-13, -2.384187e-07, -2.038066e-13, 1, 4.531385e-09, 0.47012398, 1.0887968e-08)
@@ -759,22 +787,28 @@ bones/48/scale = Vector3(0.9999996, 0.9999995, 0.9999999)
 material_override = ExtResource("4_4lk0e")
 material_overlay = ExtResource("23_7k3g1")
 cast_shadow = 0
+instance_shader_parameters/char_opacity = 0.0
+instance_shader_parameters/progress = 0.0
+instance_shader_parameters/turbulence = 0.0
+instance_shader_parameters/wave_amplitude = 0.0
+instance_shader_parameters/wave_density = 1.0
+instance_shader_parameters/wave_speed = 0.0
 mesh = ExtResource("18_qu502")
 skin = ExtResource("19_jgsyv")
 skeleton = NodePath("..")
 
 [node name="rightBoneAttach" type="BoneAttachment3D" parent="ghoul_arms2(1)/Armature/Skeleton3D" unique_id=1069817460]
-transform = Transform3D(-5.602277e-08, -0.99999285, 0.0043896055, 2.8218602e-07, 0.004389594, 0.99998796, -0.9999969, 5.7269318e-08, 2.8193733e-07, 0.42589113, -1.5634501, 0.2374092)
+transform = Transform3D(-5.6022543e-08, -0.99999285, 0.0043896055, 2.821861e-07, 0.004389595, 0.99998826, -0.9999966, 5.726963e-08, 2.8193725e-07, 0.42589113, -1.5634505, 0.2374092)
 bone_name = "weapons.R"
 bone_idx = 24
 
 [node name="leftBoneAttach" type="BoneAttachment3D" parent="ghoul_arms2(1)/Armature/Skeleton3D" unique_id=175715778]
-transform = Transform3D(0.5863444, 0.8018197, 0.11525064, 0.0006420917, -0.14273366, 0.98976016, 0.81005955, -0.58026665, -0.08420674, -0.6113829, -1.4548509, 0.61573076)
+transform = Transform3D(0.5863444, 0.8018194, 0.115250856, 0.0006421662, -0.14273338, 0.98976046, 0.81005985, -0.58026683, -0.084206864, -0.611383, -1.4548514, 0.61573094)
 bone_name = "weapons.L"
 bone_idx = 48
 
 [node name="Camera" type="Camera3D" parent="ghoul_arms2(1)" unique_id=1652838043]
-transform = Transform3D(1, 0, 0, 0, 1, -1.6858739e-07, 0, 1.6858739e-07, 1, -0.085, 0.385, -0.48371398)
+transform = Transform3D(0.9999999, 0, 0, 0, 0.99999994, -1.6858738e-07, 0, 1.6858738e-07, 0.99999994, -0.085, 0.385, -0.48371398)
 far = 1000.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ghoul_arms2(1)" unique_id=1453482114]
@@ -787,6 +821,7 @@ parameters/conditions/aim = false
 parameters/conditions/attack = false
 parameters/conditions/block = false
 parameters/conditions/idle = false
+parameters/conditions/kick = false
 parameters/conditions/light_attack = false
 parameters/conditions/offhand = false
 parameters/conditions/stagger = false
@@ -796,6 +831,7 @@ parameters/attackBlendTree/Transition/current_index = 1
 parameters/attackBlendTree/offhandBlend/blend_amount = 1.0
 parameters/heavyAttackBlendTree/offhandBlend/blend_amount = 1.0
 parameters/idle/Blend2/blend_amount = 0.0
+parameters/kickBlendTree/AnimationNodeBlend2/blend_amount = 1.0
 parameters/mainhandBlockBlendTree/Transition/current_state = "idle"
 parameters/mainhandBlockBlendTree/Transition/transition_request = ""
 parameters/mainhandBlockBlendTree/Transition/current_index = 1
@@ -879,6 +915,12 @@ delay_in_seconds = "0.0"
 script = ExtResource("24_1db53")
 to = NodePath("../shoot")
 event = &"shoot"
+delay_in_seconds = "0.0"
+
+[node name="toKick" type="Node" parent="ghoul_arms2(1)/StateChart/CompoundState" unique_id=575842703]
+script = ExtResource("24_1db53")
+to = NodePath("../kick")
+event = &"kick"
 delay_in_seconds = "0.0"
 
 [node name="idle" type="Node" parent="ghoul_arms2(1)/StateChart/CompoundState" unique_id=1594839687]
@@ -991,12 +1033,6 @@ animation_tree = NodePath("../../../../AnimationTree")
 left_bone_attach = NodePath("../../../../Armature/Skeleton3D/leftBoneAttach")
 right_bone_attach = NodePath("../../../../Armature/Skeleton3D/rightBoneAttach")
 
-[node name="stunSFX" type="AudioStreamPlayer3D" parent="ghoul_arms2(1)/StateChart/CompoundState/stun" unique_id=946964087]
-stream = ExtResource("40_qu502")
-volume_db = 6.0
-max_db = 6.0
-bus = &"SFX"
-
 [node name="stunTimer" type="Timer" parent="ghoul_arms2(1)/StateChart/CompoundState/stun" unique_id=1723300405]
 wait_time = 2.0
 one_shot = true
@@ -1023,6 +1059,14 @@ animation_tree = NodePath("../../../../AnimationTree")
 animation_player = NodePath("../../../../AnimationPlayer")
 hand = NodePath("../../../../..")
 
+[node name="kick" type="Node" parent="ghoul_arms2(1)/StateChart/CompoundState" unique_id=1201071830]
+script = ExtResource("23_bkuyj")
+
+[node name="kick" type="Node" parent="ghoul_arms2(1)/StateChart/CompoundState/kick" unique_id=128879474 node_paths=PackedStringArray("state_chart", "animation_tree")]
+script = ExtResource("50_pj710")
+state_chart = NodePath("../../..")
+animation_tree = NodePath("../../../../AnimationTree")
+
 [node name="attackTimer" type="Timer" parent="ghoul_arms2(1)" unique_id=113674386]
 unique_name_in_owner = true
 wait_time = 0.25
@@ -1030,6 +1074,13 @@ one_shot = true
 
 [node name="armorEquip" type="AudioStreamPlayer3D" parent="." unique_id=759568151]
 stream = ExtResource("43_qe8i1")
+bus = &"SFX"
+
+[node name="stunSFX" type="AudioStreamPlayer3D" parent="." unique_id=946964087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5696647)
+stream = ExtResource("40_qu502")
+volume_db = 6.0
+max_db = 6.0
 bus = &"SFX"
 
 [connection signal="state_entered" from="ghoul_arms2(1)/StateChart/CompoundState/idle" to="ghoul_arms2(1)/StateChart/CompoundState/idle/idle" method="_on_idle_state_entered"]
@@ -1078,3 +1129,6 @@ bus = &"SFX"
 [connection signal="state_exited" from="ghoul_arms2(1)/StateChart/CompoundState/shoot" to="ghoul_arms2(1)/StateChart/CompoundState/shoot/shoot" method="_on_shoot_state_exited"]
 [connection signal="state_input" from="ghoul_arms2(1)/StateChart/CompoundState/shoot" to="ghoul_arms2(1)/StateChart/CompoundState/shoot/shoot" method="_on_shoot_state_input"]
 [connection signal="state_physics_processing" from="ghoul_arms2(1)/StateChart/CompoundState/shoot" to="ghoul_arms2(1)/StateChart/CompoundState/shoot/shoot" method="_on_shoot_state_physics_processing"]
+[connection signal="state_entered" from="ghoul_arms2(1)/StateChart/CompoundState/kick" to="ghoul_arms2(1)/StateChart/CompoundState/kick/kick" method="_on_kick_state_entered"]
+[connection signal="state_exited" from="ghoul_arms2(1)/StateChart/CompoundState/kick" to="ghoul_arms2(1)/StateChart/CompoundState/kick/kick" method="_on_kick_state_exited"]
+[connection signal="state_physics_processing" from="ghoul_arms2(1)/StateChart/CompoundState/kick" to="ghoul_arms2(1)/StateChart/CompoundState/kick/kick" method="_on_kick_state_physics_processing"]
