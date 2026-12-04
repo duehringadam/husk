@@ -1,6 +1,5 @@
 extends Node
 
-@export var circle_speed: float = 3.0
 @export var ideal_distance: float = 4.0
 @export var minimum_circle_time: float = 1.0
 @export var maximum_circle_time: float = 3.0
@@ -22,7 +21,6 @@ func _on_circle_around_state_entered() -> void:
 	target_circle_time = randf_range(minimum_circle_time, maximum_circle_time)
 	circle_timer.wait_time = maximum_circle_time
 	circle_timer.start()
-	source_npc.SPEED = circle_speed
 	animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].y = 0.0
 	if source_npc.has_shield:
 		animation_tree["parameters/walkBlendTree/shieldWalkBlend/blend_position"].y = 0.0
@@ -32,9 +30,8 @@ func _on_circle_around_state_exited() -> void:
 
 
 func _on_circle_around_state_physics_processing(delta: float) -> void:
-	animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].x = lerpf(animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].x, circle_dir, delta*10)
-	if source_npc.has_shield:
-		animation_tree["parameters/walkBlendTree/shieldWalkBlend/blend_position"].x = lerpf(animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].x, circle_dir, delta*10)
+	animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].x = lerpf(animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].x, circle_dir, delta*4)
+	var circle_speed = (animation_tree.get_root_motion_position() / delta).length()
 	if not target or not is_instance_valid(target):
 		state_chart.send_event("idle")
 	

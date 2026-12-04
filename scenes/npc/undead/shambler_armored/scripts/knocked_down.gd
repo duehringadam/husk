@@ -16,7 +16,10 @@ var on_ground_node
 var get_up_node
 
 func _on_knocked_down_state_entered() -> void:
+	source_npc.navigation_agent.set_velocity(Vector3.ZERO)
+	source_npc.physical_bone_simulator.physical_bones_start_simulation()
 	source_npc.collision_layer = 0
+	physical_bone_simulator_3d.active = true
 	physical_bone_simulator_3d.influence = 1.0
 	animation_tree.active = false
 	source_npc.fall()
@@ -25,6 +28,17 @@ func _on_knocked_down_state_entered() -> void:
 	on_ground_node = animation_state_tree_root.get_node("on_ground")
 	get_up_node = animation_state_tree_root.get_node("get_up")
 	
+	var dir: Vector3 = state_chart.get_expression_property("knockback_dir")
+	if dir == null or dir == Vector3.ZERO:
+		dir = source_npc.global_transform.basis.z
+		
+	for bone in source_npc.physical_bone_simulator.get_children():
+		if bone is PhysicalBone3D:
+			
+			if "hips" in bone.name or "spine" in bone.name or "pelvis" in bone.name:
+				bone.apply_central_impulse(dir.normalized() * 50)
+			else:
+				bone.apply_central_impulse((dir.normalized() * 50))
 
 func _on_knocked_down_state_exited() -> void:
 	timer = 0.0
@@ -41,11 +55,11 @@ func _on_knocked_down_state_physics_processing(delta: float) -> void:
 	if timer >= 3.0:
 		#facing up
 		if dot_product >= 0.0:
-			on_ground_node.animation = "Hit_B_1_InPlace/on_ground"
-			get_up_node.animation = "Hit_B_1_InPlace/get_up_back"
+			on_ground_node.animation = "w(4)/AS_Hit_B_1_On_Ground"
+			get_up_node.animation = "w(4)/AS_Hit_B_1_GetUp"
 			state_chart.send_event("get_up")
 		#facing down
 		elif dot_product < 0.0:
-			on_ground_node.animation = "Hit_F_4_InPlace/on_ground_stomach"
-			get_up_node.animation = "Hit_F_4_InPlace/get_up_stomach"
+			on_ground_node.animation = "w(4)/AS_Hit_F_4_OnGround"
+			get_up_node.animation = "w(4)/AS_Hit_F_4_GetUp"
 			state_chart.send_event("get_up")

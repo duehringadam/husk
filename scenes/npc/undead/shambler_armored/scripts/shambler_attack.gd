@@ -29,7 +29,6 @@ func _on_attack_state_entered() -> void:
 		source_npc.look_at_modifier.target_node = Global.player.head.get_path()
 	animation_tree.set("parameters/conditions/idle", false)
 	animation_tree.set("parameters/conditions/walk", false)
-	source_npc.SPEED = 0
 	attack_range = source_npc.main_weapon.main_weapon_range
 	
 	if randf() > 0.4:
@@ -44,14 +43,38 @@ func _on_attack_state_exited() -> void:
 	source_npc.activate_mainhand_weapon(false)
 
 func _on_attack_state_physics_processing(delta: float) -> void:
-	if attack_tracking:
-		source_npc.rotation.y = lerp_angle(source_npc.rotation.y, atan2(source_npc.direction.x, source_npc.direction.z),10*delta)
-		var current_location = source_npc.global_position
-		var desired_location = source_npc.navigation_agent.get_next_path_position()
-		var new_velocity = (desired_location - current_location).normalized() * source_npc.SPEED
-		source_npc.navigation_agent.set_velocity(new_velocity)
-		var random_pos = NavigationServer3D.map_get_closest_point(get_tree().current_scene.get_world_3d().get_navigation_map(),Global.player.global_position)
-		source_npc.navigation_agent.set_target_position(random_pos)
+	if not source_npc.target:
+		return
+		
+	var look_dir: Vector3 = Global.player.global_position - source_npc.global_position
+	look_dir.y = 0.0
+
+	if attack_tracking and look_dir.length_squared() > 0.0001:
+		var target_angle: float = atan2(look_dir.x, look_dir.z)
+		source_npc.rotation.y = lerp_angle(source_npc.rotation.y, target_angle, 10.0 * delta)
+
+	
+	var rm_pos: Vector3 = animation_tree.get_root_motion_position()
+	var attack_speed: float = Vector2(rm_pos.x, rm_pos.z).length() / delta
+
+	if attack_speed <= 0.0001:
+		source_npc.navigation_agent.set_velocity(Vector3.ZERO)
+		return
+
+	var forward_dir: Vector3 = look_dir.normalized() if look_dir.length_squared() > 0.0001 else Vector3.ZERO
+	var nav_map: RID = source_npc.get_world_3d().get_navigation_map()
+	var lunge_target: Vector3 = NavigationServer3D.map_get_closest_point(
+		nav_map,
+		source_npc.global_position + (forward_dir * 2.0)
+	)
+
+	source_npc.navigation_agent.set_target_position(lunge_target)
+	var desired_location: Vector3 = source_npc.navigation_agent.get_next_path_position()
+	var move_dir: Vector3 = desired_location - source_npc.global_position
+	move_dir.y = 0.0
+
+	var new_velocity: Vector3 = move_dir.normalized() * attack_speed if move_dir.length_squared() > 0.0001 else Vector3.ZERO
+	source_npc.navigation_agent.set_velocity(new_velocity)
 
 func _anim_finished(state: StringName):
 	if state == "attack3":
@@ -81,6 +104,3 @@ func set_attack_value(value: bool):
 
 func update_attack_tracking(value: bool, speed = 4):
 	attack_tracking = value
-	source_npc.SPEED = speed
-
-	

@@ -2,11 +2,7 @@
 
 [ext_resource type="Material" uid="uid://biky" path="res://scenes/Hivemind/CastleOfEternalMists/URP/Art/Materials/Instances/M_BrickStoneWall_Scale_x2_Disp_v2.tres" id="2_biky"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2asx5"]
-resource_name = "M_BrickStoneWall_Scale_x2_Disp_v2"
-
 [sub_resource type="ArrayMesh" id="ArrayMesh_f1us7"]
-resource_local_to_scene = true
 resource_name = "SM_ArchWall_Inside_400_C_SM_ArchWall_Inside_400_C_LOD0"
 lightmap_size_hint = Vector2i(122, 126)
 _surfaces = [{
@@ -15,7 +11,7 @@ _surfaces = [{
 "format": 34359742519,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAwAAAAIAAgAEAAMABQADAAQABQAEAAYABwAFAAYABgAIAAcACQAHAAgACQAIAAoACwAJAAoACgAMAAsADQALAAwADgAPABAAEQAOABAAEgARABAAEAATABIAEwAUABIAFAATABUAFQAWABQAFgAVABcAGAAWABcAFwAZABgAGAAZABoAGgAbABgAHAAdAB4AHwAcAB4AIAAfAB4AHgAhACAAIAAhACIAIwAgACIAJAAjACIAIgAlACQAJgAkACUAJQAnACYAJgAnACgAKAApACYA"),
-"material": SubResource("StandardMaterial3D_2asx5"),
+"material": ExtResource("2_biky"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 42,
@@ -31,7 +27,6 @@ data = PackedVector3Array(0, 0, 2.3999999, 4, 0, 2.3999999, 4, 1, 2.3999999, 0, 
 [node name="SM_ArchWall_Inside_400_C_LOD0" type="MeshInstance3D" parent="." unique_id=582751080]
 lod_bias = 0.05
 mesh = SubResource("ArrayMesh_f1us7")
-surface_material_override/0 = ExtResource("2_biky")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="SM_ArchWall_Inside_400_C_LOD0" unique_id=2142268493]
 collision_layer = 2

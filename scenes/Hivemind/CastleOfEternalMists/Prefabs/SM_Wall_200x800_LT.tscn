@@ -2,11 +2,7 @@
 
 [ext_resource type="Material" uid="uid://bi55" path="res://scenes/Hivemind/CastleOfEternalMists/URP/Art/Materials/Instances/M_StoneFloor_Tile_B.tres" id="2_bi55"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_slyky"]
-resource_name = "M_StoneFloor_Tile_B"
-
 [sub_resource type="ArrayMesh" id="ArrayMesh_nquo0"]
-resource_local_to_scene = true
 resource_name = "SM_Wall_200x800_LT_SM_Wall_200x800_LT_LOD0"
 lightmap_size_hint = Vector2i(166, 134)
 _surfaces = [{
@@ -15,7 +11,7 @@ _surfaces = [{
 "format": 34359742519,
 "index_count": 216,
 "index_data": PackedByteArray("AAABAAIAAgADAAAABAAAAAMAAwAFAAQABgAEAAUABQAHAAYACAAGAAcABwAJAAgACgAIAAkACQALAAoADAAKAAsACwANAAwADgAMAA0ADQAPAA4AEAARABIAEwASABEAEgATABQAFQAUABMAFAAVABYAFwAWABUAFgAXABgAGQAYABcAGAAZABoAGgAZABsAGwAZABwAHQAcABkAHgAfACAAHgAgACEAIQAgACIAIQAiACMAJAAlACYAJAAmACcAJwAmACgAJwAoACkAKgArACwALQAqACwALgAqAC0ALQAsAC8AMAAxADIAMwAuAC0ANAAzAC0ANQAzADQANgA0AC0ANwA1ADQANwA0ADYAOAA1ADcAOQA3ADYAOgA4ADcAOgA3ADkAOwA4ADoAPAA6ADkAPQA7ADoAPQA6ADwAPgA7AD0APwA9ADwAQAA+AD0AQAA9AD8AQQBAAD8AQgBDAEQAQgBEAEUARQBEAEYARwBCAEUARwBFAEgASQBHAEgASgBJAEgASwBKAEgASwBIAEwATQBOAE8AUABLAEwAUQBQAEwAUQBMAFIAUgBMAFMA"),
-"material": SubResource("StandardMaterial3D_slyky"),
+"material": ExtResource("2_bi55"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 84,
@@ -26,12 +22,14 @@ blend_shape_mode = 0
 [sub_resource type="BoxShape3D" id="BoxShape3D_nquo0"]
 size = Vector3(0.5000001, 8, 2)
 
+[sub_resource type="BoxOccluder3D" id="BoxOccluder3D_j1pv0"]
+size = Vector3(0.5, 8, 2)
+
 [node name="SM_Wall_200x800_LT" type="Node3D" unique_id=1095698248]
 
 [node name="SM_Wall_200x800_LT_LOD0" type="MeshInstance3D" parent="." unique_id=868139984]
 lod_bias = 0.05
 mesh = SubResource("ArrayMesh_nquo0")
-surface_material_override/0 = ExtResource("2_bi55")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="SM_Wall_200x800_LT_LOD0" unique_id=1244145751]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9604645e-08, 4, -1)
@@ -39,3 +37,7 @@ collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SM_Wall_200x800_LT_LOD0/StaticBody3D" unique_id=88079334]
 shape = SubResource("BoxShape3D_nquo0")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="SM_Wall_200x800_LT_LOD0" unique_id=885717241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -1)
+occluder = SubResource("BoxOccluder3D_j1pv0")

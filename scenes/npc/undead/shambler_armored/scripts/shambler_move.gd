@@ -1,6 +1,5 @@
 extends Node
 
-@export var patrol_speed: float = 3
 @export var source_npc: npc
 @export var animation_tree: AnimationTree
 @export var state_chart: StateChart
@@ -8,7 +7,6 @@ extends Node
 var is_patrolling := false
 var target_pos
 var timer
-
 
 func _ready() -> void:
 	timer = Timer.new()
@@ -21,7 +19,6 @@ func _on_move_state_entered() -> void:
 	is_patrolling = false
 	animation_tree.set("parameters/conditions/idle", false)
 	animation_tree.set("parameters/conditions/walk", true)
-	source_npc.SPEED = patrol_speed
 	timer.start()
 
 func _on_move_state_exited() -> void:
@@ -32,10 +29,6 @@ func _on_move_state_physics_processing(delta: float) -> void:
 	source_npc.rotation.y = lerp_angle(source_npc.rotation.y, atan2(source_npc.direction.x, source_npc.direction.z),10*delta)
 	if !is_patrolling:
 		var random_patrol_range = randf_range(-10,10)
-		var current_location = source_npc.global_position
-		var desired_location = source_npc.navigation_agent.get_next_path_position()
-		var new_velocity = (desired_location - current_location).normalized() * source_npc.SPEED
-		source_npc.navigation_agent.set_velocity(new_velocity)
 		var random_vector3 = Vector3(source_npc.global_position.x - random_patrol_range,source_npc.global_position.y - random_patrol_range, source_npc.global_position.z - random_patrol_range)
 		var random_pos = NavigationServer3D.map_get_closest_point(get_tree().current_scene.get_world_3d().get_navigation_map(),random_vector3)
 		source_npc.navigation_agent.set_target_position(random_pos)
@@ -51,11 +44,11 @@ func _on_move_state_physics_processing(delta: float) -> void:
 	if source_npc.global_position.distance_to(target_pos) > 5 && source_npc.aggro >= 1.0:
 		animation_tree.set("parameters/conditions/run", true)
 		animation_tree.set("parameters/conditions/walk", false)
-		source_npc.SPEED = 5.5
+		
 	elif source_npc.global_position.distance_to(target_pos) < 5:
 		animation_tree.set("parameters/conditions/run", false)
 		animation_tree.set("parameters/conditions/walk", true)
-		source_npc.SPEED = 2.0
+		
 	
 	if source_npc.global_position.distance_to(target_pos) <= 1:
 		is_patrolling = false

@@ -26,6 +26,7 @@ var secondary_weapon_add
 var secondary_weapon_offhand_add
 var is_blocking: bool = false: set = _update_blocking
 var has_shield: bool = false
+var locked_in: bool = false
 
 func _update_blocking(value: bool):
 	pass

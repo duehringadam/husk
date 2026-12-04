@@ -3,14 +3,23 @@ extends humanoid_npc
 @onready var vocalizations: AudioStreamPlayer3D = $vocalizations
 @onready var collision_shape_3d: CollisionShape3D = $CollisionShape3D
 
+
 func _physics_process(delta: float) -> void:
-	direction = navigation_agent.get_next_path_position() - global_transform.origin
-	direction = direction.normalized()
-	velocity = velocity.lerp(direction * SPEED, delta * 10)
-	if !is_on_floor():
-		velocity.y -= ProjectSettings.get_setting("physics/3d/default_gravity")*delta
-	_push_rigid_bodies()
+	if navigation_agent.avoidance_enabled:
+		return
+		
+	var desired_vel: Vector3 = navigation_agent.velocity
+	velocity.x = desired_vel.x
+	velocity.z = desired_vel.z
+
+	if not is_on_floor():
+		velocity.y -= ProjectSettings.get_setting("physics/3d/default_gravity") * delta
+	else:
+		velocity.y = 0.0
+
 	move_and_slide()
+	_push_rigid_bodies()
+
 
 func _update_blocking(value: bool):
 	if value && left_arm && has_shield:
@@ -50,13 +59,13 @@ func _on_stance_component_stance_changed(amount: float, new_value: float, source
 					is_blocking = false
 				var animation_state_tree_root = animation_tree.get("tree_root")
 				var knocked_back_node = animation_state_tree_root.get_node("KnockedBack")
-				knocked_back_node.animation = "Hit_B_2_InPlace"
+				knocked_back_node.animation = "w(4)/AS_Hit_B_2"
 			else:
 				if has_shield:
 					is_blocking = false
 				var animation_state_tree_root = animation_tree.get("tree_root")
 				var knocked_back_node = animation_state_tree_root.get_node("KnockedBack")
-				knocked_back_node.animation = "Hit_F_1_InPlace"
+				knocked_back_node.animation = "w(4)/AS_Hit_F_1"
 			if source.source is Player:
 				state_chart.set_expression_property("knockback_source", source.source)
 				state_chart.send_event("knocked_back")
@@ -99,14 +108,14 @@ func _on_hurtbox_component_damage_taken(actual: float, source: DamageComponent, 
 	var run_hit_node = animation_state_tree_root.get_node("runBlendTree")
 	var run_hit_blend_tree_node = run_hit_node.get_node("flinch")
 	
-	if !is_facing(source):
-		walk_blend_tree_node.animation = "Hit_B_3_InPlace"
-		idle_blend_tree_node.animation = "Hit_B_3_InPlace"
-		run_hit_blend_tree_node.animation = "Hit_B_3_InPlace"
+	if is_facing(source):
+		walk_blend_tree_node.animation = "w(4)/AS_Hit_B_3"
+		idle_blend_tree_node.animation = "w(4)/AS_Hit_B_3"
+		run_hit_blend_tree_node.animation = "w(4)/AS_Hit_B_3"
 	else:
-		walk_blend_tree_node.animation = "Hit_F_2_InPlace"
-		idle_blend_tree_node.animation = "Hit_F_2_InPlace"
-		run_hit_blend_tree_node.animation = "Hit_F_2_InPlace"
+		walk_blend_tree_node.animation = "w(4)/AS_Hit_F_2"
+		idle_blend_tree_node.animation = "w(4)/AS_Hit_F_2"
+		run_hit_blend_tree_node.animation = "w(4)/AS_Hit_F_2"
 	if source.source != null:
 		target = source.source
 	var current_state = animation_tree.get("parameters/playback").get_current_node()
@@ -131,13 +140,13 @@ func leg_lost(value: bool)-> void:
 
 func _on_bone_health_component_bones_severed(bones: Array) -> void:
 	for i in bones:
-		if i.to_lower().contains("rightupperarm"):
+		if i.to_lower().contains("upperarm_r"):
 			right_arm = false
-		if i.to_lower().contains("leftupperarm"):
+		if i.to_lower().contains("upperarm_l"):
 			left_arm = false
-		if i.to_lower().contains("leg"):
+		if i.to_lower().contains("leg") or i.to_lower().contains("thigh"):
 			leg_attached = false
-		if i.to_lower().contains("head"):
+		if i.to_lower().contains("head") or i.to_lower().contains("neck"):
 			head_attached = false
 
 
@@ -171,3 +180,15 @@ func _on_approach_detector_rapid_approach_detected() -> void:
 	if not target:
 		target = Global.player
 	state_chart.send_event("chase")
+
+func _on_navigation_agent_3d_velocity_computed(safe_velocity: Vector3) -> void:
+	velocity.x = safe_velocity.x
+	velocity.z = safe_velocity.z
+
+	if not is_on_floor():
+		velocity.y -= ProjectSettings.get_setting("physics/3d/default_gravity") * get_physics_process_delta_time()
+	else:
+		velocity.y = 0.0
+
+	move_and_slide()
+	_push_rigid_bodies()

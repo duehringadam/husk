@@ -38,6 +38,7 @@ var head_attached := true : set = head_lost
 
 var direction = Vector3()
 var is_leader: bool = false
+var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func _ready() -> void:
 	pass
@@ -52,6 +53,17 @@ func _physics_process(delta: float) -> void:
 	_push_rigid_bodies()
 	move_and_slide()
 
+func _apply_movement(horizontal_vel: Vector3, delta: float) -> void:
+	velocity.x = horizontal_vel.x
+	velocity.z = horizontal_vel.z
+
+	if not is_on_floor():
+		velocity.y -= gravity * delta
+	else:
+		velocity.y = 0.0
+
+	move_and_slide()
+	_push_rigid_bodies()
 
 func _push_rigid_bodies()-> void:
 	if get_slide_collision_count() <= 0: return

@@ -23,5 +23,5 @@ func _swing() -> void:
 	swing_tween = create_tween()
 	swing_tween.finished.connect(_on_tween_finished)
 	
-	swing_tween.tween_property(self, "position:z", position.z - 6.0, 8)\
+	swing_tween.tween_property(self, "position:x", position.x - 5.0, 8)\
 	.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)

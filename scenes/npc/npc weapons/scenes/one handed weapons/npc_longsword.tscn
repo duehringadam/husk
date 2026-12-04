@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://hqfs" path="res://item/weapons/one hand/SM_Sword_1/T_Sword1_C.png" id="2_feyd1"]
 [ext_resource type="Texture2D" uid="uid://hqfq" path="res://item/weapons/one hand/SM_Sword_1/T_Sword1_N.png" id="3_2tbdr"]
 [ext_resource type="Script" uid="uid://dlsydctoxqbwy" path="res://components/damage_component.gd" id="4_b01j7"]
+[ext_resource type="AudioStream" uid="uid://d0k3cpoaf1t3b" path="res://sfx/weapons/one handed/sword/one_handed_sword_hit.ogg" id="5_feyd1"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xyxwb"]
 resource_name = "M_Sword_1"
@@ -62,13 +63,14 @@ transform = Transform3D(-1.25, -1.8874475e-07, 0, 1.8874475e-07, -1.25, 0, 0, 0,
 mesh = SubResource("ArrayMesh_4qnn7")
 surface_material_override/0 = SubResource("StandardMaterial3D_23tqj")
 
-[node name="longsword" type="Area3D" parent="SM_Sword_1" unique_id=584609426]
+[node name="longsword" type="Area3D" parent="SM_Sword_1" unique_id=584609426 node_paths=PackedStringArray("hit_sound")]
 transform = Transform3D(1, 5.9604645e-08, -7.450581e-09, 2.9802322e-08, 1, 2.9802322e-08, 0, 2.9802322e-08, 1, 0, 0, 0)
 collision_layer = 4
 collision_mask = 9
 monitoring = false
 monitorable = false
 script = ExtResource("4_b01j7")
+hit_sound = NodePath("../../AudioStreamPlayer3D")
 damage_types = Dictionary[int, float]({
 1: 100.0
 })
@@ -78,3 +80,7 @@ metadata/_custom_type_script = "uid://dlsydctoxqbwy"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SM_Sword_1/longsword" unique_id=259679966]
 transform = Transform3D(0.99993557, 0.0062364945, -0.010007694, -0.006203413, 0.999978, 0.0033685565, 0.01002857, -0.0033058373, 0.9999482, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_j1pv0")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=248013087]
+stream = ExtResource("5_feyd1")
+bus = &"SFX"

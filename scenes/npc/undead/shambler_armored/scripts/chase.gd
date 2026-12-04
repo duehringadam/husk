@@ -1,7 +1,5 @@
 extends Node
 
-@export var walk_chase_speed: float = 2.0
-@export var run_chase_speed: float = 5.0
 @export var attack_range: float = 2.5
 @export var lose_sight_range: float = 15.0
 
@@ -23,7 +21,6 @@ func _on_chase_state_entered() -> void:
 	nav_agent = source_npc.navigation_agent
 	animation_tree.set("parameters/conditions/idle", false)
 	animation_tree.set("parameters/conditions/walk", true)
-	source_npc.SPEED = walk_chase_speed
 	attack_range = source_npc.main_weapon.main_weapon_range
 
 
@@ -34,30 +31,45 @@ func _on_chase_state_exited() -> void:
 func _on_chase_state_physics_processing(delta: float) -> void:
 	if not target or not is_instance_valid(target):
 		state_chart.send_event("idle")
-	animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].y = lerpf(animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].y, 1.0, delta*10)
-	animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].x = lerpf(animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].x, 0, delta*10)
+		return
+
+	animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].y = lerpf(animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].y, 1.0, delta * 10)
+	animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].x = lerpf(animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].x, 0.0, delta * 10)
 	if source_npc.has_shield:
-		animation_tree["parameters/walkBlendTree/shieldWalkBlend/blend_position"].y = lerpf(animation_tree["parameters/walkBlendTree/shieldWalkBlend/blend_position"].y, 1.0, delta*10)
-		animation_tree["parameters/walkBlendTree/shieldWalkBlend/blend_position"].x = lerpf(animation_tree["parameters/walkBlendTree/shieldWalkBlend/blend_position"].x, 0, delta*10)
-	if source_npc.global_position.distance_to(target.global_position) >= run_range:
+		animation_tree["parameters/walkBlendTree/shieldWalkBlend/blend_position"].y = lerpf(animation_tree["parameters/walkBlendTree/shieldWalkBlend/blend_position"].y, 1.0, delta * 10)
+		animation_tree["parameters/walkBlendTree/shieldWalkBlend/blend_position"].x = lerpf(animation_tree["parameters/walkBlendTree/shieldWalkBlend/blend_position"].x, 0.0, delta * 10)
+
+	var dist_to_target: float = source_npc.global_position.distance_to(target.global_position)
+	if dist_to_target >= run_range:
 		animation_tree.set("parameters/conditions/run", true)
 		animation_tree.set("parameters/conditions/walk", false)
-		source_npc.SPEED = run_chase_speed
-	
-	elif source_npc.global_position.distance_to(target.global_position) <= walk_range:
+	elif dist_to_target <= walk_range:
 		animation_tree.set("parameters/conditions/run", false)
 		animation_tree.set("parameters/conditions/walk", true)
-		source_npc.SPEED = walk_chase_speed
-	
-	source_npc.rotation.y = lerp_angle(source_npc.rotation.y, atan2(source_npc.direction.x, source_npc.direction.z),10*delta)
-	var current_location = source_npc.global_position
-	var desired_location = source_npc.navigation_agent.get_next_path_position()
-	var new_velocity = (desired_location - current_location).normalized() * source_npc.SPEED
-	source_npc.navigation_agent.set_velocity(new_velocity)
-	var target_pos := NavigationServer3D.map_get_closest_point(get_tree().current_scene.get_world_3d().get_navigation_map(),target.global_position)
-	
-	
+
+
+	var nav_map: RID = source_npc.get_world_3d().get_navigation_map()
+	var target_pos: Vector3 = NavigationServer3D.map_get_closest_point(nav_map, target.global_position)
+	source_npc.navigation_agent.set_target_position(target_pos)
 	var is_inside_navmesh: bool = target_pos.distance_to(target.global_position) < 1.0
+
+
+	var next_path_pos: Vector3 = source_npc.navigation_agent.get_next_path_position()
+	var move_dir: Vector3 = next_path_pos - source_npc.global_position
+	move_dir.y = 0.0
+
+	if move_dir.length_squared() > 0.0001:
+		move_dir = move_dir.normalized()
+		source_npc.direction = move_dir
+		source_npc.rotation.y = lerp_angle(source_npc.rotation.y, atan2(move_dir.x, move_dir.z), 10.0 * delta)
+	else:
+		move_dir = Vector3.ZERO
+		source_npc.direction = Vector3.ZERO
+
+	var rm_pos: Vector3 = animation_tree.get_root_motion_position()
+	var chase_speed: float = Vector2(rm_pos.x, rm_pos.z).length() / delta
+
+	source_npc.navigation_agent.set_velocity(move_dir * chase_speed)
 
 	if !is_inside_navmesh:
 		state_chart.send_event("back_away")

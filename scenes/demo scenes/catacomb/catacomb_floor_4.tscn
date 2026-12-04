@@ -15,7 +15,6 @@
 [ext_resource type="Texture2D" uid="uid://bak" path="res://scenes/Hivemind/CastleOfEternalMists/URP/Art/Textures/T_StoneWall_A_normal.PNG" id="15_5lu12"]
 [ext_resource type="PackedScene" uid="uid://d4n4ub6iqwl0s" path="res://scenes/Hivemind/CastleOfEternalMists/Prefabs/SM_ArchWall_Window_Bricks_4x6_A.tscn" id="16_drgrp"]
 [ext_resource type="PackedScene" uid="uid://d4n4ub6iqsijo" path="res://scenes/Hivemind/CastleOfEternalMists/Prefabs/SM_ArchWall_Blind_4x6_A.tscn" id="17_fqcod"]
-[ext_resource type="Shader" uid="uid://d2wp65uguqls7" path="res://shaders/fakegodray.gdshader" id="18_q6nuu"]
 [ext_resource type="PackedScene" uid="uid://d4n4ub6iqpj13" path="res://scenes/Hivemind/CastleOfEternalMists/Prefabs/SM_Wall_800x600_Up.tscn" id="20_q8mjc"]
 [ext_resource type="PackedScene" uid="uid://bbucbis3cat5f" path="res://scenes/gravestones/sarcophagus.tscn" id="21_284f2"]
 [ext_resource type="PackedScene" uid="uid://ix6helhr5bmm" path="res://scenes/Hivemind/CastleOfEternalMists/Prefabs/SM_Torch_WhiteFlame.tscn" id="22_q8mjc"]
@@ -42,7 +41,6 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k0cn3"]
-cull_mode = 2
 albedo_texture = ExtResource("14_q1efl")
 normal_enabled = true
 normal_texture = ExtResource("15_5lu12")
@@ -103,29 +101,6 @@ size = Vector2(6.475, 9.105)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_i7c06"]
 size = Vector3(6.475, 0.1, 9.105)
-
-[sub_resource type="Gradient" id="Gradient_olnpi"]
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_ttis5"]
-gradient = SubResource("Gradient_olnpi")
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_yiq2s"]
-frequency = 0.015
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_nq5jm"]
-noise = SubResource("FastNoiseLite_yiq2s")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_pug34"]
-render_priority = 0
-shader = ExtResource("18_q6nuu")
-shader_parameter/alpha = 1.0
-shader_parameter/rim_power = 5.0
-shader_parameter/texture_emission = SubResource("NoiseTexture2D_nq5jm")
-shader_parameter/gradient = SubResource("GradientTexture1D_ttis5")
-shader_parameter/emission = Color(0, 0, 0, 1)
-shader_parameter/emission_energy = 1.0
-shader_parameter/uv1_scale = Vector3(5, 0, 0)
-shader_parameter/uv1_offset = Vector3(0, 1, 0)
 
 [node name="catacomb_floor_4" type="Node3D" unique_id=189905579]
 
@@ -314,8 +289,8 @@ shape = SubResource("ConcavePolygonShape3D_ir0e8")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.850006, -0.4212103, 3.0999985)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="SM_ArchWall_Window_Bricks_4x6_A" unique_id=1150908066]
-transform = Transform3D(0.5735764, 3.5806266e-08, -0.8191521, 0.8191521, -2.5071815e-08, 0.5735764, -1.6099261e-15, -1, -4.371138e-08, 0.099998474, 2.7999992, 2)
-light_color = Color(0.7807481, 0.8543238, 1, 1)
+transform = Transform3D(0.5735764, 3.5806266e-08, -0.8191521, 0.8191521, -2.5071815e-08, 0.5735764, 0, -1, -4.371138e-08, -1.7000008, 3.9999993, 2)
+light_color = Color(0.902937, 0.93608683, 0.9999992, 1)
 light_energy = 2.0
 light_indirect_energy = 2.0
 light_bake_mode = 1
@@ -333,21 +308,21 @@ draw_pass_1 = SubResource("QuadMesh_mcm3g")
 [node name="OmniLight3D4" type="OmniLight3D" parent="SM_ArchWall_Window_Bricks_4x6_A" unique_id=1958398868]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 5.9000015, 3.6000004, 1.7999992)
 light_color = Color(0.85501504, 1, 0.83986425, 1)
-light_energy = 0.4
+light_energy = 0.3
 light_bake_mode = 1
 omni_range = 10.0
 
 [node name="OmniLight3D5" type="OmniLight3D" parent="SM_ArchWall_Window_Bricks_4x6_A" unique_id=1650839950]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 8.300002, 3.6000004, -6.000001)
 light_color = Color(0.85501504, 1, 0.83986425, 1)
-light_energy = 0.4
+light_energy = 0.3
 light_bake_mode = 1
 omni_range = 15.0
 
 [node name="OmniLight3D8" type="OmniLight3D" parent="SM_ArchWall_Window_Bricks_4x6_A" unique_id=188995162]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 13.100002, 3.6000004, -17.900002)
 light_color = Color(0.85501504, 1, 0.83986425, 1)
-light_energy = 0.4
+light_energy = 0.3
 light_bake_mode = 1
 omni_range = 10.0
 
@@ -355,8 +330,8 @@ omni_range = 10.0
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.850006, -0.4212103, 11.099997)
 
 [node name="SpotLight3D2" type="SpotLight3D" parent="SM_ArchWall_Window_Bricks_4x6_A3" unique_id=1537454200]
-transform = Transform3D(0.5735764, 3.5806266e-08, -0.8191521, 0.8191521, -2.5071815e-08, 0.5735764, -1.6099261e-15, -1, -4.371138e-08, 0.19999695, 2.3999996, 1.999999)
-light_color = Color(0.7807481, 0.8543238, 1, 1)
+transform = Transform3D(0.5735764, 3.5806266e-08, -0.8191521, 0.8191521, -2.5071815e-08, 0.5735764, 0, -1, -4.371138e-08, -1.6000042, 3.5999997, 1.999999)
+light_color = Color(0.902937, 0.93608683, 0.9999992, 1)
 light_energy = 2.0
 light_indirect_energy = 2.0
 light_bake_mode = 1
@@ -368,8 +343,8 @@ spot_angle = 37.0
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17.850006, -0.4212103, 19.099998)
 
 [node name="SpotLight3D3" type="SpotLight3D" parent="SM_ArchWall_Window_Bricks_4x6_A4" unique_id=581123641]
-transform = Transform3D(0.5735764, 3.5806266e-08, -0.8191521, 0.8191521, -2.5071815e-08, 0.5735764, -1.6099261e-15, -1, -4.371138e-08, 0.19999695, 2.3999996, 1.8999996)
-light_color = Color(0.7807481, 0.8543238, 1, 1)
+transform = Transform3D(0.5735764, 3.5806266e-08, -0.8191521, 0.8191521, -2.5071815e-08, 0.5735764, 0, -1, -4.371138e-08, -1.6000023, 3.5999997, 1.8999996)
+light_color = Color(0.902937, 0.93608683, 0.9999992, 1)
 light_energy = 2.0
 light_indirect_energy = 2.0
 light_bake_mode = 1
@@ -382,12 +357,6 @@ transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 17.8
 
 [node name="SM_ArchWall_Blind_4x6_A2" parent="." unique_id=464456977 instance=ExtResource("17_fqcod")]
 transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 17.850006, -0.3212118, 11.099997)
-
-[node name="SM_ArchWall_Blind_4x6_A3" parent="." unique_id=441733906 instance=ExtResource("17_fqcod")]
-transform = Transform3D(-1, 0, -2.6226832e-07, 0, 1, 0, 2.6226832e-07, 0, -1, 2.0000014, -0.19999981, 11.099998)
-
-[node name="SM_ArchWall_Blind_4x6_A5" parent="." unique_id=1351402952 instance=ExtResource("17_fqcod")]
-transform = Transform3D(-1, 0, -2.6226832e-07, 0, 1, 0, 2.6226832e-07, 0, -1, 2.0000014, -0.19999981, 15.099998)
 
 [node name="SM_Stairs_4x2_B2" parent="." unique_id=791493686 instance=ExtResource("3_qtsew")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.0999994, 0.028788567, 2.7000008)
@@ -412,34 +381,22 @@ radius = 2.1
 height = 2.0
 vertices = PackedVector3Array(0.2, 0, 1.8000001, -0.6, 0, 1.5, -0.8, 0, 1, -1.2, 0, -0.90000004, 0.5, 0, -0.90000004, 1, 0, 0.8)
 
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=203668686]
-transform = Transform3D(-0.50000006, 0.86602557, -8.742299e-08, 0.86602557, 0.50000006, -2.344791e-13, 4.3711395e-08, -7.571036e-08, -1, 16.554688, 1.9050379, 1)
-radius = 2.116
-height = 17.971
-sides = 16
-cone = true
-material = SubResource("ShaderMaterial_pug34")
-
-[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="." unique_id=112941655]
-transform = Transform3D(-0.50000006, 0.8660256, -8.742299e-08, 0.86602557, 0.5, -2.3980815e-13, 1.7901819e-08, -9.061153e-08, -1, 16.554688, 1.9050379, 9.099997)
-radius = 2.116
-height = 17.971
-sides = 16
-cone = true
-material = SubResource("ShaderMaterial_pug34")
-
-[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="." unique_id=1818214668]
-transform = Transform3D(-0.50000006, 0.8660256, -8.742299e-08, 0.86602557, 0.5, -2.3980815e-13, 1.7901819e-08, -9.061153e-08, -1, 16.554688, 1.9050379, 17.199999)
-radius = 2.116
-height = 17.971
-sides = 16
-cone = true
-material = SubResource("ShaderMaterial_pug34")
-
 [node name="Node3D" type="Node3D" parent="." unique_id=1598952428]
 
 [node name="SM_Wall_800x600_Up" parent="." unique_id=192747942 instance=ExtResource("20_q8mjc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0000014, 0.9000006, 15.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0000014, -0.20009995, 15.099998)
+
+[node name="SM_Wall_800x600_Up2" parent="." unique_id=2021766665 instance=ExtResource("20_q8mjc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0000014, 5.7999, 15.099998)
+
+[node name="SM_Wall_800x600_Up3" parent="." unique_id=2023477530 instance=ExtResource("20_q8mjc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0000014, 5.7999, 7.0999985)
+
+[node name="SM_Wall_800x600_Up5" parent="." unique_id=853516519 instance=ExtResource("20_q8mjc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0000014, -0.20009995, 7.0999985)
+
+[node name="SM_Wall_800x600_Up4" parent="." unique_id=1412687186 instance=ExtResource("20_q8mjc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0000014, 5.7999, -0.9000015)
 
 [node name="SM_Torch_A" parent="." unique_id=1142107888 instance=ExtResource("22_q8mjc")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 3, -0.4)

@@ -9,10 +9,10 @@ extends Node3D
 @export_range(0.0, 1.0) var neighbor_impulse_falloff: float = 0.45
 
 var _active_bones: Array[StringName] = []
-var _physical_bone_map: Dictionary = {} # StringName -> PhysicalBone3D
+var _physical_bone_map: Dictionary = {}
 var _is_reacting: bool = false
 var _hit_blend: float = 0.0
-const ANCHOR_BONES: Array[StringName] = [&"Hips"]
+const ANCHOR_BONES: Array[StringName] = [&"pelivs"]
 
 func _ready() -> void:
 	for i in physical_bone_simulator.get_children():
@@ -20,8 +20,8 @@ func _ready() -> void:
 			_physical_bone_map[i.bone_name] = i
 	if !knocked_back_state.is_connected("state_entered", cancel_hit_reaction):
 		knocked_back_state.connect("state_entered", cancel_hit_reaction)
-	if !knocked_down_state.is_connected("state_entered", cancel_hit_reaction):
-		knocked_down_state.connect("state_entered", cancel_hit_reaction)
+	#if !knocked_down_state.is_connected("state_entered", cancel_hit_reaction):
+		#knocked_down_state.connect("state_entered", cancel_hit_reaction)
 
 func _physics_process(delta: float) -> void:
 	if not _is_reacting:
@@ -48,7 +48,6 @@ func hit_react(bone_name: StringName,hit_dir: Vector3, hit_position: Vector3 = V
 		return
 	if _is_reacting: return
 	
-	var target_bone: PhysicalBone3D = _physical_bone_map[bone_name]
 	var hit_group: Dictionary = _get_bone_and_neighbors(bone_name)
 
 	
@@ -72,9 +71,6 @@ func hit_react(bone_name: StringName,hit_dir: Vector3, hit_position: Vector3 = V
 	for b_name: StringName in hit_group.keys():
 		var depth: int = hit_group[b_name]
 		var bone: PhysicalBone3D = _physical_bone_map[b_name]
-		var scale: float = pow(neighbor_impulse_falloff, depth)
-		
-		# Only apply off-center torque offset to the directly struck bone (depth 0)
 		var offset: Vector3 = hit_position if depth == 0 else Vector3.ZERO
 		bone.apply_impulse(-(hit_dir * 8) * scale, offset)
 
