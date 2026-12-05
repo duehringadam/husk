@@ -23,14 +23,17 @@ var tween: Tween
 func _ready() -> void:
 	damage_component.source = Global.player
 	equip_sound.play()
-	trail.visible = false
+	trail.length = 1
+	trail.visible = true
 
 func activate(value: bool):
-	trail.visible = value
 	
 	if value:
+		trail.length = 12
 		swing_sound.pitch_scale = randf_range(0.9,1.1)
 		swing_sound.play()
+	else:
+		trail.length = 1
 
 func _on_bloodtimer_timeout() -> void:
 	blood_drip.emitting = false

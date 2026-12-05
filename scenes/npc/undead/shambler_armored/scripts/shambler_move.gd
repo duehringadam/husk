@@ -26,34 +26,74 @@ func _on_move_state_exited() -> void:
 
 
 func _on_move_state_physics_processing(delta: float) -> void:
-	source_npc.rotation.y = lerp_angle(source_npc.rotation.y, atan2(source_npc.direction.x, source_npc.direction.z),10*delta)
-	if !is_patrolling:
-		var random_patrol_range = randf_range(-10,10)
-		var random_vector3 = Vector3(source_npc.global_position.x - random_patrol_range,source_npc.global_position.y - random_patrol_range, source_npc.global_position.z - random_patrol_range)
-		var random_pos = NavigationServer3D.map_get_closest_point(get_tree().current_scene.get_world_3d().get_navigation_map(),random_vector3)
+	if not is_patrolling:
+		var random_offset: Vector3 = Vector3(
+			randf_range(-10.0, 10.0),
+			0.0,
+			randf_range(-10.0, 10.0)
+		)
+		var nav_map: RID = source_npc.get_world_3d().get_navigation_map()
+		var random_pos: Vector3 = NavigationServer3D.map_get_closest_point(
+			nav_map,
+			source_npc.global_position + random_offset
+		)
+		
 		source_npc.navigation_agent.set_target_position(random_pos)
-		if source_npc.navigation_agent.is_target_reachable():
-			is_patrolling = true
-			
-		else:
-			is_patrolling = false
-			timer.stop()
-			state_chart.send_event("idle")
 		target_pos = random_pos
-	
-	if source_npc.global_position.distance_to(target_pos) > 5 && source_npc.aggro >= 1.0:
-		animation_tree.set("parameters/conditions/run", true)
-		animation_tree.set("parameters/conditions/walk", false)
-		
-	elif source_npc.global_position.distance_to(target_pos) < 5:
-		animation_tree.set("parameters/conditions/run", false)
-		animation_tree.set("parameters/conditions/walk", true)
-		
-	
-	if source_npc.global_position.distance_to(target_pos) <= 1:
+		is_patrolling = true
+		return 
+
+	if not source_npc.navigation_agent.is_target_reachable():
 		is_patrolling = false
+		source_npc.navigation_agent.set_velocity(Vector3.ZERO)
 		timer.stop()
 		state_chart.send_event("idle")
+		return
+
+	if source_npc.global_position.distance_to(target_pos) <= 1.0 or source_npc.navigation_agent.is_navigation_finished():
+		is_patrolling = false
+		source_npc.navigation_agent.set_velocity(Vector3.ZERO)
+		timer.stop()
+		state_chart.send_event("idle")
+		return
+
+	animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].y = lerpf(
+		animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].y, 1.0, delta * 10.0
+	)
+	animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].x = lerpf(
+		animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].x, 0.0, delta * 10.0
+	)
+	if source_npc.has_shield:
+		animation_tree["parameters/walkBlendTree/shieldWalkBlend/blend_position"].y = lerpf(
+			animation_tree["parameters/walkBlendTree/shieldWalkBlend/blend_position"].y, 1.0, delta * 10.0
+		)
+		animation_tree["parameters/walkBlendTree/shieldWalkBlend/blend_position"].x = lerpf(
+			animation_tree["parameters/walkBlendTree/shieldWalkBlend/blend_position"].x, 0.0, delta * 10.0
+		)
+
+	if source_npc.global_position.distance_to(target_pos) > 5.0 and source_npc.aggro >= 1.0:
+		animation_tree.set("parameters/conditions/run", true)
+		animation_tree.set("parameters/conditions/walk", false)
+	else:
+		animation_tree.set("parameters/conditions/run", false)
+		animation_tree.set("parameters/conditions/walk", true)
+
+	var next_path_pos: Vector3 = source_npc.navigation_agent.get_next_path_position()
+	var move_dir: Vector3 = next_path_pos - source_npc.global_position
+	move_dir.y = 0.0
+
+	if move_dir.length_squared() > 0.0001:
+		move_dir = move_dir.normalized()
+		source_npc.direction = move_dir
+		source_npc.rotation.y = lerp_angle(source_npc.rotation.y, atan2(move_dir.x, move_dir.z), 10.0 * delta)
+	else:
+		move_dir = Vector3.ZERO
+		source_npc.direction = Vector3.ZERO
+
+	var rm_pos: Vector3 = animation_tree.get_root_motion_position()
+	var patrol_speed: float = Vector2(rm_pos.x, rm_pos.z).length() / delta
+
+	source_npc.navigation_agent.set_velocity(move_dir * patrol_speed)
 
 
 func end_patrol():

@@ -52,14 +52,14 @@ func _on_knocked_back_state_entered() -> void:
 		var kb_dir = kb.normalized()
 		kb_dir.y = 0
 		kb_amount = -kb_dir
-		state_chart.set_expression_property("knockback_dir", kb_amount)
+		
 		knockback_source = kb_source
 	else:
 		var kb :Vector3 = kb_source.global_position - source_npc.global_position
 		var kb_dir = kb.normalized()
 		kb_dir.y = 0
 		kb_amount = -kb_dir
-		state_chart.set_expression_property("knockback_dir", kb_amount)
+		
 		knockback_source = kb_source
 
 

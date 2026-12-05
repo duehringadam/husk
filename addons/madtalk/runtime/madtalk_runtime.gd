@@ -542,12 +542,19 @@ func _anim_dialog_text_visible(show: bool = true, percent_visible_range: Array= 
 				if dialog_messagelabel:
 					dialog_on_text_progress = true
 					dialog_messagelabel.visible_ratio = percent_visible_range[0]
+					
+					# Reset effect timestamps if starting mid-line (percent_visible_range[0] > 0.0)
+					for effect in dialog_messagelabel.custom_effects:
+						if effect is RichTextFadeShrink:
+							effect.target_label = dialog_messagelabel
+							effect.reset()
+					
 					# Tween text progression
 					if animated_text_tween:
 						animated_text_tween.kill()
 					animated_text_tween = create_tween()
 					animated_text_tween.tween_property(dialog_messagelabel, "visible_ratio", percent_visible_range[1], 
-						AnimatedTextMilisecondPerCharacter * dialog_messagelabel.text.length() * 0.001
+						AnimatedTextMilisecondPerCharacter * dialog_messagelabel.get_total_character_count() * 0.001
 					).set_trans(Tween.TRANS_LINEAR)
 					animated_text_tween.tween_callback(_on_animated_text_tween_completed)
 
@@ -865,7 +872,7 @@ func run_dialog_item(sheet_name: String = "", sequence_id: int = 0, item_index: 
 					dialog_message_text = dialog_message_text.replace("$speaker_name", speaker_name )
 					
 					if dialog_messagelabel:
-						dialog_messagelabel.text = dialog_message_text
+						dialog_messagelabel.text = "[fade_shrink fade_duration=0.2 shrink_duration=0.05 start_scale=1.5 offset_x=14 offset_y=14]" + dialog_message_text + "[/fade_shrink]"
 							
 					if dialog_speakeravatar:
 						if (dialog_item.message_speaker_id in character_data):

@@ -2,19 +2,17 @@ extends Node
 
 @export var desired_distance: float = 3
 @export var max_back_away_time: float = 2.0
-
+@export var health_component: HealthComponent
 @export var source_npc: npc
 @export var animation_tree: AnimationTree
 @export var state_chart: StateChart
-
-@export var approach_detector: ApproachDetector
 
 @onready var back_away_timer: Timer = %backAwayTimer
 
 var target
 
 func _on_back_away_state_entered() -> void:
-	if source_npc.has_shield && randf() > .5:
+	if source_npc.has_shield && health_component.current_health <= (health_component.max_health/1.5):
 		animation_tree["parameters/walkBlendTree/shieldWalkBlend/blend_position"] = Vector2(0.0,-1.0)
 		source_npc.is_blocking = true
 		
@@ -25,7 +23,6 @@ func _on_back_away_state_entered() -> void:
 	animation_tree["parameters/walkBlendTree/walkBlend/blend_position"] = Vector2(0.0,-1.0)
 	
 	back_away_timer.start()
-	
 
 func _on_back_away_state_exited() -> void:
 	pass
@@ -58,6 +55,3 @@ func _on_back_away_state_physics_processing(delta: float) -> void:
 func face_target(delta: float):
 	var target_dir = (target.global_position - source_npc.global_position).normalized()
 	source_npc.rotation.y = lerp_angle(source_npc.rotation.y, atan2(target_dir.x, target_dir.z),10*delta)
-
-func _on_approach_detector_rapid_approach_detected() -> void:
-	state_chart.send_event("chase")

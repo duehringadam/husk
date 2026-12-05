@@ -28,17 +28,18 @@ func _on_knocked_down_state_entered() -> void:
 	on_ground_node = animation_state_tree_root.get_node("on_ground")
 	get_up_node = animation_state_tree_root.get_node("get_up")
 	
-	var dir: Vector3 = state_chart.get_expression_property("knockback_dir")
-	if dir == null or dir == Vector3.ZERO:
-		dir = source_npc.global_transform.basis.z
-		
-	for bone in source_npc.physical_bone_simulator.get_children():
-		if bone is PhysicalBone3D:
+	if state_chart.get_expression_property("knockback_dir") != null:
+		var dir: Vector3 = state_chart.get_expression_property("knockback_dir")
+		if dir == null or dir == Vector3.ZERO:
+			dir = source_npc.global_transform.basis.z
 			
-			if "hips" in bone.name or "spine" in bone.name or "pelvis" in bone.name:
-				bone.apply_central_impulse(dir.normalized() * 50)
-			else:
-				bone.apply_central_impulse((dir.normalized() * 50))
+		for bone in source_npc.physical_bone_simulator.get_children():
+			if bone is PhysicalBone3D:
+				
+				if "hips" in bone.name or "spine" in bone.name or "pelvis" in bone.name:
+					bone.apply_central_impulse(dir.normalized() * 50)
+				else:
+					bone.apply_central_impulse((dir.normalized() * 50))
 
 func _on_knocked_down_state_exited() -> void:
 	timer = 0.0

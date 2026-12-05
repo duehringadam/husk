@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://cerk3y8j1h1do"]
 
 [ext_resource type="Script" uid="uid://c6av3xe4m2ujl" path="res://addons/madtalk/runtime/madtalk_runtime.gd" id="1_qttj8"]
+[ext_resource type="Script" uid="uid://dp7xhviqw37pi" path="res://addons/madtalk/fade_in_effect.gd" id="3_kthw8"]
+[ext_resource type="AudioStream" uid="uid://cd1hse5aji660" path="res://sfx/vocal_samples/Nonvoice_dialogue.wav" id="3_svxpm"]
 [ext_resource type="FontFile" uid="uid://bgwsxfa2fbvel" path="res://addons/madtalk/fonts/ShipporiMincho-Regular.ttf" id="4_xcdg0"]
-[ext_resource type="AudioStream" uid="uid://clmll4t1gs143" path="res://sfx/vocal_samples/whisper_2.ogg" id="5_xcdg0"]
+[ext_resource type="Script" uid="uid://b3u44yuykttw5" path="res://addons/madtalk/fade_shrink_effect.gd" id="4_yumqv"]
 [ext_resource type="Script" uid="uid://ckv1vnt3qim3w" path="res://Globals/prototype_tutorial.gd" id="7_xcdg0"]
 [ext_resource type="Script" uid="uid://07ul8a36b4e8" path="res://Globals/enemyhealth.gd" id="10_xguta"]
 [ext_resource type="PackedScene" uid="uid://78q517wrknfe" path="res://Player/UI/progress bars/player_health.tscn" id="11_h0fht"]
@@ -68,6 +70,11 @@ func _on_mad_talk_dialog_started(sheet_name: Variant, sequence_id: Variant) -> v
 	GamePiecesEventBus.emit_signal(\"move_disable\", false)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	
+
+
+func _on_mad_talk_voice_clip_requested(speaker_id: Variant, clip_path: Variant) -> void:
+	if clip_path != \"\":
+		$Dialog/SFXClick.stream = load(clip_path)
 "
 
 [sub_resource type="Resource" id="Resource_6sbyu"]
@@ -75,8 +82,8 @@ metadata/__load_path__ = "res://button.tscn"
 
 [sub_resource type="Gradient" id="Gradient_1ogho"]
 interpolation_mode = 2
-offsets = PackedFloat32Array(0.53881276, 1)
-colors = PackedColorArray(0, 0, 0, 0.7294118, 0, 0, 0, 0)
+offsets = PackedFloat32Array(0.5070422, 1)
+colors = PackedColorArray(0, 0, 0, 0.8745098, 0, 0, 0, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_6sbyu"]
 gradient = SubResource("Gradient_1ogho")
@@ -85,6 +92,14 @@ fill_to = Vector2(0, 0)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ffo63"]
 texture = SubResource("GradientTexture2D_6sbyu")
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_j1pv0"]
+script = ExtResource("3_kthw8")
+metadata/_custom_type_script = "uid://dp7xhviqw37pi"
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_v4udn"]
+script = ExtResource("4_yumqv")
+metadata/_custom_type_script = "uid://b3u44yuykttw5"
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=555252348]
 process_mode = 3
@@ -173,7 +188,10 @@ theme_override_fonts/italics_font = ExtResource("4_xcdg0")
 theme_override_fonts/mono_font = ExtResource("4_xcdg0")
 theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
+text = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
 horizontal_alignment = 1
+custom_effects = [SubResource("RichTextEffect_j1pv0"), SubResource("RichTextEffect_v4udn")]
+visible_characters_behavior = 1
 
 [node name="MenuBox" type="Panel" parent="Scene/Dialog" unique_id=463842467]
 layout_mode = 1
@@ -200,7 +218,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="SFXClick" type="AudioStreamPlayer" parent="Scene/Dialog" unique_id=464333488]
-stream = ExtResource("5_xcdg0")
+stream = ExtResource("3_svxpm")
 pitch_scale = 0.8
 max_polyphony = 5
 bus = &"SFX"
@@ -339,6 +357,7 @@ wait_time = 3.0
 [connection signal="activate_custom_effect" from="Scene/MadTalk" to="Scene" method="_on_mad_talk_activate_custom_effect"]
 [connection signal="dialog_finished" from="Scene/MadTalk" to="Scene" method="_on_mad_talk_dialog_finished"]
 [connection signal="dialog_started" from="Scene/MadTalk" to="Scene" method="_on_mad_talk_dialog_started"]
+[connection signal="voice_clip_requested" from="Scene/MadTalk" to="Scene" method="_on_mad_talk_voice_clip_requested"]
 [connection signal="pressed" from="Scene/TabContainer/How to play/MarginContainer/VBoxContainer/Button" to="Scene/TabContainer" method="_on_button_pressed"]
 [connection signal="died" from="enemyhealth/HealthComponent" to="enemyhealth" method="_on_health_component_died"]
 [connection signal="health_changed" from="enemyhealth/HealthComponent" to="enemyhealth/VBoxContainer/playerHealth" method="_on_health_changed"]

@@ -4,6 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://hqqq" path="res://item/weapons/two hand/SM_GreatAxe/T_Great_Axe_C.png" id="1_bbwu5"]
 [ext_resource type="Texture2D" uid="uid://hqqo" path="res://item/weapons/two hand/SM_GreatAxe/T_Great_Axe_N.png" id="2_x5m1g"]
 [ext_resource type="Script" uid="uid://dlsydctoxqbwy" path="res://components/damage_component.gd" id="3_svpps"]
+[ext_resource type="Shader" uid="uid://bd6eynp1qsy0g" path="res://addons/GPUTrail-main/shaders/trail.gdshader" id="5_rr7ab"]
+[ext_resource type="Shader" uid="uid://bnbfs08hp70x0" path="res://addons/GPUTrail-main/shaders/trail_draw_pass.gdshader" id="6_kb6d4"]
+[ext_resource type="Texture2D" uid="uid://bheudhnmjwpme" path="res://scenes/VFX/textures/T_VFX_Noise_14.PNG" id="7_kycvq"]
+[ext_resource type="Script" uid="uid://dwsn7gxfshtf8" path="res://addons/GPUTrail-main/GPUTrail3D.gd" id="8_1fag7"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_72unw"]
 resource_name = "M_GreatAxe"
@@ -52,10 +56,43 @@ texture_filter = 4
 radius = 0.18701172
 height = 1.0825348
 
-[node name="npcGreatAxe" type="Node3D" unique_id=1362721370 node_paths=PackedStringArray("damage_component")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nqs76"]
+shader = ExtResource("5_rr7ab")
+
+[sub_resource type="Gradient" id="Gradient_cy8v5"]
+colors = PackedColorArray(0.40392157, 0.40392157, 0.40392157, 0.6039216, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_0tgjo"]
+gradient = SubResource("Gradient_cy8v5")
+width = 64
+
+[sub_resource type="Curve" id="Curve_n5jde"]
+bake_resolution = 16
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_wvi4d"]
+curve = SubResource("Curve_n5jde")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_du014"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("6_kb6d4")
+shader_parameter/tex = ExtResource("7_kycvq")
+shader_parameter/uv_offset = Vector2(0, 0)
+shader_parameter/color_ramp = SubResource("GradientTexture1D_0tgjo")
+shader_parameter/curve = SubResource("CurveTexture_wvi4d")
+shader_parameter/emmission_transform = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+shader_parameter/flags = 42
+
+[sub_resource type="QuadMesh" id="QuadMesh_bnq3i"]
+material = SubResource("ShaderMaterial_du014")
+
+[node name="npcGreatAxe" type="Node3D" unique_id=1362721370 node_paths=PackedStringArray("damage_component", "trail")]
 transform = Transform3D(1.0000001, 0, 0, 0, 0.9999997, 0, 0, 0, 0.9999998, 0, 0, 0)
 script = ExtResource("1_6ckqc")
 damage_component = NodePath("SM_GreatAxe/DamageComponent")
+trail = NodePath("SM_GreatAxe/GPUTrail3D")
 
 [node name="SM_GreatAxe" type="MeshInstance3D" parent="." unique_id=1071549043]
 mesh = SubResource("ArrayMesh_akm6u")
@@ -69,9 +106,26 @@ script = ExtResource("3_svpps")
 damage_types = Dictionary[int, float]({
 1: 100.0
 })
-damage_interval = 0.15000000000000002
+damage_interval = 0.5
 metadata/_custom_type_script = "uid://dlsydctoxqbwy"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SM_GreatAxe/DamageComponent" unique_id=259679966]
 transform = Transform3D(0.9999355, 0.0062364936, -0.010007694, -0.006203413, 0.999978, 0.0033685565, 0.010028571, -0.0033058375, 0.9999482, 0.04189107, 0.32866403, -0.002278179)
 shape = SubResource("CapsuleShape3D_j1pv0")
+
+[node name="GPUTrail3D" type="GPUParticles3D" parent="SM_GreatAxe" unique_id=852139225]
+transform = Transform3D(0.33499956, 3.5527137e-14, -2.6645357e-15, -2.1316279e-14, 0.3349998, -6.352747e-22, -2.6645348e-15, 8.4703285e-22, 0.3349997, 0.0020383734, 0.23916385, 0.017583719)
+amount = 1
+explosiveness = 1.0
+fixed_fps = 164
+process_material = SubResource("ShaderMaterial_nqs76")
+draw_pass_1 = SubResource("QuadMesh_bnq3i")
+script = ExtResource("8_1fag7")
+length = 1
+length_seconds = 0.006097560975609756
+texture = ExtResource("7_kycvq")
+color_ramp = SubResource("GradientTexture1D_0tgjo")
+curve = SubResource("CurveTexture_wvi4d")
+use_red_as_alpha = true
+_defaults_have_been_set = true
+metadata/_custom_type_script = "uid://dwsn7gxfshtf8"

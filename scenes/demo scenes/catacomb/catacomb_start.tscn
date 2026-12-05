@@ -52,7 +52,7 @@
 [ext_resource type="PackedScene" uid="uid://d4n4ub6iqs8o3" path="res://scenes/Hivemind/CastleOfEternalMists/Prefabs/SM_TowerRound_Entrance_4m_C.tscn" id="45_llie6"]
 [ext_resource type="PackedScene" uid="uid://d4n4ub6iquyag" path="res://scenes/Hivemind/CastleOfEternalMists/Prefabs/SM_TowerRound_Stairs_A.tscn" id="46_7mkpf"]
 [ext_resource type="PackedScene" uid="uid://d4n4ub6iqq2tg" path="res://scenes/Hivemind/CastleOfEternalMists/Prefabs/SM_TowerRound_8m_A.tscn" id="47_h301y"]
-[ext_resource type="AudioStream" uid="uid://6bya5o2hhfti" path="res://sfx/music/DarkFantasy The Lost Valley Intensity 1.wav" id="47_tovpj"]
+[ext_resource type="AudioStream" uid="uid://14oxbgxfebte" path="res://sfx/music/dungeon_ambient_1.ogg" id="47_tovpj"]
 [ext_resource type="ArrayOccluder3D" uid="uid://shmu5ijgsfvv" path="res://scenes/demo scenes/catacomb/catacomb_start.occ" id="48_l30gr"]
 [ext_resource type="PackedScene" uid="uid://ix6helhr5bmm" path="res://scenes/Hivemind/CastleOfEternalMists/Prefabs/SM_Torch_WhiteFlame.tscn" id="49_e3mmp"]
 [ext_resource type="Shader" uid="uid://d2wp65uguqls7" path="res://shaders/fakegodray.gdshader" id="60_bxxqp"]
@@ -101,7 +101,7 @@ domain_warp_enabled = true
 noise = SubResource("FastNoiseLite_cstvv")
 seamless = true
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ra01l"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tovpj"]
 resource_local_to_scene = true
 shader = ExtResource("38_4hr72")
 shader_parameter/noise_texture = SubResource("NoiseTexture2D_j7e5u")
@@ -728,7 +728,7 @@ level_name = "Helminth Burrow"
 shape = SubResource("BoxShape3D_cnmhg")
 
 [node name="Label" parent="NavigationRegion3D/geometry/CurrentLevelArea/Control" parent_id_path=PackedInt32Array(609912352, 1573041805) index="0" unique_id=1912343267]
-material = SubResource("ShaderMaterial_ra01l")
+material = SubResource("ShaderMaterial_tovpj")
 
 [node name="Marker3D" type="Marker3D" parent="NavigationRegion3D/geometry/CurrentLevelArea" unique_id=1557011627]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4, 2.4000015)
@@ -957,17 +957,16 @@ transform = Transform3D(-2.9802322e-08, 1, 0, -0.7071067, 0, -0.7071067, -0.7071
 mesh = SubResource("ArrayMesh_pm6tk")
 
 [node name="UndeadShambler_Armored" parent="." unique_id=593733262 instance=ExtResource("69_w51gh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 28.7, -2)
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -6, 28.7, -2)
 
 [node name="UndeadShambler_Armored2" parent="." unique_id=2014199572 instance=ExtResource("69_w51gh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9000001, 28.7, 4)
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0.9000001, 28.7, 4)
 
 [node name="UndeadShambler_Armored3" parent="." unique_id=1921282530 instance=ExtResource("69_w51gh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9000001, 28.7, -11)
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0.9000001, 28.7, -11)
 
 [node name="OccluderInstance3D" type="OccluderInstance3D" parent="." unique_id=670522440]
 occluder = ExtResource("48_l30gr")
 bake_mask = 4294967293
-bake_simplification_distance = 0.5
 
 [editable path="NavigationRegion3D/geometry/CurrentLevelArea"]

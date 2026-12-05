@@ -12,6 +12,10 @@
 [ext_resource type="AudioStream" uid="uid://b2uqiqkjv7l7y" path="res://sfx/damage/blunt/heavy_blunt_impact_2.ogg" id="10_y8dqf"]
 [ext_resource type="AudioStream" uid="uid://cylq87jlaqsiy" path="res://sfx/damage/blunt/heavy_blunt_impact_3.ogg" id="11_5qhk8"]
 [ext_resource type="AudioStream" uid="uid://bxp3fttrglq8w" path="res://sfx/damage/blunt/heavy_blunt_impact_4.ogg" id="12_g7jls"]
+[ext_resource type="Shader" uid="uid://bd6eynp1qsy0g" path="res://addons/GPUTrail-main/shaders/trail.gdshader" id="13_iv67j"]
+[ext_resource type="Shader" uid="uid://bnbfs08hp70x0" path="res://addons/GPUTrail-main/shaders/trail_draw_pass.gdshader" id="14_u4oyb"]
+[ext_resource type="Texture2D" uid="uid://bheudhnmjwpme" path="res://scenes/VFX/textures/T_VFX_Noise_14.PNG" id="15_qflh8"]
+[ext_resource type="Script" uid="uid://dwsn7gxfshtf8" path="res://addons/GPUTrail-main/GPUTrail3D.gd" id="16_gse5a"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wl4st"]
 resource_name = "MI_Royal_brass_Greatsword"
@@ -114,10 +118,43 @@ stream_1/stream = ExtResource("10_y8dqf")
 stream_2/stream = ExtResource("11_5qhk8")
 stream_3/stream = ExtResource("12_g7jls")
 
-[node name="SM_Royal_GS" type="Node3D" unique_id=1347800104 node_paths=PackedStringArray("damage_component")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qvwu2"]
+shader = ExtResource("13_iv67j")
+
+[sub_resource type="Gradient" id="Gradient_cy8v5"]
+colors = PackedColorArray(0.40392157, 0.40392157, 0.40392157, 0.6039216, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_y8dqf"]
+gradient = SubResource("Gradient_cy8v5")
+width = 64
+
+[sub_resource type="Curve" id="Curve_n5jde"]
+bake_resolution = 16
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_5qhk8"]
+curve = SubResource("Curve_n5jde")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_du014"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("14_u4oyb")
+shader_parameter/tex = ExtResource("15_qflh8")
+shader_parameter/uv_offset = Vector2(0, 0)
+shader_parameter/color_ramp = SubResource("GradientTexture1D_y8dqf")
+shader_parameter/curve = SubResource("CurveTexture_5qhk8")
+shader_parameter/emmission_transform = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+shader_parameter/flags = 42
+
+[sub_resource type="QuadMesh" id="QuadMesh_g7jls"]
+material = SubResource("ShaderMaterial_du014")
+
+[node name="SM_Royal_GS" type="Node3D" unique_id=1347800104 node_paths=PackedStringArray("damage_component", "trail")]
 transform = Transform3D(0.99999964, 0, 0, 0, 1.0000004, 0, 0, 0, 0.9999999, 0, 0, 0)
 script = ExtResource("1_ugwe1")
 damage_component = NodePath("DamageComponent")
+trail = NodePath("GPUTrail3D")
 
 [node name="SM_Royal_Brass_Greatsword" type="MeshInstance3D" parent="." unique_id=1235677509]
 mesh = SubResource("ArrayMesh_yii7k")
@@ -145,3 +182,21 @@ shape = SubResource("CapsuleShape3D_j1pv0")
 [node name="damage" type="AudioStreamPlayer3D" parent="." unique_id=867499714]
 stream = SubResource("AudioStreamRandomizer_j1pv0")
 bus = &"SFX"
+
+[node name="GPUTrail3D" type="GPUParticles3D" parent="." unique_id=356328064]
+transform = Transform3D(0.33499956, 3.5527137e-14, -2.6645353e-15, -2.1316275e-14, 0.3349998, -6.352745e-22, -2.6645348e-15, 8.4703285e-22, 0.3349997, -0.008878532, 1.2739693, 0.017583719)
+amount = 12
+lifetime = 12.0
+explosiveness = 1.0
+fixed_fps = 164
+process_material = SubResource("ShaderMaterial_qvwu2")
+draw_pass_1 = SubResource("QuadMesh_g7jls")
+script = ExtResource("16_gse5a")
+length = 12
+length_seconds = 0.07317073170731707
+texture = ExtResource("15_qflh8")
+color_ramp = SubResource("GradientTexture1D_y8dqf")
+curve = SubResource("CurveTexture_5qhk8")
+use_red_as_alpha = true
+_defaults_have_been_set = true
+metadata/_custom_type_script = "uid://dwsn7gxfshtf8"

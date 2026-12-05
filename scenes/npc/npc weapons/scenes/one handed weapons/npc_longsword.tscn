@@ -5,6 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://hqfq" path="res://item/weapons/one hand/SM_Sword_1/T_Sword1_N.png" id="3_2tbdr"]
 [ext_resource type="Script" uid="uid://dlsydctoxqbwy" path="res://components/damage_component.gd" id="4_b01j7"]
 [ext_resource type="AudioStream" uid="uid://d0k3cpoaf1t3b" path="res://sfx/weapons/one handed/sword/one_handed_sword_hit.ogg" id="5_feyd1"]
+[ext_resource type="Shader" uid="uid://bd6eynp1qsy0g" path="res://addons/GPUTrail-main/shaders/trail.gdshader" id="5_r1eii"]
+[ext_resource type="Shader" uid="uid://bnbfs08hp70x0" path="res://addons/GPUTrail-main/shaders/trail_draw_pass.gdshader" id="6_hhmyx"]
+[ext_resource type="Texture2D" uid="uid://bheudhnmjwpme" path="res://scenes/VFX/textures/T_VFX_Noise_14.PNG" id="7_aef0m"]
+[ext_resource type="Script" uid="uid://dwsn7gxfshtf8" path="res://addons/GPUTrail-main/GPUTrail3D.gd" id="8_6cr1d"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xyxwb"]
 resource_name = "M_Sword_1"
@@ -53,10 +57,43 @@ texture_filter = 4
 radius = 0.1
 height = 1.0825348
 
-[node name="npcLongSword" type="Node3D" unique_id=1362721370 node_paths=PackedStringArray("damage_component")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t1a3v"]
+shader = ExtResource("5_r1eii")
+
+[sub_resource type="Gradient" id="Gradient_cy8v5"]
+colors = PackedColorArray(0.40392157, 0.40392157, 0.40392157, 0.6039216, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dy7v0"]
+gradient = SubResource("Gradient_cy8v5")
+width = 64
+
+[sub_resource type="Curve" id="Curve_n5jde"]
+bake_resolution = 16
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_u2jml"]
+curve = SubResource("Curve_n5jde")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_du014"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("6_hhmyx")
+shader_parameter/tex = ExtResource("7_aef0m")
+shader_parameter/uv_offset = Vector2(0, 0)
+shader_parameter/color_ramp = SubResource("GradientTexture1D_dy7v0")
+shader_parameter/curve = SubResource("CurveTexture_u2jml")
+shader_parameter/emmission_transform = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+shader_parameter/flags = 42
+
+[sub_resource type="QuadMesh" id="QuadMesh_j6g1u"]
+material = SubResource("ShaderMaterial_du014")
+
+[node name="npcLongSword" type="Node3D" unique_id=1362721370 node_paths=PackedStringArray("damage_component", "trail")]
 transform = Transform3D(1.0000001, 0, 0, 0, 0.9999997, 0, 0, 0, 0.9999998, 0, 0, 0)
 script = ExtResource("1_w46j1")
 damage_component = NodePath("SM_Sword_1/longsword")
+trail = NodePath("SM_Sword_1/GPUTrail3D")
 
 [node name="SM_Sword_1" type="MeshInstance3D" parent="." unique_id=1895491838]
 transform = Transform3D(-1.25, -1.8874475e-07, 0, 1.8874475e-07, -1.25, 0, 0, 0, 1.25, 0, 0.5000001, 0)
@@ -80,6 +117,23 @@ metadata/_custom_type_script = "uid://dlsydctoxqbwy"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SM_Sword_1/longsword" unique_id=259679966]
 transform = Transform3D(0.99993557, 0.0062364945, -0.010007694, -0.006203413, 0.999978, 0.0033685565, 0.01002857, -0.0033058373, 0.9999482, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_j1pv0")
+
+[node name="GPUTrail3D" type="GPUParticles3D" parent="SM_Sword_1" unique_id=2071519609]
+transform = Transform3D(0.33499956, 3.5527137e-14, -2.6645357e-15, -2.1316282e-14, 0.3349998, -6.352748e-22, -2.6645353e-15, 8.4703295e-22, 0.33499977, 0.0020383734, -0.07875925, 0.017583722)
+amount = 1
+explosiveness = 1.0
+fixed_fps = 164
+process_material = SubResource("ShaderMaterial_t1a3v")
+draw_pass_1 = SubResource("QuadMesh_j6g1u")
+script = ExtResource("8_6cr1d")
+length = 1
+length_seconds = 0.006097560975609756
+texture = ExtResource("7_aef0m")
+color_ramp = SubResource("GradientTexture1D_dy7v0")
+curve = SubResource("CurveTexture_u2jml")
+use_red_as_alpha = true
+_defaults_have_been_set = true
+metadata/_custom_type_script = "uid://dwsn7gxfshtf8"
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=248013087]
 stream = ExtResource("5_feyd1")

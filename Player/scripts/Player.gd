@@ -421,7 +421,6 @@ func cutscene(target: Node3D, duration: float):
 	isLooking = true
 	look_target = target
 	look_at_target(target)
-	DebugDraw3D.draw_sphere(target.global_position,.5,Color.RED,duration)
 	await get_tree().create_timer(duration).timeout
 	ResumeControl()
 
