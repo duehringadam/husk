@@ -107,7 +107,7 @@ shader_parameter/edge_softness = 1.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_nqdb4"]
 material = SubResource("ShaderMaterial_nyy2s")
-size = Vector2(0.5, 1)
+size = Vector2(0.25, 0.4)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v2ur7"]
 render_priority = 0
@@ -135,9 +135,9 @@ shader_parameter/taper = 0.5170000245575
 shader_parameter/ring = Vector2(0, 0)
 shader_parameter/gain = 1.0
 shader_parameter/erosion = 0.1
-shader_parameter/erosion_life = 0.51200002432
-shader_parameter/softness = 0.15
-shader_parameter/ramp_width = 0.5240000241914801
+shader_parameter/erosion_life = 0.786000037335
+shader_parameter/softness = 0.2490000118275
+shader_parameter/ramp_width = 0.48600002238648
 shader_parameter/fresnel = 0.0
 shader_parameter/billboard = true
 
@@ -174,16 +174,6 @@ color_ramp = SubResource("GradientTexture1D_34ik0")
 size = Vector2(2, 3.5)
 center_offset = Vector3(0, 0.75, 0)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_kur6e"]
-frequency = 1.0
-
-[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_v4udn"]
-width = 256
-height = 256
-depth = 128
-noise = SubResource("FastNoiseLite_kur6e")
-seamless = true
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_j1pv0"]
 radius = 0.29785156
 height = 1.6591797
@@ -211,8 +201,9 @@ update_scale = false
 [node name="Smoke" type="GPUParticles3D" parent="torch/Fire_07" unique_id=1246622880]
 transform = Transform3D(1.0000002, 7.1054274e-15, 0, 0, 1, 0, 0, 0, 1, -0.0069732442, -0.3210945, -0.014820904)
 sorting_offset = -0.1
-amount = 24
+cast_shadow = 0
 lifetime = 2.0
+draw_order = 1
 process_material = SubResource("ParticleProcessMaterial_ib7hw")
 draw_pass_1 = SubResource("QuadMesh_nqdb4")
 
@@ -235,24 +226,14 @@ max_distance = 5.0
 bus = &"SFX"
 
 [node name="OmniLight3D" type="OmniLight3D" parent="torch/Fire_07" unique_id=1600120640 node_paths=PackedStringArray("light")]
-transform = Transform3D(-0.009352744, 0.24865288, 0.9685476, 0.3371621, 0.91265476, -0.23104784, -0.9414002, 0.32439658, -0.09237214, 0.78413117, 0, 0)
+transform = Transform3D(-0.06235157, 1.6576847, 6.456981, 2.2477455, 6.084361, -1.5403175, -6.275996, 2.162642, -0.61581355, 0.07184063, 1.2128661, 0)
 light_color = Color(1, 0.64705884, 0, 1)
 light_volumetric_fog_energy = 0.0
-shadow_enabled = true
-omni_range = 15.0
+light_bake_mode = 0
+omni_range = 10.0
 script = ExtResource("9_0avkb")
-noise = SubResource("NoiseTexture3D_v4udn")
 light = NodePath(".")
-
-[node name="OmniLight3D2" type="OmniLight3D" parent="torch/Fire_07" unique_id=891341718 node_paths=PackedStringArray("light")]
-transform = Transform3D(-0.009352744, 0.24865288, 0.9685476, 0.3371621, 0.91265476, -0.23104784, -0.9414002, 0.32439658, -0.09237214, -0.79094124, 0, 0)
-light_color = Color(1, 0.64705884, 0, 1)
-light_volumetric_fog_energy = 0.0
-shadow_enabled = true
-omni_range = 15.0
-script = ExtResource("9_0avkb")
-noise = SubResource("NoiseTexture3D_v4udn")
-light = NodePath(".")
+flicker_speed = 4.0
 
 [node name="DamageComponent" type="Area3D" parent="." unique_id=130713800]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74975884, 0)

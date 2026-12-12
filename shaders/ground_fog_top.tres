@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://buatm1bcgjtw0"]
+
+[ext_resource type="Shader" uid="uid://dcxmsy6b2yi38" path="res://shaders/ground_fog.gdshader" id="1_ffgjc"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_gi4cx"]
+noise_type = 3
+frequency = 0.0376
+domain_warp_enabled = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_kur6e"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_gi4cx")
+seamless = true
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ffgjc")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_kur6e")
+shader_parameter/density = 0.10000000475
+shader_parameter/noise_scale = 0.12
+shader_parameter/drift_speed = Vector2(0.01, 0.02)
+shader_parameter/soft_fade_distance = 3.35800015787506
+shader_parameter/camera_fade_distance = 1.0
+shader_parameter/fog_color = Color(0.45, 0.53, 0.64, 1)
+shader_parameter/brightness = 0.50000002375

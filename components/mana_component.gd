@@ -3,7 +3,7 @@ extends Node3D
 
 signal max_mana_changed(amount: float, new_value: float)
 signal mana_changed(amount: float, new_value: float)
-
+signal died
 @export var max_mana: float
 @export var base_mana: float = 50
 var current_mana: float = max_mana

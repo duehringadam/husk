@@ -1,12 +1,36 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://brvm7w7sps4w4"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://brvm7w7sps4w4"]
 
 [ext_resource type="Texture2D" uid="uid://hp7u" path="res://scenes/Hivemind/T_Mud_BC.png" id="1_af6p4"]
+[ext_resource type="Shader" uid="uid://d4n4ub47gimh6" path="res://scenes/Hivemind/S_BasicTextured.tres" id="1_km8pr"]
 [ext_resource type="Texture2D" uid="uid://dtgyha1wm5bu3" path="res://terrain/testworld/textures/Ground110_1K-JPG/Ground110_1K-JPG_NormalGL.jpg" id="2_0io8b"]
+[ext_resource type="Texture2D" uid="uid://ba23i1lfuuxxp" path="res://terrain/testworld/textures/Ground110_1K-JPG/Ground110_1K-JPG_Color.jpg" id="2_5ncj0"]
 
 [resource]
-albedo_texture = ExtResource("1_af6p4")
-normal_enabled = true
-normal_scale = 0.5
-normal_texture = ExtResource("2_0io8b")
-uv1_scale = Vector3(0.1, 0.1, 0.1)
-texture_filter = 4
+resource_name = "M_Ground_WA_TempleFloor"
+render_priority = 0
+shader = ExtResource("1_km8pr")
+shader_parameter/UseBlendMask_ = true
+shader_parameter/Tiling = Vector2(4, 4)
+shader_parameter/BaseMap = ExtResource("2_5ncj0")
+shader_parameter/Tint = Color(2.257, 2.257, 2.257, 0)
+shader_parameter/Saturation = 1.0
+shader_parameter/Contrast = 1.0
+shader_parameter/MaskTiling = 4.0
+shader_parameter/BlendMask = ExtResource("1_af6p4")
+shader_parameter/NoiseTiling = 1.0
+shader_parameter/BlendIntensity = 0.985
+shader_parameter/UseOpacity_ = false
+shader_parameter/UseMetallicMap_ = false
+shader_parameter/MetallicFromMap_ = false
+shader_parameter/Metallic = 0.0
+shader_parameter/Roughness = 2.0
+shader_parameter/MaskRoughness = 1.0
+shader_parameter/UseEmissive_ = false
+shader_parameter/BaseEmissiveSaturation = 1.0
+shader_parameter/EmissiveStrength = 1.0
+shader_parameter/EmissiveTint = Color(1, 1, 1, 0)
+shader_parameter/EmissivePowerMap = 1.0
+shader_parameter/NormalMap = ExtResource("2_0io8b")
+shader_parameter/NormalStrength = 1.0
+shader_parameter/EnableAlphaClipping = false
+shader_parameter/AlphaClipping = 0.0

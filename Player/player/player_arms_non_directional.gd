@@ -496,6 +496,9 @@ func enable():
 func activate_left():
 	left_bone_attachment.get_child(0).activate()
 
+func deactivate_left():
+	left_bone_attachment.get_child(0).deactivate()
+
 func activate_right():
 	bone_attachment.get_child(0).activate(true)
 

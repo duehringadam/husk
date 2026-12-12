@@ -3,7 +3,9 @@ extends humanoid_npc
 @onready var vocalizations: AudioStreamPlayer3D = $vocalizations
 @onready var collision_shape_3d: CollisionShape3D = $CollisionShape3D
 
-
+func _ready() -> void:
+	animation_tree.active = true
+	
 func _physics_process(delta: float) -> void:
 	if navigation_agent.avoidance_enabled:
 		return

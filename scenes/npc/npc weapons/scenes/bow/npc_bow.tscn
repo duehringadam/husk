@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://dlsydctoxqbwy" path="res://components/damage_component.gd" id="4_838bh"]
 [ext_resource type="AudioStream" uid="uid://cofkxkh27wbkq" path="res://item/weapons/ranged/rope_bow/oxidvideos-rope-amp-leather-tension-2-449631.mp3" id="5_idfa0"]
 [ext_resource type="AudioStream" uid="uid://vgafbwf28s38" path="res://item/weapons/ranged/rope_bow/bow_shoot.ogg" id="6_k8c2n"]
+[ext_resource type="Script" uid="uid://0jlkode5cl0k" path="res://components/physics_projectile_creation_component.gd" id="7_6v4yq"]
+[ext_resource type="PackedScene" uid="uid://blwdj7nd21eox" path="res://item/weapons/ranged/wooden_arrow.tscn" id="8_salg8"]
 
 [sub_resource type="Skin" id="Skin_1fwvp"]
 resource_name = "Skin"
@@ -363,6 +365,20 @@ tracks/21/keys = {
 "times": PackedFloat32Array(1.0333333)
 }
 tracks/21/use_blend = true
+tracks/22/type = "method"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("../PhysicsProjectileCreationComponent")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(1.1333333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"create_projectile"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_e0te5"]
 _data = {
@@ -504,3 +520,10 @@ bus = &"SFX"
 volume_db = 6.0
 max_distance = 10.0
 bus = &"SFX"
+
+[node name="PhysicsProjectileCreationComponent" type="Node3D" parent="." unique_id=82481228]
+script = ExtResource("7_6v4yq")
+projectile_scene = ExtResource("8_salg8")
+projectile_speed = 40.0
+damage_mask_layers = 13
+metadata/_custom_type_script = "uid://0jlkode5cl0k"

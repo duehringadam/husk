@@ -10,7 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://cb6uibjeyk6lq" path="res://scenes/VFX/fire/FireVFX/assets/BinbunVFX/fire_effects/src/texture/flame/flame_01.tres" id="6_a3fal"]
 [ext_resource type="Shader" uid="uid://bq0qsgtwfb2j" path="res://scenes/VFX/fire/FireVFX/assets/BinbunVFX/fire_effects/src/shader/fire/first_person_flame_particle.gdshader" id="6_ts0cw"]
 [ext_resource type="AudioStream" uid="uid://sppeegtsqrlm" path="res://sfx/spells/fire/crackling-fire-sound-307026.mp3" id="9_6reqq"]
-[ext_resource type="Script" uid="uid://tpesy3ixn6lc" path="res://scenes/3DForge/Prefabs/flickering_light.gd" id="9_h70t2"]
 
 [sub_resource type="Curve" id="Curve_0777l"]
 _data = [Vector2(0, 0), 0.0, 4.43392, 0, 0, Vector2(0.505119, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.9739, 0.0, 0, 0]
@@ -134,12 +133,6 @@ shader_parameter/mask_scale = 0.6
 material = SubResource("ShaderMaterial_1x0cp")
 size = Vector2(0.25, 0.25)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_gi4cx"]
-frequency = 1.0
-
-[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_kur6e"]
-noise = SubResource("FastNoiseLite_gi4cx")
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_eesq2"]
 radius = 2.2509766
 height = 11.75
@@ -177,13 +170,11 @@ stream = ExtResource("3_jidm4")
 max_distance = 5.0
 bus = &"SFX"
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Fire_03" unique_id=1138468221 node_paths=PackedStringArray("light")]
+[node name="OmniLight3D" type="OmniLight3D" parent="Fire_03" unique_id=1138468221]
 light_color = Color(1, 0.64705884, 0, 1)
-shadow_enabled = true
+light_energy = 0.1
+light_bake_mode = 0
 omni_range = 1.5
-script = ExtResource("9_h70t2")
-noise = SubResource("NoiseTexture3D_kur6e")
-light = NodePath(".")
 
 [node name="DamageComponent" type="Area3D" parent="." unique_id=752380998]
 transform = Transform3D(-0.04999996, 0, 4.3711346e-09, 0, 0.04999999, 0, -4.3711355e-09, 0, -0.049999952, 0.24913344, 0.27076727, -0.19921649)

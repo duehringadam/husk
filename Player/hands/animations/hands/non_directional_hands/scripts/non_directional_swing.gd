@@ -27,7 +27,7 @@ func _on_swing_state_entered() -> void:
 	end_timer.start()
 	check_buffer = false
 	attack_pressed = false
-	Global.player.stamina_component.modify_stamina(-40)
+	Global.player.stamina_component.modify_stamina(-hand.mainhand_weapon.stamina_cost)
 	var tween = get_tree().create_tween()
 	tween.tween_property(Global.player.camera,"fov", Global.camera_fov,.25)
 

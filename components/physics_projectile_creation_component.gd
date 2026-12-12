@@ -1,3 +1,4 @@
+class_name PhysicsProjectileCreationComponent
 extends Node3D
 
 @export var projectile_scene: PackedScene
@@ -27,5 +28,5 @@ func create_projectile():
 	projectile.apply_torque(Vector3(0, 0, 1.0))
 
 
-func _on_undead_shambler_armored_target_changed(target: Node3D) -> void:
+func _on_target_changed(target: Node3D) -> void:
 	target_node = target

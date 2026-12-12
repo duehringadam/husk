@@ -40,6 +40,10 @@
 [ext_resource type="PackedScene" uid="uid://d4n4ub6iqqghw" path="res://scenes/Hivemind/CastleOfEternalMists/Prefabs/SM_Wall_200_Down_LT_Ruin_B.tscn" id="39_tkgks"]
 [ext_resource type="PackedScene" uid="uid://d4n4ub6iqwslm" path="res://scenes/Hivemind/CastleOfEternalMists/Prefabs/SM_Wall_800_Down_Ruin_Top_A.tscn" id="40_ofjsg"]
 [ext_resource type="PackedScene" uid="uid://d4n4ub6iqu2v7" path="res://scenes/Hivemind/CastleOfEternalMists/Prefabs/SM_Wall_400_Ruin_Top_D.tscn" id="41_5tusf"]
+[ext_resource type="PackedScene" uid="uid://dh564c7854jhe" path="res://scenes/npc/spell merchant/spell_merchant.tscn" id="41_hfys8"]
+[ext_resource type="PackedScene" uid="uid://d2xdk5wmuevax" path="res://scenes/npc/weapon merchant/weapon_merchant.tscn" id="42_tp2sl"]
+[ext_resource type="PackedScene" uid="uid://rdovjw53436n" path="res://scenes/nature/tree_dead_big_2.tscn" id="43_tp2sl"]
+[ext_resource type="ArrayOccluder3D" uid="uid://cr4y8xb0kjuyy" path="res://scenes/demo scenes/hub/hub.occ" id="44_lxjfo"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_sg6tk"]
 lightmap_size_hint = Vector2i(78, 82)
@@ -189,7 +193,7 @@ material_slots = Array[Material]([ExtResource("2_viykp"), null, ExtResource("5_l
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_near1"]
 resource_name = "M_IronTrim"
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_50gse"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_3pysm"]
 resource_local_to_scene = true
 resource_name = "SM_Torch_A_SM_Torch_A_LOD0"
 lightmap_size_hint = Vector2i(50, 46)
@@ -429,7 +433,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -1.7, -7)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.9, 3, -6.7)
 
 [node name="SM_Torch_A_LOD0" parent="SM_Torch_A" index="0" unique_id=1448704296]
-mesh = SubResource("ArrayMesh_50gse")
+mesh = SubResource("ArrayMesh_3pysm")
 surface_material_override/0 = null
 
 [node name="OmniLight3D" parent="SM_Torch_A/SM_Torch_A_LOD0" index="1" unique_id=274809955]
@@ -900,5 +904,26 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 27.4
 
 [node name="SM_Wall_400_Ruin_Top_D" parent="." unique_id=364165962 instance=ExtResource("41_5tusf")]
 transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 27.473782, 30.4292, -2.2250237)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1859015288]
+transform = Transform3D(0, -0.50000006, 0.8660255, -3.5527154e-15, 0.86602545, 0.49999997, -1.0000002, -1.0430813e-07, 0, 31.819809, 24.699997, -6.3639593)
+light_color = Color(0.7840783, 0.8431988, 0.86060935, 1)
+light_energy = 0.5
+light_bake_mode = 1
+
+[node name="spell_merchant" parent="." unique_id=595139802 instance=ExtResource("41_hfys8")]
+transform = Transform3D(0.7071069, 0, 0.7071069, 0, 1, 0, -0.7071069, 0, 0.7071069, 13.749694, 12.315998, -6.4523516)
+metadata/interaction_container = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":Resource("res://addons/interaction_system/interaction_container.gd"),"default_context_id":0,"display_name":"Lonely Knight","override_disabled_display_name":false,"disabled_display_name":"","_enabled_context_id":0,"_interactions":Array[Resource("res://addons/interaction_system/interaction.gd")]([Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":Resource("res://addons/interaction_system/interaction.gd"),"hide_while_grabbed":true,"override_display_name":false,"display_name":"Grab","control":null,"_triggered_last_frame":false,"metadata/_custom_type_script":"uid://5tinbhq6p45k")
+]),"metadata/_custom_type_script":"uid://ck3cei0hvspym")
+
+
+[node name="WeaponMerchant" parent="." unique_id=1965884681 instance=ExtResource("42_tp2sl")]
+transform = Transform3D(0, 0, 1.1500001, 0, 1.15, 0, -1.1500001, 0, 0, 9.719184, 12.515999, -3.8360548)
+
+[node name="tree_dead_big_2" parent="." unique_id=739293185 instance=ExtResource("43_tp2sl")]
+transform = Transform3D(-2.4574559, 0, -1.7207292, 0, 3.0000012, 0, 1.7207292, 0, -2.4574559, 25.800001, 11, -22.900002)
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="." unique_id=226868301]
+occluder = ExtResource("44_lxjfo")
 
 [editable path="SM_Torch_A"]

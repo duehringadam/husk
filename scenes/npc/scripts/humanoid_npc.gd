@@ -28,6 +28,7 @@ var is_blocking: bool = false: set = _update_blocking
 var has_shield: bool = false
 var locked_in: bool = false
 
+
 func _update_blocking(value: bool):
 	pass
 
@@ -50,6 +51,13 @@ func _update_main_weapon(weapon: npc_weapon):
 			main_weapon_add.damage_component.source = self
 		mainhand.add_child(main_weapon_add)
 		main_weapon_add.owner = self
+		var projectile_comp = main_weapon_add.get("physics_projectile_creation_component")
+		if is_instance_valid(projectile_comp):
+			if not target_changed.is_connected(projectile_comp._on_target_changed):
+				target_changed.connect(projectile_comp._on_target_changed)
+	if weapon.is_two_handed && offhand.get_child_count() > 0:
+		for i in offhand.get_children():
+			i.queue_free()
 		
 	if weapon.main_weapon_offhand_scene != null:
 		main_weapon_offhand_add = weapon.main_weapon_offhand_scene.instantiate()
@@ -58,6 +66,11 @@ func _update_main_weapon(weapon: npc_weapon):
 		main_weapon_offhand_add.scale = weapon.main_weapon_offhand_scale
 		main_weapon_offhand_add.damage_component.source = self
 		offhand.add_child(main_weapon_offhand_add)
+		
+		var projectile_comp = main_weapon_offhand_add.get("physics_projectile_creation_component")
+		if is_instance_valid(projectile_comp):
+			if not target_changed.is_connected(projectile_comp._on_target_changed):
+				target_changed.connect(projectile_comp._on_target_changed)
 		main_weapon_offhand_add.owner = self
 	
 	if weapon.main_weapon_animation_state_machine.has_node("walkBlendTree"):

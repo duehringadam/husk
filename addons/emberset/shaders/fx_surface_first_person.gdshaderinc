@@ -2,8 +2,8 @@
 // Included by fx_surface_add.gdshader and fx_surface_mix.gdshader.
 // Works on Forward+, Mobile and Compatibility. No screen or depth textures.
 
-uniform sampler2D noise_a : repeat_enable, filter_nearest_mipmap_anisotropic;
-uniform sampler2D noise_b : repeat_enable, filter_nearest_mipmap_anisotropic;
+uniform sampler2D noise_a : repeat_enable, filter_nearest;
+uniform sampler2D noise_b : repeat_enable, filter_nearest;
 
 uniform vec4 color_core : source_color = vec4(1.0, 0.95, 0.75, 1.0);
 uniform vec4 color_mid : source_color = vec4(1.0, 0.5, 0.1, 1.0);
@@ -47,7 +47,6 @@ varying vec2 v_seed;
 
 void vertex() {
 	if (!OUTPUT_IS_SRGB) {
-		// Particle and vertex colours arrive in sRGB; the HDR renderers work in linear light.
 		COLOR.rgb = mix(pow((COLOR.rgb + vec3(0.055)) * (1.0 / 1.055), vec3(2.4)), COLOR.rgb * (1.0 / 12.92), lessThan(COLOR.rgb, vec3(0.04045)));
 	}
 	v_life = INSTANCE_CUSTOM.y;
@@ -63,6 +62,14 @@ void vertex() {
 		MODELVIEW_MATRIX = VIEW_MATRIX * m;
 		MODELVIEW_NORMAL_MATRIX = mat3(MODELVIEW_MATRIX);
 	}
+
+	// Compute clip-space position in vertex() instead of writing DEPTH in fragment()
+	vec4 clip_pos = PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
+	
+	// Squash depth range in clip space so the viewmodel never clips into walls
+	// (In Godot 4 Reverse-Z, scaling clip_pos.z towards clip_pos.w pulls depth closer to near plane)
+	clip_pos.z = mix(clip_pos.w, clip_pos.z, 0.7);
+	POSITION = clip_pos;
 }
 
 void fragment() {
@@ -119,5 +126,4 @@ void fragment() {
 	}
 	ALBEDO = col;
 	ALPHA = clamp(a * COLOR.a * alpha * fade, 0.0, 1.0);
-	DEPTH = 1.0 - (1.0 - FRAGCOORD.z) * 0.7;
 }

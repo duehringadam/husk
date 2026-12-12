@@ -1,14 +1,15 @@
 extends Node3D
 
-@onready var wind: AudioStreamPlayer3D = $wind
-@onready var wind_2: AudioStreamPlayer3D = $wind2
-@onready var crow: AudioStreamPlayer3D = $crow
+@export_file("*.tscn") var starting_islands: Array[String] = []
 
+@onready var active_regions: Node3D = %ActiveRegions
+@onready var player: CharacterBody3D = $Player
 
 func _ready() -> void:
-	wind.play()
-	wind_2.play()
-	crow.play()
-	
-func _physics_process(delta: float) -> void:
-	pass
+	player.set_physics_process(false)
+	WorldStreamer.startup_regions_ready.connect(_on_startup_ready, CONNECT_ONE_SHOT)
+	WorldStreamer.initialize_world(active_regions, starting_islands)
+
+
+func _on_startup_ready() -> void:
+	player.set_physics_process(true)

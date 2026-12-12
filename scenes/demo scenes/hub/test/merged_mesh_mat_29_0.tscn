@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dlvoyv7m76jqj"]
+
+[ext_resource type="Texture2D" uid="uid://bag" path="res://scenes/Hivemind/CastleOfEternalMists/URP/Art/Textures/T_StoneWall_A_basecolor.PNG" id="1_v433b"]
+[ext_resource type="Texture2D" uid="uid://bak" path="res://scenes/Hivemind/CastleOfEternalMists/URP/Art/Textures/T_StoneWall_A_normal.PNG" id="2_1hxuo"]
+[ext_resource type="ArrayMesh" uid="uid://cx5hnu88vokdx" path="res://scenes/demo scenes/hub/merged_mesh/ModularChunk_Merged_MergedMesh_Mat_29_0.res" id="3_6fbwu"]
+[ext_resource type="ArrayMesh" uid="uid://b06qac7nb3c18" path="res://scenes/demo scenes/hub/merged_mesh/ModularChunk_Merged_MergedMesh_M_Trim_Ornament_01_0.res" id="5_g4vey"]
+[ext_resource type="ArrayMesh" uid="uid://b6pevmckk24hc" path="res://scenes/demo scenes/hub/merged_mesh/ModularChunk_Merged_MergedMesh_M_StoneDamage_0.res" id="6_6juc2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kk68q"]
+albedo_texture = ExtResource("1_v433b")
+normal_enabled = true
+normal_texture = ExtResource("2_1hxuo")
+uv1_scale = Vector3(3, 3, 3)
+texture_filter = 4
+
+[node name="MergedMesh_Mat_29_0" type="MeshInstance3D" unique_id=827097942]
+material_override = SubResource("StandardMaterial3D_kk68q")
+mesh = ExtResource("3_6fbwu")
+
+[node name="MergedMesh_M_Trim_Ornament_01_0" type="MeshInstance3D" parent="." unique_id=693203553]
+mesh = ExtResource("5_g4vey")
+
+[node name="_MeshInstance3D_306078" type="MeshInstance3D" parent="." unique_id=1763425244]
+mesh = ExtResource("6_6juc2")

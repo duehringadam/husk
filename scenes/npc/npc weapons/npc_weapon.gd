@@ -6,6 +6,7 @@ extends Resource
 @export var main_weapon_offhand_scene: PackedScene
 @export var main_weapon_animation_state_machine: AnimationNodeStateMachine
 @export var main_weapon_range: float
+@export var is_two_handed: bool = false
 
 @export_category("Main Transform")
 @export var main_weapon_position: Vector3

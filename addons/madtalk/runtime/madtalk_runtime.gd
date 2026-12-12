@@ -872,7 +872,7 @@ func run_dialog_item(sheet_name: String = "", sequence_id: int = 0, item_index: 
 					dialog_message_text = dialog_message_text.replace("$speaker_name", speaker_name )
 					
 					if dialog_messagelabel:
-						dialog_messagelabel.text = "[fade_shrink fade_duration=0.2 shrink_duration=0.05 start_scale=1.5 offset_x=14 offset_y=14]" + dialog_message_text + "[/fade_shrink]"
+						dialog_messagelabel.text = "[fade_shrink fade_duration=0.25 shrink_duration=0.05 start_scale=2.5 offset_x=14 offset_y=14]" + dialog_message_text + "[/fade_shrink]"
 							
 					if dialog_speakeravatar:
 						if (dialog_item.message_speaker_id in character_data):

@@ -46,11 +46,11 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_eannu")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_v0w4a"]
-size = Vector3(0.61621094, 2.1878662, 0.41992188)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_uccfg"]
 size = Vector3(0.064208984, 2.0146484, 0.41992188)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v0w4a"]
+size = Vector3(0.61621094, 2.1878662, 0.41992188)
 
 [node name="SM_Ladder01" type="Node3D" unique_id=873189115]
 
@@ -58,17 +58,6 @@ size = Vector3(0.064208984, 2.0146484, 0.41992188)
 transform = Transform3D(-8.742278e-08, -2, -8.742278e-08, 0, -8.742278e-08, 2, -2, 8.742278e-08, 3.821371e-15, 0, -1.0000001, 0.15)
 material_override = SubResource("StandardMaterial3D_uccfg")
 mesh = SubResource("ArrayMesh_vx6dd")
-
-[node name="Area3D" type="Area3D" parent="SM_Ladder01_LOD0" unique_id=361262362 groups=["ladder"]]
-transform = Transform3D(-4.371139e-08, 0, -1, -1, -4.371139e-08, 4.371139e-08, -4.371139e-08, 1, 1.9106855e-15, 0.15, -5.02681e-08, 1.0000001)
-collision_layer = 2
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SM_Ladder01_LOD0/Area3D" unique_id=108046741]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099243164, -0.0041503906)
-shape = SubResource("BoxShape3D_v0w4a")
-
-[node name="ladderTop" type="Marker3D" parent="SM_Ladder01_LOD0/Area3D" unique_id=1484921763]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95227885, 0)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="SM_Ladder01_LOD0" unique_id=2141620873]
 transform = Transform3D(-4.371139e-08, 0, -1, -1, -4.371139e-08, 4.371139e-08, -4.371139e-08, 1, 1.9106855e-15, 0.15, -5.02681e-08, 1.0000001)
@@ -78,3 +67,14 @@ collision_mask = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SM_Ladder01_LOD0/StaticBody3D" unique_id=400960153]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012634277, -0.0041503906)
 shape = SubResource("BoxShape3D_uccfg")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=361262362 groups=["ladder"]]
+transform = Transform3D(2, 0, -1.6703743e-22, 0, 2, 0, -1.6703743e-22, 0, 2, 0, 1.0000001, -0.15)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=108046741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099243164, -0.0041503906)
+shape = SubResource("BoxShape3D_v0w4a")
+
+[node name="ladderTop" type="Marker3D" parent="Area3D" unique_id=1484921763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95227885, 0)
