@@ -49,7 +49,7 @@ void sky() {
 	COLOR = texture(source_panorama, SKY_COORDS).rgb;
 	if(AT_CUBEMAP_PASS){
 		COLOR *= sky_contribution;
-    }else if(add_clouds){
+	}else if(add_clouds){
 		vec3 normal = normalize(EYEDIR);
 		vec3 plane_intersect = normal / (normal.y + height_offset);
 		

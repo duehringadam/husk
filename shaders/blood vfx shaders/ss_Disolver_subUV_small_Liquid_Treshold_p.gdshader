@@ -18,63 +18,63 @@ uniform ivec2 subuv_grid = ivec2(1, 1); // Columns x Rows
 uniform bool use_subuv = false;
 
 float random(float seed) {
-    return fract(sin(dot(vec2(seed, seed * 2.0), vec2(12.9898, 78.233))) * 43758.5453);
+	return fract(sin(dot(vec2(seed, seed * 2.0), vec2(12.9898, 78.233))) * 43758.5453);
 }
 
 vec2 get_subuv_coordinates(vec2 original_uv, ivec2 grid, float random_seed) {
-    if (!use_subuv || (grid.x <= 1 && grid.y <= 1)) {
-        return original_uv;
-    }
-    
-    int total_frames = grid.x * grid.y;
-    int frame_index = int(random_seed * float(total_frames));
-    frame_index = clamp(frame_index, 0, total_frames - 1);
-    
-    ivec2 cell = ivec2(frame_index % grid.x, frame_index / grid.x);
-    
-    vec2 cell_size = vec2(1.0 / float(grid.x), 1.0 / float(grid.y));
-    vec2 cell_offset = vec2(cell) * cell_size;
-    
-    // Scale UV to fit within the cell
-    vec2 sub_uv = original_uv * cell_size + cell_offset;
-    
-    return sub_uv;
+	if (!use_subuv || (grid.x <= 1 && grid.y <= 1)) {
+		return original_uv;
+	}
+	
+	int total_frames = grid.x * grid.y;
+	int frame_index = int(random_seed * float(total_frames));
+	frame_index = clamp(frame_index, 0, total_frames - 1);
+	
+	ivec2 cell = ivec2(frame_index % grid.x, frame_index / grid.x);
+	
+	vec2 cell_size = vec2(1.0 / float(grid.x), 1.0 / float(grid.y));
+	vec2 cell_offset = vec2(cell) * cell_size;
+	
+	// Scale UV to fit within the cell
+	vec2 sub_uv = original_uv * cell_size + cell_offset;
+	
+	return sub_uv;
 }
 
 void fragment() {
-    // Calculate base UV coordinates
-    vec2 base_uv = UV * Scale;
-    vec2 animated_uv = base_uv + Speed_XY * TIME;
-    
-    // Get random seed from particle properties
-    float random_seed = COLOR.r;  
-    
-    // Apply subUV transformation if enabled
-    vec2 final_uv = use_subuv ? get_subuv_coordinates(animated_uv, subuv_grid, random_seed) : animated_uv;
-    
-    // Sample dissolution texture and gradient
-    float dissolution_value = texture(Disolver_Texture, final_uv).r;
-    vec3 gradient_color = texture(Color_1D_Gradient, vec2(dissolution_value)).rgb;
-    
+	// Calculate base UV coordinates
+	vec2 base_uv = UV * Scale;
+	vec2 animated_uv = base_uv + Speed_XY * TIME;
+	
+	// Get random seed from particle properties
+	float random_seed = COLOR.r;  
+	
+	// Apply subUV transformation if enabled
+	vec2 final_uv = use_subuv ? get_subuv_coordinates(animated_uv, subuv_grid, random_seed) : animated_uv;
+	
+	// Sample dissolution texture and gradient
+	float dissolution_value = texture(Disolver_Texture, final_uv).r;
+	vec3 gradient_color = texture(Color_1D_Gradient, vec2(dissolution_value)).rgb;
+	
 	float gradient_time_color = texture(ColorTime_1D_Gradient, vec2(COLOR.a,UV.y) ).r;
 	
-    // Apply vertex color tint 
-    vec3 albedo_color = gradient_color * gradient_time_color;
+	// Apply vertex color tint 
+	vec3 albedo_color = gradient_color * gradient_time_color;
 	
-    
-    // Sample material textures (using the same subUV coordinates for consistency)
-    vec2 material_uv = use_subuv ? get_subuv_coordinates(animated_uv, subuv_grid, random_seed) : animated_uv;
-    float metallic = texture(Metallic_Texture, material_uv).r;
-    float roughness_raw = texture(Texture_Roughtness, material_uv).r;
-    float roughness = texture(Roughtness_1D_Gradient, vec2(roughness_raw)).r;
-    vec3 normal_map = texture(Normal_Texture, material_uv).rgb;
-    
-    // Set output parameters
-    ALBEDO = albedo_color * Color_Intensity;
-    ALPHA = dissolution_value;
-    METALLIC = metallic;
-    ROUGHNESS = roughness;
-    NORMAL_MAP = normal_map;
-    NORMAL_MAP_DEPTH = Normal_Map_Depth;
-    ALPHA_SCISSOR_THRESHOLD = COLOR.a;
+	
+	// Sample material textures (using the same subUV coordinates for consistency)
+	vec2 material_uv = use_subuv ? get_subuv_coordinates(animated_uv, subuv_grid, random_seed) : animated_uv;
+	float metallic = texture(Metallic_Texture, material_uv).r;
+	float roughness_raw = texture(Texture_Roughtness, material_uv).r;
+	float roughness = texture(Roughtness_1D_Gradient, vec2(roughness_raw)).r;
+	vec3 normal_map = texture(Normal_Texture, material_uv).rgb;
+	
+	// Set output parameters
+	ALBEDO = albedo_color * Color_Intensity;
+	ALPHA = dissolution_value;
+	METALLIC = metallic;
+	ROUGHNESS = roughness;
+	NORMAL_MAP = normal_map;
+	NORMAL_MAP_DEPTH = Normal_Map_Depth;
+	ALPHA_SCISSOR_THRESHOLD = COLOR.a;
 }

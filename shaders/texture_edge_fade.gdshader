@@ -17,21 +17,21 @@ uniform float width = 1.0;
 uniform float height = 1.0;
 
 void fragment() {
-    vec2 centerDistVec = vec2(0.5) - UV;
-    
+	vec2 centerDistVec = vec2(0.5) - UV;
+	
 	float distToCircleEdge = length(centerDistVec) * radius;
 	float distToSquareEdge = 0.5*(0.5 - min(min(UV.x, 1.0 - UV.x), min(UV.y, 1.0 - UV.y)));
 	float distToEdge = mix(distToCircleEdge,distToSquareEdge,shape);
 
-    float gradient = smoothstep(0.5, 0.5 - radius, distToEdge);
+	float gradient = smoothstep(0.5, 0.5 - radius, distToEdge);
 
-    vec2 direction = vec2(0, 1) * burnSpeed;
-    float noiseValue = texture(textureNoise, UV + direction * TIME).r;
+	vec2 direction = vec2(0, 1) * burnSpeed;
+	float noiseValue = texture(textureNoise, UV + direction * TIME).r;
 // The mixed value driving your burn/dissolve animation
-    float burnValue = mix(gradient, noiseValue, effectControl) - distToEdge;
-    float opacity = smoothstep(radius - feather, radius + feather, burnValue);
+	float burnValue = mix(gradient, noiseValue, effectControl) - distToEdge;
+	float opacity = smoothstep(radius - feather, radius + feather, burnValue);
 
-    COLOR = texture(TEXTURE, UV) * vec4(1.0, 1.0, 1.0, opacity) * my_color;
+	COLOR = texture(TEXTURE, UV) * vec4(1.0, 1.0, 1.0, opacity) * my_color;
 	
 	vec4 image = texture(TEXTURE, UV);
 	vec2 pos = vec2(UV.x*width, UV.y*height);

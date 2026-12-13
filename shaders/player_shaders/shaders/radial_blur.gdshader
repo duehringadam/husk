@@ -15,7 +15,7 @@ void fragment( )
    vec3 c = vec3( 0.0, 0.0, 0.0 );
    float f = 1.0 / float( sampling_count );
    for( int i=0; i < sampling_count; i++ ) {
-       c += texture( texturescreen, SCREEN_UV - blur_power * direction * float(i) ).rgb * f;
+	   c += texture( texturescreen, SCREEN_UV - blur_power * direction * float(i) ).rgb * f;
    }
    COLOR.rgb = c;
 }

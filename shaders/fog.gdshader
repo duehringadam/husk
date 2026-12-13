@@ -14,11 +14,11 @@ uniform float colorRand;
 
 vec3 random3D(vec3 uvw){
 	
-    uvw = vec3( dot(uvw, vec3(127.1,311.7, 513.7) ),
-               dot(uvw, vec3(269.5,183.3, 396.5) ),
+	uvw = vec3( dot(uvw, vec3(127.1,311.7, 513.7) ),
+			   dot(uvw, vec3(269.5,183.3, 396.5) ),
 			   dot(uvw, vec3(421.3,314.1, 119.7) ) );
 			
-    return -1.0 + 2.0 * fract(sin(uvw) * 43758.5453123);
+	return -1.0 + 2.0 * fract(sin(uvw) * 43758.5453123);
 }
 
 float noise3D(vec3 uvw, vec3 noise_transform){

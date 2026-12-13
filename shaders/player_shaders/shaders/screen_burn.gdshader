@@ -22,10 +22,10 @@ uniform float		vignette_falloff	: hint_range(0.0, 0.5) = 0.25; //fade width
 uniform float		noise_influence		: hint_range(0.0, 1.0) = 1.00; //noise influence
 
 vec2 polar_coordinates(vec2 uv, vec2 center, float zoom, float repeat) {
-    vec2 d = uv - center;
-    float r     = length(d) * 2.0;
-    float theta = atan(d.y, d.x) * (1.0 / (2.0 * 3.1416));
-    return mod(vec2(r * zoom, theta * repeat), 1.0);
+	vec2 d = uv - center;
+	float r     = length(d) * 2.0;
+	float theta = atan(d.y, d.x) * (1.0 / (2.0 * 3.1416));
+	return mod(vec2(r * zoom, theta * repeat), 1.0);
 }
 
 void fragment() {

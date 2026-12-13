@@ -44,6 +44,7 @@ func _on_idle_state_input(event: InputEvent) -> void:
 
 func _on_idle_state_processing(delta: float) -> void:
 	if weapon.mainhand_weapon && weapon.can_attack && Global.player.can_attack:
+		if weapon.mainhand_weapon.item_category == ItemEquippableType.ITEM_WEAPON_CATEGORY.RANGED_WEAPON: return
 		if Global.player.stamina_component.current_stamina <= 0: return
 		if Input.is_action_pressed("attack_primary"):
 			current_held_duration += delta
