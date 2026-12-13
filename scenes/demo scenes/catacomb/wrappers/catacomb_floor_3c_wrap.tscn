@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://d4n4ub6iqpda3" path="res://scenes/Hivemind/CastleOfEternalMists/Prefabs/SM_Wall_800x800.tscn" id="6_hffsg"]
 [ext_resource type="Shader" uid="uid://c0m61bqusqbkm" path="res://shaders/tunnel.gdshader" id="7_8u3ak"]
 [ext_resource type="PackedScene" uid="uid://d4n4ub6iqmrvk" path="res://scenes/Hivemind/CastleOfEternalMists/Prefabs/SM_ArchWallStone_Entrance_ColumnG_4x4_A.tscn" id="8_4ojnk"]
+[ext_resource type="Material" uid="uid://imfm8h7ypat7" path="res://shaders/godray.tres" id="8_g6f2h"]
 [ext_resource type="PackedScene" uid="uid://d4n4ub6iqmgxw" path="res://scenes/Hivemind/CastleOfEternalMists/Prefabs/SM_Wall_200x800_RT.tscn" id="9_xe7ea"]
 [ext_resource type="PackedScene" uid="uid://d4n4ub6iqnvwu" path="res://scenes/Hivemind/CastleOfEternalMists/Prefabs/SM_ArchWall_Dome_1200_A.tscn" id="10_f7j88"]
 [ext_resource type="Script" uid="uid://ca67j88u50d15" path="res://components/water_area.gd" id="11_ghmub"]
@@ -749,6 +750,14 @@ amount = 64
 lifetime = 10.0
 process_material = SubResource("ParticleProcessMaterial_exu6i")
 draw_pass_1 = SubResource("QuadMesh_yi3km")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="SM_Wall_800x876/MeshInstance3D/SpotLight3D" unique_id=1725450814]
+transform = Transform3D(0.7071023, 2.2478751e-08, 0.7071004, 0.70710236, 5.868864e-08, -0.7071002, 6.181599e-08, 0.999982, -1.810648e-08, 0, 0, -4.212448)
+radius = 5.9
+height = 13.175
+sides = 16
+cone = true
+material = ExtResource("8_g6f2h")
 
 [node name="SM_Wall_800x877" parent="." unique_id=2124500816 instance=ExtResource("6_hffsg")]
 transform = Transform3D(-0.7071067, -3.0908467e-08, 0.7070938, 1.0942356e-12, 0.99998164, 4.3710372e-08, -0.7071067, 3.0907337e-08, -0.7070938, -44.156635, 42.192, -79.36461)
@@ -1703,7 +1712,7 @@ transform = Transform3D(0.7071069, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, 0.707
 transform = Transform3D(0.7071069, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, 0.7071069, -10.126606, 34.992, -56.713974)
 
 [node name="SM_Debris_C" parent="." unique_id=290335876 instance=ExtResource("41_ub0br")]
-transform = Transform3D(-0.7071068, -0.5416752, 0.45451948, 0, 0.64278764, 0.76604444, -0.7071067, 0.5416752, -0.45451954, -6.0789413, 48.192, -59.388847)
+transform = Transform3D(-0.7071068, -0.5416752, 0.45451948, 0, 0.64278764, 0.76604444, -0.7071067, 0.5416752, -0.45451954, -5.878941, 48.192, -59.688847)
 
 [node name="SM_Torch_A32" parent="." unique_id=68182469 instance=ExtResource("25_78c0k")]
 transform = Transform3D(0.7071057, 0, -0.7071058, 0, 1, 0, 0.7071058, 0, 0.7071057, -19.372547, 49.892, -44.115337)

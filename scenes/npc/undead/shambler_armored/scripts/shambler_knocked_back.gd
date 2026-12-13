@@ -61,6 +61,8 @@ func _on_knocked_back_state_entered() -> void:
 		kb_amount = -kb_dir
 		
 		knockback_source = kb_source
+	
+	
 
 
 func _on_knocked_back_state_exited() -> void:

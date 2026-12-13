@@ -59,49 +59,6 @@ particles_anim_loop = false
 material = SubResource("StandardMaterial3D_cpawa")
 size = Vector2(0.15, 0.15)
 
-[sub_resource type="Curve" id="Curve_fidj3"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.80288464, 0.41573036), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_u8dpn"]
-curve = SubResource("Curve_fidj3")
-
-[sub_resource type="Curve" id="Curve_5dkio"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_ba315"]
-curve = SubResource("Curve_5dkio")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ald4c"]
-lifetime_randomness = 1.0
-angle_min = -720.0
-angle_max = 720.0
-direction = Vector3(0, 1, 0)
-gravity = Vector3(0, 0, 0)
-linear_accel_min = -2.23517e-06
-linear_accel_max = -2.23517e-06
-scale_min = 0.5
-scale_curve = SubResource("CurveTexture_ba315")
-alpha_curve = SubResource("CurveTexture_u8dpn")
-anim_speed_min = 1.0
-anim_speed_max = 1.0
-turbulence_noise_speed = Vector3(0, 1, 0)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3pq0y"]
-transparency = 1
-vertex_color_use_as_albedo = true
-albedo_color = Color(1, 0.77481, 0.9861565, 0.1764706)
-albedo_texture = ExtResource("6_ba315")
-billboard_mode = 3
-billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
-
-[sub_resource type="QuadMesh" id="QuadMesh_c2gyg"]
-material = SubResource("StandardMaterial3D_3pq0y")
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cpawa"]
 height = 10.0
 
@@ -126,21 +83,6 @@ process_material = SubResource("ParticleProcessMaterial_3pq0y")
 draw_pass_1 = SubResource("QuadMesh_u8dpn")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="IKLeft/GPUParticles3D" unique_id=353986375]
-light_color = Color(1, 0.43529412, 0.9882353, 1)
-light_energy = 0.05
-omni_range = 0.1
-
-[node name="hold_particles" type="GPUParticles3D" parent="." unique_id=729425389]
-unique_name_in_owner = true
-transform = Transform3D(0.6841394, -0.32442564, 0.6532237, 0.58371764, 0.78053534, -0.22368824, -0.43729395, 0.53433263, 0.7233701, 0.028480887, 0.0038656814, -0.19716145)
-emitting = false
-amount = 32
-lifetime = 0.25
-local_coords = true
-process_material = SubResource("ParticleProcessMaterial_ald4c")
-draw_pass_1 = SubResource("QuadMesh_c2gyg")
-
-[node name="OmniLight3D" type="OmniLight3D" parent="hold_particles" unique_id=2109994855]
 light_color = Color(1, 0.43529412, 0.9882353, 1)
 light_energy = 0.05
 omni_range = 0.1

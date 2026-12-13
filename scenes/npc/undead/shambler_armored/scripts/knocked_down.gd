@@ -17,7 +17,6 @@ var get_up_node
 
 func _on_knocked_down_state_entered() -> void:
 	source_npc.navigation_agent.set_velocity(Vector3.ZERO)
-	source_npc.physical_bone_simulator.physical_bones_start_simulation()
 	source_npc.collision_layer = 0
 	physical_bone_simulator_3d.active = true
 	physical_bone_simulator_3d.influence = 1.0
@@ -27,6 +26,18 @@ func _on_knocked_down_state_entered() -> void:
 	animation_state_tree_root = animation_tree.get("tree_root")
 	on_ground_node = animation_state_tree_root.get_node("on_ground")
 	get_up_node = animation_state_tree_root.get_node("get_up")
+	
+	var kb_source = state_chart.get_expression_property("knockback_source")
+	if kb_source:
+		var kb :Vector3 = kb_source.global_position - source_npc.global_position
+		var kb_dir = kb.normalized()
+		kb_dir.y = 0
+		var kb_amount = -kb_dir
+		animation_tree.set("parameters/conditions/stagger", false)
+		state_chart.send_event("knocked_down")
+		for bone in physical_bone_simulator_3d.get_children():
+			if bone is PhysicalBone3D:
+				bone.apply_central_impulse(kb_amount * 50)
 	
 	if state_chart.get_expression_property("knockback_dir") != null:
 		var dir: Vector3 = state_chart.get_expression_property("knockback_dir")

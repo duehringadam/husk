@@ -3,26 +3,21 @@ extends Node
 @export var state_chart: StateChart
 @export var spell: Node3D
 
-@onready var hold_particles: GPUParticles3D = %hold_particles
 @onready var spell_hold_sound: AudioStreamPlayer3D = $"../../../../spell_hold_sound"
 @onready var spell_shapecast: ShapeCast3D = %spell_shapecast
 @onready var spell_cast_sound: AudioStreamPlayer3D = $"../../../../spell_cast_sound"
 
 func _on_idle_state_entered() -> void:
 	spell.grabbed_object = null
-	var tween = get_tree().create_tween()
-	tween.tween_property(Global.player.camera,"fov",Global.camera_fov,.25)
 	SignalBus.emit_signal("can_attack", true)
 	SignalBus.emit_signal("secondary_active",false)
 	state_chart.set_expression_property("can_attack", true)
 	spell_hold_sound.playing = true
-	hold_particles.emitting = false
 
 
 func _on_idle_state_exited() -> void:
 	SignalBus.emit_signal("secondary_active",true)
 	var tween = get_tree().create_tween()
-	tween.tween_property(Global.player.camera,"fov",Global.camera_fov+10,.25)
 
 
 func _on_idle_state_physics_processing(delta: float) -> void:

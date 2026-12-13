@@ -61,7 +61,7 @@ func activate():
 	is_enabled = !is_enabled
 
 func _on_confirm_pressed() -> void:
-	hide_popup()
+	activate()
 
 func _on_tween_finished():
 	popup_tween.kill()

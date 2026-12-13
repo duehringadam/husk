@@ -31,7 +31,7 @@ var hold_time: float
 var holding_input = false
 var shattered_mesh_add
 var is_thrown: bool = false
-
+var telekinesis_grabbed: bool = false
 const MAX_DAMAGE_SCALE_VELOCITY: float = 30
 const MIN_DAMAGE_SCALE_VELOCITY: float = 10
 
@@ -127,6 +127,7 @@ func telekinesis_grab(controller: InteractionController):
 	if _interaction_controller != null: return
 	# Again cool down to avoid player flying off
 	if _delay_timer != null and _delay_timer.is_running(): return
+	telekinesis_grabbed = true
 	damage_component.collision_mask = 12
 	_interaction_controller = controller
 	_interaction_controller.grab_object(self)
@@ -136,7 +137,7 @@ func telekinesis_grab(controller: InteractionController):
 	_initial_basis = reference_node.global_transform.basis.inverse() * global_transform.basis
 	_initial_position = reference_node.to_local(global_position)
 	InteractionContainer.from(self).enable(interaction_context_when_grabbed)
-	
+	set_transparency(self,.65)
 	$PickupSound.play()
 	# Bring it closer to reference node but with a delay to avoid player flying off
 	_delay_timer = create_tween()
@@ -149,6 +150,8 @@ func _released(_c: InteractionController) -> void:
 	if _interaction_controller == null: return
 	if _delay_timer != null: 
 		_delay_timer.kill()
+	if !is_thrown:
+		telekinesis_grabbed = false
 	damage_component.collision_mask = 13
 	$PickupSound.stop()
 	_delay_timer = create_tween()
@@ -157,7 +160,7 @@ func _released(_c: InteractionController) -> void:
 	_interaction_controller = null
 	InteractionContainer.from(self).enable()
 	GamePiecesEventBus.request_camera_lock(false)
-	#set_transparency(self, 0.0)
+	set_transparency(self, 0.0)
 
 
 func _on_change_distance(controller: InteractionController) -> void:
@@ -181,6 +184,8 @@ func _stopped_rotating(controller: InteractionController) -> void:
 func _on_throw(controller: InteractionController) -> void:
 	if controller != _interaction_controller: return
 	is_thrown = true
+	if telekinesis_grabbed:
+		damage_component.source = Global.player
 	damage_component.monitorable = true
 	damage_component.monitoring = true
 	damage_component.stance_damage_value = 1.0
@@ -195,19 +200,15 @@ func _on_throw(controller: InteractionController) -> void:
 
 
 func set_transparency(object: Node, value: float) -> void:
-	pass
-	#for child in object.get_children(true):
-		#if child is not MeshInstance3D: 
-			#set_transparency(child, value)
-			#continue
-		#var mesh: MeshInstance3D = child
-		#mesh.transparency = value
+	throwable_mesh.transparency = value
 
 
 func _on_rigidbody_entered(body: Node) -> void:
 	if throwable.linear_velocity.length() > 3 and body.collision_layer == 2:
 		if health_component:
 			health_component.modify_health(-(throwable.linear_velocity.length()))
+	if telekinesis_grabbed && is_thrown:
+		health_component.died.emit()
 
 func break_object():
 	if shattered_mesh:

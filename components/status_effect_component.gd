@@ -115,12 +115,18 @@ func remove_status(effect: status_effect):
 			child_damage_component.queue_free()
 		available_statuses[effect.effect_type] = 0
 		if mesh_to_affect:
-			var material = mesh_to_affect
-			var tween = get_tree().create_tween()
-			tween.set_parallel()
-			tween.tween_property(material, "instance_shader_parameters/progress", 0, 1)
-			tween.tween_property(material, "instance_shader_parameters/wave_amplitude", 0, 1)
-			tween.tween_property(material, "instance_shader_parameters/char_opacity", 0, 1)
+			mesh_to_affect["instance_shader_parameters/progress"] = 0
+			mesh_to_affect["instance_shader_parameters/wave_density"] = 0
+			mesh_to_affect["instance_shader_parameters/wave_speed"] = 0
+			mesh_to_affect["instance_shader_parameters/wave_amplitude"] = 0
+			mesh_to_affect["instance_shader_parameters/ember_brightness"] = 0
+			mesh_to_affect["instance_shader_parameters/noise_scale"] = 0
+			mesh_to_affect["instance_shader_parameters/edge_sharpness"] = 0
+			mesh_to_affect["instance_shader_parameters/char_opacity"] = 0
+			mesh_to_affect["instance_shader_parameters/turbulence"] = 0
+			mesh_to_affect["instance_shader_parameters/flicker_speed"] = 0
+			mesh_to_affect["instance_shader_parameters/time_scale_noise_slow"] = 0
+			mesh_to_affect["instance_shader_parameters/time_scale_noise_fast"] = 0
 	
 func status_decay():
 	if decay_tween:

@@ -42,6 +42,13 @@
 [ext_resource type="Texture2D" uid="uid://b88o8x00oo5am" path="res://scenes/npc/skeleton-character-psx/source/skeleton_psx_fbx/skeleton_d.png" id="39_ebanr"]
 [ext_resource type="ArrayOccluder3D" uid="uid://dkfjlbtsyool4" path="res://scenes/demo scenes/catacomb/catacomb_level_3b.occ" id="41_81ig1"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qqar7"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j1pv0"]
+material = SubResource("StandardMaterial3D_qqar7")
+size = Vector3(1, 14, 14)
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_h16v3"]
 lightmap_size_hint = Vector2i(46, 50)
 _surfaces = [{
@@ -116,7 +123,7 @@ shadow_mesh = SubResource("ArrayMesh_prnpp")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_near1"]
 resource_name = "M_IronTrim"
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_2umuv"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_81ig1"]
 resource_local_to_scene = true
 resource_name = "SM_Torch_A_SM_Torch_A_LOD0"
 lightmap_size_hint = Vector2i(50, 46)
@@ -455,6 +462,10 @@ transform = Transform3D(0.9543165, 0.10441448, 0.2799507, -0.2653588, 0.7268249,
 
 [node name="SM_Debris_A5" parent="." unique_id=1401506289 instance=ExtResource("11_hacvt")]
 transform = Transform3D(0.59498584, 0.65406555, -0.46710104, -0.07335281, 0.6229298, 0.77883065, 0.80037814, -0.4291305, 0.4186114, -39.559753, 37.457, -29.714174)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1455057985]
+transform = Transform3D(0.7071044, 0, 0.70710564, 0, 0.99999785, 0, -0.7071043, 0, 0.7071056, -40.663162, 38.157005, -26.885008)
+mesh = SubResource("BoxMesh_j1pv0")
 
 [node name="SM_Debris_A7" parent="." unique_id=1431565301 instance=ExtResource("11_hacvt")]
 transform = Transform3D(0.10152571, 0.91152555, -0.3985062, -0.033263974, 0.4034654, 0.91438967, 0.9942733, -0.079578705, 0.07128248, -40.691116, 40.657, -31.411228)
@@ -876,7 +887,7 @@ transform = Transform3D(0.70710635, 0, -0.7071065, 0, 1, 0, 0.7071065, 0, 0.7071
 
 [node name="SM_Torch_A_LOD0" parent="SM_Torch_A26" index="0" unique_id=1448704296]
 material_override = ExtResource("35_ggmbi")
-mesh = SubResource("ArrayMesh_2umuv")
+mesh = SubResource("ArrayMesh_81ig1")
 
 [node name="OmniLight3D" parent="SM_Torch_A26" index="1" unique_id=274809955]
 light_bake_mode = 2

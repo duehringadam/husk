@@ -12,7 +12,7 @@ var _active_bones: Array[StringName] = []
 var _physical_bone_map: Dictionary = {}
 var _is_reacting: bool = false
 var _hit_blend: float = 0.0
-const ANCHOR_BONES: Array[StringName] = [&"pelivs"]
+const ANCHOR_BONES: Array[StringName] = [&"pelivs", &"root", &"spine_01", &"spine_02"]
 
 func _ready() -> void:
 	for i in physical_bone_simulator.get_children():

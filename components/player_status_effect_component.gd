@@ -50,22 +50,22 @@ func _apply_statuses(effects: Array[status_effect]):
 				if i.effect_type == Global.STATUS_TYPE.BLEEDING:
 					child_damage_component.owner = self.owner
 			var material_overlay = mesh_to_affect.material_overlay
-			material_overlay["shader_parameter/ember_core"] = i.ember_core
-			material_overlay["shader_parameter/ember_mid"] = i.ember_mid
-			material_overlay["shader_parameter/ember_edge"] = i.ember_edge
-			material_overlay["shader_parameter/char_color"] = i.char_color
-			material_overlay["shader_parameter/progress"] = i.progress
-			material_overlay["shader_parameter/wave_density"] = i.wave_density
-			material_overlay["shader_parameter/wave_speed"] = i.wave_speed
-			material_overlay["shader_parameter/wave_amplitude"] = i.wave_amplitude
-			material_overlay["shader_parameter/ember_brightness"] = i.ember_brightness
-			material_overlay["shader_parameter/noise_scale"] = i.noise_scale
-			material_overlay["shader_parameter/edge_sharpness"] = i.edge_sharpness
-			material_overlay["shader_parameter/char_opacity"] = i.char_opacity
-			material_overlay["shader_parameter/turbulence"] = i.turbulence
-			material_overlay["shader_parameter/flicker_speed"] = i.flicker_speed
-			material_overlay["shader_parameter/time_scale_noise_slow"] = i.time_scale_noise_slow
-			material_overlay["shader_parameter/time_scale_noise_fast"] = i.time_scale_noise_fast
+			mesh_to_affect["instance_shader_parameters/ember_core"] = i.ember_core
+			mesh_to_affect["instance_shader_parameters/ember_mid"] = i.ember_mid
+			mesh_to_affect["instance_shader_parameters/ember_edge"] = i.ember_edge
+			mesh_to_affect["instance_shader_parameters/char_color"] = i.char_color
+			mesh_to_affect["instance_shader_parameters/progress"] = i.progress
+			mesh_to_affect["instance_shader_parameters/wave_density"] = i.wave_density
+			mesh_to_affect["instance_shader_parameters/wave_speed"] = i.wave_speed
+			mesh_to_affect["instance_shader_parameters/wave_amplitude"] = i.wave_amplitude
+			mesh_to_affect["instance_shader_parameters/ember_brightness"] = i.ember_brightness
+			mesh_to_affect["instance_shader_parameters/noise_scale"] = i.noise_scale
+			mesh_to_affect["instance_shader_parameters/edge_sharpness"] = i.edge_sharpness
+			mesh_to_affect["instance_shader_parameters/char_opacity"] = i.char_opacity
+			mesh_to_affect["instance_shader_parameters/turbulence"] = i.turbulence
+			mesh_to_affect["instance_shader_parameters/flicker_speed"] = i.flicker_speed
+			mesh_to_affect["instance_shader_parameters/time_scale_noise_slow"] = i.time_scale_noise_slow
+			mesh_to_affect["instance_shader_parameters/time_scale_noise_fast"] = i.time_scale_noise_fast
 			material_overlay["shader_parameter/time_scale_turbulence"] = i.time_scale_turbulence
 			material_overlay["shader_parameter/time_scale_flicker"] = i.time_scale_flicker
 
@@ -106,6 +106,27 @@ func status_decay():
 			0.0,
 			decay_time
 		)
+
+func remove_status(effect: status_effect):
+	if statuses.has(effect.effect_type):
+		status_removed.emit(effect)
+		statuses.erase(effect.effect_type)
+		if is_instance_valid(child_damage_component):
+			child_damage_component.queue_free()
+		available_statuses[effect.effect_type] = 0
+		if mesh_to_affect:
+			mesh_to_affect["instance_shader_parameters/progress"] = 0
+			mesh_to_affect["instance_shader_parameters/wave_density"] = 0
+			mesh_to_affect["instance_shader_parameters/wave_speed"] = 0
+			mesh_to_affect["instance_shader_parameters/wave_amplitude"] = 0
+			mesh_to_affect["instance_shader_parameters/ember_brightness"] = 0
+			mesh_to_affect["instance_shader_parameters/noise_scale"] = 0
+			mesh_to_affect["instance_shader_parameters/edge_sharpness"] = 0
+			mesh_to_affect["instance_shader_parameters/char_opacity"] = 0
+			mesh_to_affect["instance_shader_parameters/turbulence"] = 0
+			mesh_to_affect["instance_shader_parameters/flicker_speed"] = 0
+			mesh_to_affect["instance_shader_parameters/time_scale_noise_slow"] = 0
+			mesh_to_affect["instance_shader_parameters/time_scale_noise_fast"] = 0
 
 func _on_death():
 	for i in statuses.values():

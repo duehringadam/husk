@@ -74,15 +74,15 @@ func _on_stance_component_stance_changed(amount: float, new_value: float, source
 			else:
 				state_chart.set_expression_property("knockback_source", source)
 				state_chart.send_event("knocked_back")
-		if abs(amount) >= stance_component.max_stance:
+		if abs(amount) > stance_component.max_stance:
 			if has_shield:
 				is_blocking = false
 			if source.source is Player:
 				state_chart.set_expression_property("knockback_source", source.source)
-				state_chart.send_event("knocked_back")
+				state_chart.send_event("knocked_down")
 			else:
 				state_chart.set_expression_property("knockback_source", source)
-				state_chart.send_event("knocked_back")
+				state_chart.send_event("knocked_down")
 
 
 func is_facing(source: DamageComponent) -> bool:
