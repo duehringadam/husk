@@ -37,7 +37,7 @@ func _on_knocked_down_state_entered() -> void:
 		state_chart.send_event("knocked_down")
 		for bone in physical_bone_simulator_3d.get_children():
 			if bone is PhysicalBone3D:
-				bone.apply_central_impulse(kb_amount * 50)
+				bone.apply_central_impulse(kb_amount * 25)
 	
 	if state_chart.get_expression_property("knockback_dir") != null:
 		var dir: Vector3 = state_chart.get_expression_property("knockback_dir")
@@ -48,9 +48,9 @@ func _on_knocked_down_state_entered() -> void:
 			if bone is PhysicalBone3D:
 				
 				if "hips" in bone.name or "spine" in bone.name or "pelvis" in bone.name:
-					bone.apply_central_impulse(dir.normalized() * 50)
+					bone.apply_central_impulse(dir.normalized() * 25)
 				else:
-					bone.apply_central_impulse((dir.normalized() * 50))
+					bone.apply_central_impulse((dir.normalized() * 25))
 
 func _on_knocked_down_state_exited() -> void:
 	timer = 0.0

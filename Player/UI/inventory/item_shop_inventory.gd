@@ -15,6 +15,7 @@ func _item_menu_selected(value: int):
 	match value:
 		0:
 			if Global.player.player_currency.player_currency >= item_inventory.item_cost:
+				SignalBus.emit_signal("item_interact", item_inventory)
 				SignalBus.emit_signal("enemy_currency_dropped", -item_inventory.item_cost)
 				update_stack_size(-1)
 		_:

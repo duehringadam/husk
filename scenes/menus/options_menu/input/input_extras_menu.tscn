@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://1nf36h0gms3q" path="res://addons/maaacks_menus_template/base/scripts/capture_focus.gd" id="1_1v5x4"]
 [ext_resource type="Script" uid="uid://bj77gyunvyxse" path="res://scenes/menus/options_menu/input/input_extras_menu.gd" id="1_b5ikx"]
 [ext_resource type="PackedScene" uid="uid://cl416gdb1fgwr" path="res://addons/maaacks_menus_template/base/scenes/menus/options_menu/option_control/slider_option_control.tscn" id="2_goqr1"]
-[ext_resource type="PackedScene" uid="uid://b6bl3n5mp3m1e" path="res://addons/maaacks_menus_template/base/scenes/menus/options_menu/option_control/list_option_control.tscn" id="2_mc4mw"]
 [ext_resource type="PackedScene" uid="uid://bsxh6v7j0257h" path="res://addons/maaacks_menus_template/base/scenes/menus/options_menu/option_control/toggle_option_control.tscn" id="3_mc4mw"]
 
 [node name="Inputs" type="MarginContainer" unique_id=569767505]
@@ -35,46 +34,9 @@ size_flags_vertical = 3
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="experimental" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=1542359513 instance=ExtResource("3_mc4mw")]
-layout_mode = 2
-lock_config_names = true
-option_name = "Experimental Combat"
-option_section = 4
-key = "ExperimentalCombat"
-section = "GameSettings"
-
-[node name="OptionLabel" parent="VBoxContainer/MarginContainer/VBoxContainer/experimental" index="0" unique_id=1777046824]
-text = "Experimental Combat :"
-
-[node name="CheckButton" parent="VBoxContainer/MarginContainer/VBoxContainer/experimental" index="1" unique_id=1939121227]
-button_pressed = true
-
 [node name="HSeparator2" type="HSeparator" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=822420755]
 layout_mode = 2
 theme_override_constants/separation = 10
-
-[node name="directionalCombat" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=275338423 instance=ExtResource("2_mc4mw")]
-layout_mode = 2
-lock_titles = true
-option_values = [0, 1]
-option_titles = Array[String](["Movement", "Mouse"])
-lock_config_names = true
-option_name = "Directional Combat"
-option_section = 4
-key = "DirectionalCombat"
-section = "GameSettings"
-property_type = 2
-
-[node name="OptionLabel" parent="VBoxContainer/MarginContainer/VBoxContainer/directionalCombat" index="0" unique_id=1777046824]
-text = "Directional Combat :"
-
-[node name="OptionButton" parent="VBoxContainer/MarginContainer/VBoxContainer/directionalCombat" index="1" unique_id=957037851]
-selected = 0
-item_count = 2
-popup/item_0/text = "Movement"
-popup/item_0/id = 0
-popup/item_1/text = "Mouse"
-popup/item_1/id = 1
 
 [node name="headBob" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=942264734 instance=ExtResource("3_mc4mw")]
 layout_mode = 2
@@ -134,7 +96,7 @@ text = "Mouse Sensitivity :"
 [node name="HSlider" parent="VBoxContainer/MarginContainer/VBoxContainer/MouseSensitivityControl" index="1" unique_id=864094681]
 min_value = 1.0
 max_value = 10.0
-value = 2.0
+value = 2.75
 tick_count = 8
 
 [node name="JoypadSensitivityControl" parent="VBoxContainer/MarginContainer/VBoxContainer" unique_id=2141070036 instance=ExtResource("2_goqr1")]
@@ -168,12 +130,9 @@ This is an experimental style of combat while we test out what is best and most 
 This is non-directional based!"
 dialog_autowrap = true
 
-[connection signal="setting_changed" from="VBoxContainer/MarginContainer/VBoxContainer/experimental" to="." method="_on_experimental_setting_changed"]
 [connection signal="canceled" from="ColorRect/ConfirmationDialog" to="." method="_on_confirmation_dialog_canceled"]
 [connection signal="confirmed" from="ColorRect/ConfirmationDialog" to="." method="_on_confirmation_dialog_confirmed"]
 
-[editable path="VBoxContainer/MarginContainer/VBoxContainer/experimental"]
-[editable path="VBoxContainer/MarginContainer/VBoxContainer/directionalCombat"]
 [editable path="VBoxContainer/MarginContainer/VBoxContainer/headBob"]
 [editable path="VBoxContainer/MarginContainer/VBoxContainer/cameraShake"]
 [editable path="VBoxContainer/MarginContainer/VBoxContainer/Screen Blur"]

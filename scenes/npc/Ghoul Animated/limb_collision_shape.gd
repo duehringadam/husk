@@ -7,7 +7,8 @@ signal hit_react(bone_to_affect: PhysicalBone3D,impulse: Vector3, hit_point: Vec
 @export var bone_health_component: BoneHealthComponent
 
 func _ready() -> void:
-	hit_react.connect(dynamic_hit_reactor.hit_react)
+	if hit_react:
+		hit_react.connect(dynamic_hit_reactor.hit_react)
 
 func bone_take_damage(damage_types: Dictionary[DamageTypes.DAMAGE_TYPES, float], actual: float, source: DamageComponent):
 	if bone_health_component:

@@ -179,12 +179,6 @@ func _physics_process(delta) -> void:
 		move_and_slide()
 		weapon_sway(delta)
 		handle_kick()
-		match PlayerConfig.get_config("GameSettings", "DirectionalCombat", 0):
-			0:
-				attack_dir = input_dir
-				attack_dir.y = input_dir.z
-			1:
-				attack_dir = (Input.get_last_mouse_velocity() + joy_look).normalized()
 	if is_climbing:
 		_handle_rope_climbing(delta)
 	_handle_ladder_physics(delta)

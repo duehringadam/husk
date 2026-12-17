@@ -1,0 +1,229 @@
+[gd_scene format=3 uid="uid://cv01sindt1few"]
+
+[ext_resource type="Script" uid="uid://bkjjobtn3b4bj" path="res://addons/game_pieces/pickable/pickable.gd" id="1_xc716"]
+[ext_resource type="PackedScene" uid="uid://dxv26u4k3vle" path="res://scenes/pieces/crate_broken.tscn" id="2_lk2ts"]
+[ext_resource type="AudioStream" uid="uid://bcpfkufcfjdcq" path="res://scenes/pieces/wood_pickable_break.ogg" id="3_2x0xv"]
+[ext_resource type="Script" uid="uid://ck3cei0hvspym" path="res://addons/interaction_system/interaction_container.gd" id="4_0kb68"]
+[ext_resource type="Script" uid="uid://5tinbhq6p45k" path="res://addons/interaction_system/interaction.gd" id="5_px3ui"]
+[ext_resource type="Script" uid="uid://bxe74cq2uqemi" path="res://addons/game_controls/vanilla/input_map_game_control.gd" id="6_8cwwe"]
+[ext_resource type="Script" uid="uid://doc0okecalxnp" path="res://addons/interaction_system/interaction_context.gd" id="7_84ti8"]
+[ext_resource type="Script" uid="uid://dgjqgiw3yw42e" path="res://components/health_component.gd" id="8_kmq7t"]
+[ext_resource type="Script" uid="uid://c2i6qdosp0h2" path="res://components/hurtbox_component.gd" id="9_esjsu"]
+[ext_resource type="AudioStream" uid="uid://bcriecbp33ym8" path="res://sfx/damage/hit-tree-01-266310.mp3" id="10_b0fld"]
+[ext_resource type="Script" uid="uid://dlsydctoxqbwy" path="res://components/damage_component.gd" id="11_4l0uk"]
+[ext_resource type="Script" uid="uid://cp0p4yckxtvmw" path="res://addons/game_pieces/collision_sound/collision_sound_player.gd" id="12_k2d38"]
+[ext_resource type="PackedScene" uid="uid://dhws2ueoubwwx" path="res://components/bounding_box_component.tscn" id="13_2pdis"]
+[ext_resource type="ArrayMesh" uid="uid://cp3sc5eonbqb0" path="res://scenes/doors/lever/ground_lever_mesh.tres" id="14_iv26o"]
+[ext_resource type="PackedScene" uid="uid://d2e2atgp576jq" path="res://scenes/VFX/GodotLootVFX/assets/BinbunVFX/loot_effects/effects/floating/loot_vfx_common.tscn" id="18_1jfwx"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_iv26o"]
+points = PackedVector3Array(-0.00013065338, -0.18030265, -0.74315655, -0.00013065338, 0.18024352, -0.74315655, 0.2842903, -0.18030265, -0.6867069, -0.00013065338, -0.30206165, -0.6001411, -4.07636, -0.092546284, -0.09253079, -4.07636, -5.9127808e-05, -0.13093984, -0.00013065338, 0.30200252, -0.6001411, 0.2842903, 0.18024352, -0.6867069, -4.07636, 0.09248716, -0.09253079, 0.52510023, -0.18030265, -0.52550536, 0.42413092, -0.30206165, -0.42439067, 0.2293024, -0.30206165, -0.5544576, -0.23003793, -0.30206165, -0.5544576, -4.07636, -0.13080664, 5.9604645e-08, -4.099588, -0.102540106, 5.9604645e-08, -4.099588, -0.07249951, -0.072598815, -4.099588, -5.9127808e-05, -0.10256952, -4.099588, 0.072440386, -0.072598815, -0.23003793, 0.30200252, -0.5544576, -0.5547521, 0.30206165, -0.22972667, 0.2293024, 0.30200252, -0.5544576, 0.42413092, 0.30200252, -0.42439067, 0.52510023, 0.18024352, -0.52550536, -4.099588, 0.10248098, 5.9604645e-08, -4.07636, 0.13074753, 5.9604645e-08, 0.68627214, -0.18030265, -0.28443047, 0.5540166, -0.30206165, -0.22972667, -0.42439246, -0.30206165, -0.42439067, -4.07636, -0.092546284, 0.09238547, -0.5547521, -0.30206165, -0.22972667, -0.60025954, -0.30206165, 5.9604645e-08, -0.5547521, -0.30206165, 0.22958136, -0.42439246, -0.30206165, 0.42424536, -0.23003793, -0.30206165, 0.5543122, -4.099588, -0.07249951, 0.0724535, -0.42439246, 0.30200252, -0.42439067, -0.60025954, 0.30206165, 5.9604645e-08, -0.5547521, 0.30206165, 0.22958136, 0.599998, 0.30200252, 5.9604645e-08, 0.5540166, 0.30200252, -0.22972667, 0.68627214, 0.18024352, -0.28443047, -4.099588, 0.072440386, 0.0724535, -4.07636, 0.09248716, 0.09238547, -0.23003793, 0.30200252, 0.5543122, -0.42439246, 0.30200252, 0.42424536, 0.74315643, -0.18030265, 5.9604645e-08, 0.599998, -0.30206165, 5.9604645e-08, -4.07636, -5.9127808e-05, 0.13079447, -0.00013065338, -0.30206165, 0.59999573, -0.00013065338, -0.18030265, 0.7431567, -4.099588, -5.9127808e-05, 0.102424145, -0.00013065338, 0.30200252, 0.59999573, 0.2293024, 0.30200252, 0.5543122, 0.42413092, 0.30200252, 0.42424536, 0.5540166, 0.30200252, 0.22958136, 0.68627214, 0.18024352, 0.28428507, 0.74315643, 0.18024352, 5.9604645e-08, -0.00013065338, 0.18024352, 0.7431567, 0.68627214, -0.18030265, 0.28428507, 0.5540166, -0.30206165, 0.22958136, 0.2293024, -0.30206165, 0.5543122, 0.2842903, -0.18030265, 0.6865616, 0.2842903, 0.18024352, 0.6865616, 0.52510023, 0.18024352, 0.52536, 0.52510023, -0.18030265, 0.52536, 0.42413092, -0.30206165, 0.42424536)
+
+[node name="Pickable" type="RigidBody3D" unique_id=398447372 node_paths=PackedStringArray("change_distance_interaction", "throwable_mesh", "throwable", "damage_component", "health_component") groups=["disable_collision_while_grabbed", "throwable"]]
+collision_layer = 8
+collision_mask = 14
+contact_monitor = true
+max_contacts_reported = 1
+angular_damp = 5.0
+script = ExtResource("1_xc716")
+change_distance_interaction = NodePath("InteractionContainer/WhileGrabbed/Change Distance")
+throwable_mesh = NodePath("lever")
+throwable = NodePath(".")
+damage_component = NodePath("DamageComponent")
+shattered_mesh = ExtResource("2_lk2ts")
+break_sound = ExtResource("3_2x0xv")
+health_component = NodePath("HealthComponent")
+metadata/interaction_container = Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("4_0kb68"),
+"default_context_id": 0,
+"display_name": "Lever",
+"override_disabled_display_name": false,
+"disabled_display_name": "",
+"_enabled_context_id": 0,
+"_interactions": Array[ExtResource("5_px3ui")]([Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("5_px3ui"),
+"hide_while_grabbed": true,
+"override_display_name": false,
+"display_name": "Grab",
+"control": Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("6_8cwwe"),
+"type": 0,
+"override_action_name": false,
+"_action": &"",
+"action": &"interact",
+"negative_x": &"",
+"positive_x": &"",
+"negative_y": &"",
+"positive_y": &"",
+"metadata/_custom_type_script": "uid://bxe74cq2uqemi"
+),
+"_triggered_last_frame": false,
+"metadata/_custom_type_script": "uid://5tinbhq6p45k"
+)]),
+"metadata/_custom_type_script": "uid://ck3cei0hvspym"
+)
+metadata/ground_type = "wood"
+
+[node name="InteractionContainer" type="Node" parent="." unique_id=345655269]
+script = ExtResource("4_0kb68")
+display_name = "Lever"
+metadata/_custom_type_script = "uid://ck3cei0hvspym"
+
+[node name="Grab" type="Node" parent="InteractionContainer" unique_id=1422716289]
+script = ExtResource("5_px3ui")
+hide_while_grabbed = true
+display_name = "Grab"
+metadata/_custom_type_script = "uid://5tinbhq6p45k"
+
+[node name="interact" type="Node" parent="InteractionContainer/Grab" unique_id=807539797]
+script = ExtResource("6_8cwwe")
+action = &"interact"
+metadata/_custom_type_script = "uid://bxe74cq2uqemi"
+
+[node name="WhileGrabbed" type="Node" parent="InteractionContainer" unique_id=122384583]
+script = ExtResource("7_84ti8")
+context_id = 1
+metadata/_custom_type_script = "uid://doc0okecalxnp"
+
+[node name="Change Distance" type="Node" parent="InteractionContainer/WhileGrabbed" unique_id=878211422]
+script = ExtResource("5_px3ui")
+metadata/_custom_type_script = "uid://5tinbhq6p45k"
+
+[node name="scroll" type="Node" parent="InteractionContainer/WhileGrabbed/Change Distance" unique_id=1823804758]
+script = ExtResource("6_8cwwe")
+type = 1
+action = &"scroll"
+negative_x = &"scroll_down"
+positive_x = &"scroll_up"
+metadata/_custom_type_script = "uid://bxe74cq2uqemi"
+
+[node name="Rotate" type="Node" parent="InteractionContainer/WhileGrabbed" unique_id=245126622]
+script = ExtResource("5_px3ui")
+metadata/_custom_type_script = "uid://5tinbhq6p45k"
+
+[node name="rotate" type="Node" parent="InteractionContainer/WhileGrabbed/Rotate" unique_id=1089983551]
+script = ExtResource("6_8cwwe")
+action = &"rotate"
+metadata/_custom_type_script = "uid://bxe74cq2uqemi"
+
+[node name="Throw" type="Node" parent="InteractionContainer/WhileGrabbed" unique_id=315888083]
+script = ExtResource("5_px3ui")
+metadata/_custom_type_script = "uid://5tinbhq6p45k"
+
+[node name="secondary_action" type="Node" parent="InteractionContainer/WhileGrabbed/Throw" unique_id=1571157722]
+script = ExtResource("6_8cwwe")
+action = &"secondary_action"
+metadata/_custom_type_script = "uid://bxe74cq2uqemi"
+
+[node name="HealthComponent" type="Node3D" parent="." unique_id=1423222075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+script = ExtResource("8_kmq7t")
+max_health = 9999.0
+metadata/_custom_type_script = "uid://dgjqgiw3yw42e"
+
+[node name="hurtbox_component" type="Area3D" parent="." unique_id=2078444068 node_paths=PackedStringArray("health_component")]
+transform = Transform3D(1, 0, 0, 0, 1, 7.549791e-08, 0, -7.549791e-08, 1, 0, 0, 0)
+collision_layer = 8
+collision_mask = 13
+monitoring = false
+monitorable = false
+script = ExtResource("9_esjsu")
+damage_resistances = Dictionary[int, float]({
+0: 10.0,
+1: 10.0,
+2: 10.0,
+3: 10.0,
+4: 10.0,
+5: 10.0,
+6: 1.0,
+7: 10.0
+})
+status_resistances = Dictionary[int, float]({
+0: 1.0,
+1: 999.0,
+2: 999.0,
+3: 999.0
+})
+health_component = NodePath("../HealthComponent")
+invulnerability_duration = 0.5
+hit_sound = ExtResource("10_b0fld")
+metadata/_custom_type_script = "uid://c2i6qdosp0h2"
+
+[node name="DamageComponent" type="Area3D" parent="." unique_id=1125336493 node_paths=PackedStringArray("source")]
+transform = Transform3D(0.00077611965, 0, 0, 0, 0.00077611965, -5.859516e-11, 0, 5.859516e-11, 0.00077611965, 0, 0.1634807, 0)
+collision_mask = 5
+monitoring = false
+monitorable = false
+script = ExtResource("11_4l0uk")
+damage_types = Dictionary[int, float]({
+0: 25.0
+})
+stance_damage_value = 1.0
+source = NodePath("..")
+metadata/_custom_type_script = "uid://dlsydctoxqbwy"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DamageComponent" unique_id=1575202370]
+transform = Transform3D(0.3, -2.384042e-31, -1.073677e-15, 0, 0.3, -6.6613384e-17, 1.073677e-15, 6.6613384e-17, 0.3, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_iv26o")
+
+[node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=1087495667]
+
+[node name="CollisionSoundPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1273495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+max_polyphony = 3
+script = ExtResource("12_k2d38")
+metadata/_custom_type_script = "uid://cp0p4yckxtvmw"
+
+[node name="bounding_box_component" parent="." unique_id=1194888437 node_paths=PackedStringArray("mesh") instance=ExtResource("13_2pdis")]
+mesh = NodePath("../lever")
+
+[node name="lever" type="MeshInstance3D" parent="." unique_id=2051512054]
+transform = Transform3D(0.3, -2.384042e-31, -1.073677e-15, 0, 0.3, -6.6613384e-17, 1.073677e-15, 6.6613384e-17, 0.3, 0, 0, 0)
+mesh = ExtResource("14_iv26o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=594094445]
+transform = Transform3D(0.3, -2.384042e-31, -1.073677e-15, 0, 0.3, -6.6613384e-17, 1.073677e-15, 6.6613384e-17, 0.3, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_iv26o")
+
+[node name="LootVFX_Common" parent="." unique_id=49600779 instance=ExtResource("18_1jfwx")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.20254675, 0.14111489)
+emission = 1.0
+light_energy = 0.1
+flare_amount = 0.1
+flare_ring = 0.0
+emitting = false
+
+[connection signal="body_entered" from="." to="." method="_on_rigidbody_entered"]
+[connection signal="on_complete" from="InteractionContainer/Grab" to="." method="_released"]
+[connection signal="on_complete" from="InteractionContainer/Grab" to="LootVFX_Common" method="_on_grab_on_complete"]
+[connection signal="on_trigger" from="InteractionContainer/Grab" to="." method="_while_grabbed"]
+[connection signal="on_trigger" from="InteractionContainer/Grab" to="LootVFX_Common" method="_on_grab_on_trigger"]
+[connection signal="on_trigger" from="InteractionContainer/WhileGrabbed/Change Distance" to="." method="_on_change_distance"]
+[connection signal="on_complete" from="InteractionContainer/WhileGrabbed/Rotate" to="." method="_stopped_rotating"]
+[connection signal="on_trigger" from="InteractionContainer/WhileGrabbed/Rotate" to="." method="_while_rotating"]
+[connection signal="on_complete" from="InteractionContainer/WhileGrabbed/Throw" to="." method="_on_throw"]
+[connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]

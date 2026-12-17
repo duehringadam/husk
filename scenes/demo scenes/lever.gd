@@ -3,12 +3,13 @@ extends Node3D
 @export var is_missing_lever: bool = false
 @export var lever_to_find: Pickable
 @export var door_to_unlock: InteractableDoor
+@export var lever_mesh: MeshInstance3D
+@export var lever_position: Node3D 
+@export var collision: CollisionShape3D
 
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
 @onready var item_area: Area3D = %itemArea
-@onready var lever_mesh: MeshInstance3D = %lever
-@onready var lever_position: Node3D = %leverPosition
-@onready var collision: CollisionShape3D = %CollisionShape3D
+
 
 var lever_returned: bool = true
 
@@ -27,7 +28,7 @@ func _on_interact_on_complete(controller: InteractionController) -> void:
 		ContextPopUp.activate()
 		return
 	elif lever_returned:
-		animation_player.play("Take 001")
+		animation_player.play("open")
 		await animation_player.animation_finished
 		door_to_unlock.interact(controller)
 

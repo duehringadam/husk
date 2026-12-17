@@ -464,6 +464,7 @@ text = "Show me your wares"
 text_locales = {
 "": "Show me your wares"
 }
+connected_to_id = 1
 
 [sub_resource type="Resource" id="Resource_6d3fn"]
 script = ExtResource("3_dways")
@@ -478,12 +479,27 @@ position = Vector2(0, 20)
 items = [SubResource("Resource_mjnvi"), SubResource("Resource_wspnu"), SubResource("6yf53"), SubResource("Resource_86kbs")]
 options = [SubResource("Resource_uj1nl"), SubResource("Resource_6d3fn")]
 
+[sub_resource type="Resource" id="Resource_m2qb1"]
+script = ExtResource("2_48vp3")
+item_type = 2
+effect_values = ["npc_open_shop", "weapon_merchant"]
+
+[sub_resource type="Resource" id="Resource_iyv7e"]
+script = ExtResource("2_48vp3")
+
+[sub_resource type="Resource" id="Resource_ogynd"]
+script = ExtResource("4_f2ijm")
+sequence_id = 1
+position = Vector2(440, 300)
+items = [SubResource("Resource_m2qb1"), SubResource("Resource_iyv7e")]
+continue_port_index = 0
+
 [sub_resource type="Resource" id="Resource_ig706"]
 script = ExtResource("5_vkpn8")
 sheet_id = "weapon_merchant"
 sheet_description = "weapon merchant he is a stealing little rascal"
-next_sequence_id = 1
-nodes = [SubResource("Resource_uwwod")]
+next_sequence_id = 2
+nodes = [SubResource("Resource_uwwod"), SubResource("Resource_ogynd")]
 
 [resource]
 script = ExtResource("1_giduu")
