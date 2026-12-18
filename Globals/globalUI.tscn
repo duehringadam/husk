@@ -262,9 +262,9 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
-text = "[center]Welcome to HUSK! Thanks for playtesting this prototype![/center]
+text = "[center]Welcome to HUSK! Thanks for playtesting![/center]
 
-[color=yellow][pulse]In the settings menu under the gameplay tab you can toggle between directional combat and traditional combat, please test this as we are trying to gauge which type of combat is most fun and intuitive for players.[/pulse][/color]
+[color=yellow][pulse]This is an early playtest, you will encounter unfinished elements, bugs, and unintended behaviors![/pulse][/color]
 
 Controls: 
 
@@ -280,38 +280,7 @@ Controls:
 
 [color=red]esc[/color] for menu"
 
-[node name="How to play" type="PanelContainer" parent="Scene/TabContainer" unique_id=226665432]
-visible = false
-custom_minimum_size = Vector2(1280, 720)
-layout_mode = 2
-metadata/_tab_index = 1
-
-[node name="MarginContainer" type="MarginContainer" parent="Scene/TabContainer/How to play" unique_id=1185244352]
-layout_mode = 2
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 40
-theme_override_constants/margin_right = 40
-theme_override_constants/margin_bottom = 40
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Scene/TabContainer/How to play/MarginContainer" unique_id=197903602]
-layout_mode = 2
-
-[node name="Label" type="RichTextLabel" parent="Scene/TabContainer/How to play/MarginContainer/VBoxContainer" unique_id=1795219466]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_font_sizes/normal_font_size = 24
-bbcode_enabled = true
-text = "You have directional attacks that are controlled by [color=red]movement or your mouse[/color]. This setting can be changed in the options menu.
-
-With movement based combat, [color=red]walking[/color] in a certain direction will highlight your crosshair in the corresponding direction.
-
-With mouse movement based combat, moving your [color=red]mouse[/color] will highlight your crosshair in the corresponding direction.
-
-Depending on which icon is highlighted when you press left click, you will attack differently, these attacks can be chained together, try changing your direction and pressing attack part way through a swing of your previous attack.
-
-Using these directional attacks are important to succeeding in combat as you can use different attacks to target enemies limbs, attacking a certain limb with a [color=red]bladed[/color] weapon enough will [color=red]dismember[/color] it."
-
-[node name="Button" type="Button" parent="Scene/TabContainer/How to play/MarginContainer/VBoxContainer" unique_id=1736454391]
+[node name="Button" type="Button" parent="Scene/TabContainer/Welcome/MarginContainer/VBoxContainer" unique_id=1736454391]
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -358,7 +327,7 @@ wait_time = 3.0
 [connection signal="dialog_finished" from="Scene/MadTalk" to="Scene" method="_on_mad_talk_dialog_finished"]
 [connection signal="dialog_started" from="Scene/MadTalk" to="Scene" method="_on_mad_talk_dialog_started"]
 [connection signal="voice_clip_requested" from="Scene/MadTalk" to="Scene" method="_on_mad_talk_voice_clip_requested"]
-[connection signal="pressed" from="Scene/TabContainer/How to play/MarginContainer/VBoxContainer/Button" to="Scene/TabContainer" method="_on_button_pressed"]
+[connection signal="pressed" from="Scene/TabContainer/Welcome/MarginContainer/VBoxContainer/Button" to="Scene/TabContainer" method="_on_button_pressed"]
 [connection signal="died" from="enemyhealth/HealthComponent" to="enemyhealth" method="_on_health_component_died"]
 [connection signal="health_changed" from="enemyhealth/HealthComponent" to="enemyhealth/VBoxContainer/playerHealth" method="_on_health_changed"]
 [connection signal="max_health_changed" from="enemyhealth/HealthComponent" to="enemyhealth/VBoxContainer/playerHealth" method="_on_max_health_changed"]
