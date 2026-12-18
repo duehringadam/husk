@@ -10,6 +10,7 @@ func _ready() -> void:
 	animation_tree["parameters/playback"].connect("state_finished",_state_finished)
 	
 func _on_dead_state_entered() -> void:
+	source_npc.activate_mainhand_weapon(false)
 	dead.play()
 	if state_chart.get_expression_property("death_special"):
 		animation_tree["parameters/playback"].travel("death_special")

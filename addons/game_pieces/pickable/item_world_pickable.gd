@@ -10,6 +10,10 @@ var is_dropped: bool = false
 
 func _ready() -> void:
 	assert(item_to_loot != null, "Item resource cannot be null!")
+	if !self.is_in_group("throwable"):
+		self.add_to_group("throwable")
+	if !self.is_in_group("disable_collision_while_grabbed"):
+		self.add_to_group("disable_collision_while_grabbed")
 	if shattered_mesh:
 		shattered_mesh_add = shattered_mesh.instantiate()
 	if item_to_loot:

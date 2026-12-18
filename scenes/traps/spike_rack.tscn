@@ -277,6 +277,11 @@ bleed_time = 5.0
 transform = Transform3D(-0.022734586, -0.4110086, 0.911348, 0.086870454, 0.90732354, 0.41136065, -0.99596035, 0.088521324, 0.015076873, 3.3, 1.9, 0)
 light_bake_mode = 1
 
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=1635610337]
+radius = 1.5
+vertices = PackedVector3Array(1.017695, 0, -1.9771945, -0.991694, 0, -1.9953907, -0.98431647, 0, 1.7796724, 1.0205398, 0, 2.0552258)
+affect_navigation_mesh = true
+
 [connection signal="area_shape_entered" from="DamageComponent" to="DamageComponent" method="_on_area_shape_entered"]
 [connection signal="body_entered" from="DamageComponent" to="." method="_on_damage_component_body_entered"]
 [connection signal="damage_dealt" from="DamageComponent" to="." method="_on_damage_component_damage_dealt"]

@@ -22,6 +22,7 @@
 [ext_resource type="QuadMesh" uid="uid://bucdm1lr7mgi6" path="res://shaders/ground_fog_mesh.tres" id="24_b7ab1"]
 [ext_resource type="PackedScene" uid="uid://db8pqnvo7sfb" path="res://scenes/nature/rocks/large/prefabs/SM_RP_Rock_8m_4K_002.tscn" id="24_yj6v6"]
 [ext_resource type="PackedScene" uid="uid://cmool5mq6fmue" path="res://scenes/nature/rocks/large/prefabs/SM_RP_Rock_4m_7_002.tscn" id="25_b7ab1"]
+[ext_resource type="PackedScene" uid="uid://dg2x0anaepo6k" path="res://scenes/pieces/Unbreakable_crate_pickable.tscn" id="25_ke5n3"]
 [ext_resource type="Script" uid="uid://boxi7d4dogpjl" path="res://scenes/VFX/fire/FireVFX/assets/BinbunVFX/fire_effects/src/script/vfx_fire_controller.gd" id="42_i3ie8"]
 [ext_resource type="PackedScene" uid="uid://d4n4ub6ist8t1" path="res://scenes/Hivemind/SM_TempleFloor.tscn" id="58_leb80"]
 
@@ -75,6 +76,9 @@ metadata/ub_uv2_texel = 0.2
 metadata/ub_uv2_scale = Vector3(0.99999523, 0.99999523, 1)
 metadata/ub_compile_hash = 1268533146
 
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_880np"]
+points = PackedVector3Array(2.8096566, -0.113095224, -7.2380953, 9.142858, 0.5654762, 7.2380953, 9.142858, -0.113095224, 7.2380953, -1.4880953, 0.5654762, 7.2380953, 2.8096566, 0.5654762, -7.2380953, -1.4880953, -0.113095224, 7.2380953, -1.4880953, 0.5654762, -7.2380953, 9.142858, -0.113095224, -0.9040534, -1.4880953, -0.113095224, -7.2380953, 9.142858, 0.5654762, -0.9040534)
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_fckmk"]
 lightmap_size_hint = Vector2i(102, 102)
 _surfaces = [{
@@ -103,6 +107,9 @@ _surfaces = [{
 metadata/ub_uv2_texel = 0.2
 metadata/ub_uv2_scale = Vector3(0.99999523, 0.99999523, 1)
 metadata/ub_compile_hash = 1268533146
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7euek"]
+points = PackedVector3Array(2.8096566, -0.113095224, -7.2380953, 9.142858, 0.5654762, 7.2380953, 9.142858, -0.113095224, 7.2380953, -1.4880953, 0.5654762, 7.2380953, 2.8096566, 0.5654762, -7.2380953, -1.4880953, -0.113095224, 7.2380953, -1.4880953, 0.5654762, -7.2380953, 9.142858, -0.113095224, -0.9040534, -1.4880953, -0.113095224, -7.2380953, 9.142858, 0.5654762, -0.9040534)
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2021i"]
 points = PackedVector3Array(1.2455583, 3.515625, 1.6718751, -1.2455583, 3.515625, 1.6718751, 1.2455583, -3.515625, 1.6718751, 1.2455583, 3.515625, -1.6718751, -1.2455583, 3.515625, -1.6718751, -1.2455583, -3.515625, 1.6718751, 1.2455583, -3.515625, -1.6718751, -1.2455583, -3.515625, -1.6718751)
@@ -229,9 +236,21 @@ transform = Transform3D(-0.70710605, 0, 0.70710605, 0, 1, 0, -0.70710605, 0, -0.
 transform = Transform3D(0.70710343, 0.7071033, 0, 0, 0, -1, -0.7071033, 0.70710343, 0, 11.105479, 19.387001, -20.965166)
 mesh = SubResource("ArrayMesh_2o8g2")
 
+[node name="StaticBody3D" type="StaticBody3D" parent="UBCube3" unique_id=105006938]
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="UBCube3/StaticBody3D" unique_id=1740189435]
+shape = SubResource("ConvexPolygonShape3D_880np")
+
 [node name="UBCube4" type="MeshInstance3D" parent="." unique_id=361663607]
 transform = Transform3D(-0.7071031, 0.7071031, 0, 0, 0, -1, -0.7071031, -0.7071031, 0, 23.126297, 19.387001, -20.788391)
 mesh = SubResource("ArrayMesh_fckmk")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="UBCube4" unique_id=799883224]
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="UBCube4/StaticBody3D" unique_id=786739540]
+shape = SubResource("ConvexPolygonShape3D_7euek")
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=171893458]
 transform = Transform3D(-0.70710677, 0, -0.7071069, 0, 1, 0, 0.7071069, 0, -0.70710677, 17.893757, 22.512001, -22.768183)
@@ -542,31 +561,171 @@ shape = SubResource("ConvexPolygonShape3D_0wswr")
 
 [node name="Pickable" parent="." unique_id=398447372 instance=ExtResource("18_lyd2c")]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 22.100002, 13.4, -8.100001)
-metadata/interaction_container = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":Resource("res://addons/interaction_system/interaction_container.gd"),"default_context_id":0,"display_name":"Wooden Crate","override_disabled_display_name":false,"disabled_display_name":"","_enabled_context_id":0,"_interactions":Array[Resource("res://addons/interaction_system/interaction.gd")]([Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":Resource("res://addons/interaction_system/interaction.gd"),"hide_while_grabbed":true,"override_display_name":false,"display_name":"Grab","control":Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":Resource("res://addons/game_controls/vanilla/input_map_game_control.gd"),"type":0,"override_action_name":false,"_action":&"","action":&"interact","negative_x":&"","positive_x":&"","negative_y":&"","positive_y":&"","metadata/_custom_type_script":"uid://bxe74cq2uqemi")
-,"_triggered_last_frame":false,"metadata/_custom_type_script":"uid://5tinbhq6p45k")
-]),"metadata/_custom_type_script":"uid://ck3cei0hvspym")
-
+metadata/interaction_container = Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/interaction_system/interaction_container.gd"),
+"default_context_id": 0,
+"display_name": "Wooden Crate",
+"override_disabled_display_name": false,
+"disabled_display_name": "",
+"_enabled_context_id": 0,
+"_interactions": Array[Resource("res://addons/interaction_system/interaction.gd")]([Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/interaction_system/interaction.gd"),
+"hide_while_grabbed": true,
+"override_display_name": false,
+"display_name": "Grab",
+"control": Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/game_controls/vanilla/input_map_game_control.gd"),
+"type": 0,
+"override_action_name": false,
+"_action": &"",
+"action": &"interact",
+"negative_x": &"",
+"positive_x": &"",
+"negative_y": &"",
+"positive_y": &"",
+"metadata/_custom_type_script": "uid://bxe74cq2uqemi"
+),
+"_triggered_last_frame": false,
+"metadata/_custom_type_script": "uid://5tinbhq6p45k"
+)]),
+"metadata/_custom_type_script": "uid://ck3cei0hvspym"
+)
 
 [node name="Pickable2" parent="." unique_id=1175742817 instance=ExtResource("18_lyd2c")]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 21.000002, 13.3, -10.000001)
-metadata/interaction_container = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":Resource("res://addons/interaction_system/interaction_container.gd"),"default_context_id":0,"display_name":"Wooden Crate","override_disabled_display_name":false,"disabled_display_name":"","_enabled_context_id":0,"_interactions":Array[Resource("res://addons/interaction_system/interaction.gd")]([Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":Resource("res://addons/interaction_system/interaction.gd"),"hide_while_grabbed":true,"override_display_name":false,"display_name":"Grab","control":Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":Resource("res://addons/game_controls/vanilla/input_map_game_control.gd"),"type":0,"override_action_name":false,"_action":&"","action":&"interact","negative_x":&"","positive_x":&"","negative_y":&"","positive_y":&"","metadata/_custom_type_script":"uid://bxe74cq2uqemi")
-,"_triggered_last_frame":false,"metadata/_custom_type_script":"uid://5tinbhq6p45k")
-]),"metadata/_custom_type_script":"uid://ck3cei0hvspym")
-
-
-[node name="Pickable3" parent="." unique_id=1158019346 instance=ExtResource("18_lyd2c")]
-transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 22.800001, 13.700001, -10.300001)
-metadata/interaction_container = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":Resource("res://addons/interaction_system/interaction_container.gd"),"default_context_id":0,"display_name":"Wooden Crate","override_disabled_display_name":false,"disabled_display_name":"","_enabled_context_id":0,"_interactions":Array[Resource("res://addons/interaction_system/interaction.gd")]([Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":Resource("res://addons/interaction_system/interaction.gd"),"hide_while_grabbed":true,"override_display_name":false,"display_name":"Grab","control":Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":Resource("res://addons/game_controls/vanilla/input_map_game_control.gd"),"type":0,"override_action_name":false,"_action":&"","action":&"interact","negative_x":&"","positive_x":&"","negative_y":&"","positive_y":&"","metadata/_custom_type_script":"uid://bxe74cq2uqemi")
-,"_triggered_last_frame":false,"metadata/_custom_type_script":"uid://5tinbhq6p45k")
-]),"metadata/_custom_type_script":"uid://ck3cei0hvspym")
-
+metadata/interaction_container = Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/interaction_system/interaction_container.gd"),
+"default_context_id": 0,
+"display_name": "Wooden Crate",
+"override_disabled_display_name": false,
+"disabled_display_name": "",
+"_enabled_context_id": 0,
+"_interactions": Array[Resource("res://addons/interaction_system/interaction.gd")]([Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/interaction_system/interaction.gd"),
+"hide_while_grabbed": true,
+"override_display_name": false,
+"display_name": "Grab",
+"control": Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/game_controls/vanilla/input_map_game_control.gd"),
+"type": 0,
+"override_action_name": false,
+"_action": &"",
+"action": &"interact",
+"negative_x": &"",
+"positive_x": &"",
+"negative_y": &"",
+"positive_y": &"",
+"metadata/_custom_type_script": "uid://bxe74cq2uqemi"
+),
+"_triggered_last_frame": false,
+"metadata/_custom_type_script": "uid://5tinbhq6p45k"
+)]),
+"metadata/_custom_type_script": "uid://ck3cei0hvspym"
+)
 
 [node name="Pickable4" parent="." unique_id=2083477677 instance=ExtResource("18_lyd2c")]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 23.000002, 13.5, -12.000002)
-metadata/interaction_container = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":Resource("res://addons/interaction_system/interaction_container.gd"),"default_context_id":0,"display_name":"Wooden Crate","override_disabled_display_name":false,"disabled_display_name":"","_enabled_context_id":0,"_interactions":Array[Resource("res://addons/interaction_system/interaction.gd")]([Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":Resource("res://addons/interaction_system/interaction.gd"),"hide_while_grabbed":true,"override_display_name":false,"display_name":"Grab","control":Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":Resource("res://addons/game_controls/vanilla/input_map_game_control.gd"),"type":0,"override_action_name":false,"_action":&"","action":&"interact","negative_x":&"","positive_x":&"","negative_y":&"","positive_y":&"","metadata/_custom_type_script":"uid://bxe74cq2uqemi")
-,"_triggered_last_frame":false,"metadata/_custom_type_script":"uid://5tinbhq6p45k")
-]),"metadata/_custom_type_script":"uid://ck3cei0hvspym")
-
+metadata/interaction_container = Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/interaction_system/interaction_container.gd"),
+"default_context_id": 0,
+"display_name": "Wooden Crate",
+"override_disabled_display_name": false,
+"disabled_display_name": "",
+"_enabled_context_id": 0,
+"_interactions": Array[Resource("res://addons/interaction_system/interaction.gd")]([Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/interaction_system/interaction.gd"),
+"hide_while_grabbed": true,
+"override_display_name": false,
+"display_name": "Grab",
+"control": Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/game_controls/vanilla/input_map_game_control.gd"),
+"type": 0,
+"override_action_name": false,
+"_action": &"",
+"action": &"interact",
+"negative_x": &"",
+"positive_x": &"",
+"negative_y": &"",
+"positive_y": &"",
+"metadata/_custom_type_script": "uid://bxe74cq2uqemi"
+),
+"_triggered_last_frame": false,
+"metadata/_custom_type_script": "uid://5tinbhq6p45k"
+)]),
+"metadata/_custom_type_script": "uid://ck3cei0hvspym"
+)
 
 [node name="headstone_1" parent="." unique_id=243455395 instance=ExtResource("21_fyjld")]
 transform = Transform3D(1.0000001, 0, 0, 0, 0.9396926, -0.34202015, 0, 0.34202012, 0.93969274, 18.100002, 12, -10.200001)
@@ -603,3 +762,59 @@ amount = 32
 lifetime = 16.0
 process_material = SubResource("ParticleProcessMaterial_pvrf5")
 draw_pass_1 = ExtResource("24_b7ab1")
+
+[node name="Pickable3" parent="." unique_id=1046040284 instance=ExtResource("25_ke5n3")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 23.000002, 14, -10.000001)
+metadata/interaction_container = Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/interaction_system/interaction_container.gd"),
+"default_context_id": 0,
+"display_name": "Wooden Crate",
+"override_disabled_display_name": false,
+"disabled_display_name": "",
+"_enabled_context_id": 0,
+"_interactions": Array[Resource("res://addons/interaction_system/interaction.gd")]([Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/interaction_system/interaction.gd"),
+"hide_while_grabbed": true,
+"override_display_name": false,
+"display_name": "Grab",
+"control": Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/game_controls/vanilla/input_map_game_control.gd"),
+"type": 0,
+"override_action_name": false,
+"_action": &"",
+"action": &"interact",
+"negative_x": &"",
+"positive_x": &"",
+"negative_y": &"",
+"positive_y": &"",
+"metadata/_custom_type_script": "uid://bxe74cq2uqemi"
+),
+"_triggered_last_frame": false,
+"metadata/_custom_type_script": "uid://5tinbhq6p45k"
+)]),
+"metadata/_custom_type_script": "uid://ck3cei0hvspym"
+)

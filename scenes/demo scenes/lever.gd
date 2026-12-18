@@ -29,6 +29,7 @@ func _on_interact_on_complete(controller: InteractionController) -> void:
 		return
 	elif lever_returned:
 		animation_player.play("open")
+		self.collision_layer = 2
 		await animation_player.animation_finished
 		door_to_unlock.interact(controller)
 

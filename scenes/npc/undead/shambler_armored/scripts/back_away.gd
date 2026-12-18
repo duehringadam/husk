@@ -21,7 +21,7 @@ func _on_back_away_state_entered() -> void:
 	animation_tree.set("parameters/conditions/idle", false)
 	animation_tree.set("parameters/conditions/walk", true)
 	animation_tree["parameters/walkBlendTree/walkBlend/blend_position"] = Vector2(0.0,-1.0)
-	
+	source_npc.activate_mainhand_weapon(false)
 	back_away_timer.start()
 
 func _on_back_away_state_exited() -> void:

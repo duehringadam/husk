@@ -41,6 +41,7 @@
 [ext_resource type="PackedScene" uid="uid://rjlf8cn6x2yh" path="res://item/weapons/ranged/rope_bow/rope_bow_item_world.tscn" id="38_dc18t"]
 [ext_resource type="Texture2D" uid="uid://b88o8x00oo5am" path="res://scenes/npc/skeleton-character-psx/source/skeleton_psx_fbx/skeleton_d.png" id="39_ebanr"]
 [ext_resource type="ArrayOccluder3D" uid="uid://dkfjlbtsyool4" path="res://scenes/demo scenes/catacomb/catacomb_level_3b.occ" id="41_81ig1"]
+[ext_resource type="PackedScene" uid="uid://dg2x0anaepo6k" path="res://scenes/pieces/Unbreakable_crate_pickable.tscn" id="42_2umuv"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qqar7"]
 albedo_color = Color(0, 0, 0, 1)
@@ -944,62 +945,6 @@ transform = Transform3D(-0.7071062, 0, -0.70710593, 0, 1, 0, 0.70710593, 0, -0.7
 [node name="SM_Torch_A37" parent="." unique_id=1972723684 instance=ExtResource("12_ldrij")]
 transform = Transform3D(0.70710593, 0, 0.7071058, 0, 1, 0, -0.7071058, 0, 0.70710593, -34.298943, 44.656998, -41.58482)
 
-[node name="Pickable" parent="." unique_id=398447372 instance=ExtResource("36_rve1m")]
-transform = Transform3D(-0.70710665, 0, 0.70710665, 0, 1, 0, -0.70710665, 0, -0.70710665, -29.610188, 39.357002, -51.000877)
-metadata/interaction_container = Object(Node,
-"unique_name_in_owner": false,
-"process_mode": 0,
-"process_priority": 0,
-"process_physics_priority": 0,
-"process_thread_group": 0,
-"physics_interpolation_mode": 0,
-"auto_translate_mode": 0,
-"editor_description": "",
-"script": Resource("res://addons/interaction_system/interaction_container.gd"),
-"default_context_id": 0,
-"display_name": "Wooden Crate",
-"override_disabled_display_name": false,
-"disabled_display_name": "",
-"_enabled_context_id": 0,
-"_interactions": Array[Resource("res://addons/interaction_system/interaction.gd")]([Object(Node,
-"unique_name_in_owner": false,
-"process_mode": 0,
-"process_priority": 0,
-"process_physics_priority": 0,
-"process_thread_group": 0,
-"physics_interpolation_mode": 0,
-"auto_translate_mode": 0,
-"editor_description": "",
-"script": Resource("res://addons/interaction_system/interaction.gd"),
-"hide_while_grabbed": true,
-"override_display_name": false,
-"display_name": "Grab",
-"control": Object(Node,
-"unique_name_in_owner": false,
-"process_mode": 0,
-"process_priority": 0,
-"process_physics_priority": 0,
-"process_thread_group": 0,
-"physics_interpolation_mode": 0,
-"auto_translate_mode": 0,
-"editor_description": "",
-"script": Resource("res://addons/game_controls/vanilla/input_map_game_control.gd"),
-"type": 0,
-"override_action_name": false,
-"_action": &"",
-"action": &"interact",
-"negative_x": &"",
-"positive_x": &"",
-"negative_y": &"",
-"positive_y": &"",
-"metadata/_custom_type_script": "uid://bxe74cq2uqemi"
-),
-"_triggered_last_frame": false,
-"metadata/_custom_type_script": "uid://5tinbhq6p45k"
-)]),
-"metadata/_custom_type_script": "uid://ck3cei0hvspym"
-)
-
 [node name="Pickable2" parent="." unique_id=2080818125 instance=ExtResource("36_rve1m")]
 transform = Transform3D(-0.7071066, 0, 0.7071066, 0, 1, 0, -0.7071066, 0, -0.7071066, -30.529419, 39.357002, -51.92012)
 metadata/interaction_container = Object(Node,
@@ -1168,7 +1113,7 @@ metadata/interaction_container = Object(Node,
 "metadata/_custom_type_script": "uid://ck3cei0hvspym"
 )
 
-[node name="Drawer" parent="." unique_id=1893918789 instance=ExtResource("37_0acrs")]
+[node name="SarcophagusPullable" parent="." unique_id=1893918789 instance=ExtResource("37_0acrs")]
 transform = Transform3D(-0.7071066, 0, -0.70710695, 0, 1, 0, 0.70710695, 0, -0.7071066, -22.53913, 33.757, -36.293064)
 
 [node name="scaffolding_new6" parent="." unique_id=1916679350 instance=ExtResource("25_68unc")]
@@ -1745,5 +1690,62 @@ light_data = ExtResource("2_m3t08")
 
 [node name="OccluderInstance3D" type="OccluderInstance3D" parent="." unique_id=2107060076]
 occluder = ExtResource("41_81ig1")
+bake_mask = 4294967293
+
+[node name="Pickable" parent="." unique_id=398447372 instance=ExtResource("42_2umuv")]
+transform = Transform3D(0.7071068, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071068, -29.700005, 39.399998, -51.100006)
+metadata/interaction_container = Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/interaction_system/interaction_container.gd"),
+"default_context_id": 0,
+"display_name": "Wooden Crate",
+"override_disabled_display_name": false,
+"disabled_display_name": "",
+"_enabled_context_id": 0,
+"_interactions": Array[Resource("res://addons/interaction_system/interaction.gd")]([Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/interaction_system/interaction.gd"),
+"hide_while_grabbed": true,
+"override_display_name": false,
+"display_name": "Grab",
+"control": Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/game_controls/vanilla/input_map_game_control.gd"),
+"type": 0,
+"override_action_name": false,
+"_action": &"",
+"action": &"interact",
+"negative_x": &"",
+"positive_x": &"",
+"negative_y": &"",
+"positive_y": &"",
+"metadata/_custom_type_script": "uid://bxe74cq2uqemi"
+),
+"_triggered_last_frame": false,
+"metadata/_custom_type_script": "uid://5tinbhq6p45k"
+)]),
+"metadata/_custom_type_script": "uid://ck3cei0hvspym"
+)
 
 [editable path="SM_Torch_A26"]

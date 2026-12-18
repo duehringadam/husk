@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bxe74cq2uqemi" path="res://addons/game_controls/vanilla/input_map_game_control.gd" id="4_o2ifk"]
 [ext_resource type="Material" uid="uid://bb4x6ngu7gqrx" path="res://scenes/gravestones/Graves.tres" id="4_woicc"]
 [ext_resource type="AudioStream" uid="uid://wm8o7wvumcdp" path="res://sfx/pickable_break_sounds/stone_drag_loop.ogg" id="6_qkkxh"]
+[ext_resource type="ArrayMesh" uid="uid://oxcpe8qpb17a" path="res://scenes/Hivemind/CastleOfEternalMists/URP/Art/Meshes/Walls/Base/SM_RingWall_A.tres" id="7_cfq41"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_qix1k"]
 _surfaces = [{
@@ -52,7 +53,7 @@ drag_sfx = NodePath("../drag")
 
 [node name="SliderJoint3D" type="SliderJoint3D" parent="Drawer" unique_id=1488741093]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
-node_a = NodePath("/root/@EditorNode@19514/@Panel@14/@VBoxContainer@15/DockVSplitMain/DockHSplitMain/@VBoxContainer@37/DockVSplitCenter/@VSplitContainer@101/@VBoxContainer@102/@EditorMainScreen@160/MainScreen/@CanvasItemEditor@10138/@VSplitContainer@9897/@HSplitContainer@9899/@HSplitContainer@9901/@Control@9902/@SubViewportContainer@9903/@SubViewport@9904/StaticBody3D")
+node_a = NodePath("/root/@EditorNode@20510/@Panel@14/@VBoxContainer@16/DockVSplitMain/DockHSplitMain/@VBoxContainer@38/DockVSplitCenter/@VSplitContainer@102/@VBoxContainer@103/@EditorMainScreen@166/2D/@VBoxContainer@9883/@VSplitContainer@9889/@HSplitContainer@9891/@HSplitContainer@9893/@Control@9894/@SubViewportContainer@9895/@SubViewport@9896/StaticBody3D")
 node_b = NodePath("../RigidBody3D")
 linear_limit/upper_distance = 0.0
 linear_limit/lower_distance = -2.0
@@ -66,10 +67,59 @@ axis_lock_angular_y = true
 axis_lock_angular_z = true
 mass = 30.0
 linear_damp = 5.0
-metadata/interaction_container = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("2_woicc"),"default_context_id":0,"display_name":"Sarcophagus","override_disabled_display_name":false,"disabled_display_name":"","_enabled_context_id":0,"_interactions":Array[ExtResource("3_o2ifk")]([Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_o2ifk"),"hide_while_grabbed":true,"override_display_name":false,"display_name":"","control":Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("4_o2ifk"),"type":0,"override_action_name":false,"_action":&"","action":&"interact","negative_x":&"","positive_x":&"","negative_y":&"","positive_y":&"","metadata/_custom_type_script":"uid://bxe74cq2uqemi")
-,"_triggered_last_frame":false,"metadata/_custom_type_script":"uid://5tinbhq6p45k")
-]),"metadata/_custom_type_script":"uid://ck3cei0hvspym")
-
+metadata/interaction_container = Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("2_woicc"),
+"default_context_id": 0,
+"display_name": "Sarcophagus",
+"override_disabled_display_name": false,
+"disabled_display_name": "",
+"_enabled_context_id": 0,
+"_interactions": Array[ExtResource("3_o2ifk")]([Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("3_o2ifk"),
+"hide_while_grabbed": true,
+"override_display_name": false,
+"display_name": "",
+"control": Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("4_o2ifk"),
+"type": 0,
+"override_action_name": false,
+"_action": &"",
+"action": &"interact",
+"negative_x": &"",
+"positive_x": &"",
+"negative_y": &"",
+"positive_y": &"",
+"metadata/_custom_type_script": "uid://bxe74cq2uqemi"
+),
+"_triggered_last_frame": false,
+"metadata/_custom_type_script": "uid://5tinbhq6p45k"
+)]),
+"metadata/_custom_type_script": "uid://ck3cei0hvspym"
+)
 
 [node name="InteractionContainer" type="Node" parent="Drawer/RigidBody3D" unique_id=21299363]
 script = ExtResource("2_woicc")
@@ -88,7 +138,22 @@ metadata/_custom_type_script = "uid://bxe74cq2uqemi"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Drawer/RigidBody3D" unique_id=484706087]
 transform = Transform3D(-2.6226832e-10, 0, 0.006, 0, 0.006, 0, -0.006, 0, -2.6226832e-10, 37.809402, 0, 0.062363982)
+layers = 2
 mesh = SubResource("ArrayMesh_7wcki")
+
+[node name="SM_RingWall_A" type="Node3D" parent="Drawer/RigidBody3D/MeshInstance3D" unique_id=162596266]
+transform = Transform3D(291.6667, 0, 9.094947e-13, 0, 291.6667, 0, -9.094947e-13, 0, 291.6667, -322.93906, 0, -6301.5674)
+
+[node name="SM_RingWall_A_LOD0" type="MeshInstance3D" parent="Drawer/RigidBody3D/MeshInstance3D/SM_RingWall_A" unique_id=454874248]
+layers = 2
+lod_bias = 0.05
+mesh = ExtResource("7_cfq41")
+
+[node name="SM_RingWall_A_LOD1" type="MeshInstance3D" parent="Drawer/RigidBody3D/MeshInstance3D/SM_RingWall_A" unique_id=166114588]
+transform = Transform3D(-1, 0, -8.7422784e-08, 0, 1, 0, 8.7422784e-08, 0, -1, 2.2285714, 0, 9.7413945e-08)
+layers = 2
+lod_bias = 0.05
+mesh = ExtResource("7_cfq41")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Drawer/RigidBody3D" unique_id=108909717]
 transform = Transform3D(-2.6226832e-10, 0, 0.006, 0, 0.006, 0, -0.006, 0, -2.6226832e-10, -0.013933599, 0.45985678, 0.062365815)

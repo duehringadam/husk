@@ -16,6 +16,7 @@ var on_ground_node
 var get_up_node
 
 func _on_knocked_down_state_entered() -> void:
+	source_npc.activate_mainhand_weapon(false)
 	source_npc.navigation_agent.set_velocity(Vector3.ZERO)
 	source_npc.collision_layer = 0
 	physical_bone_simulator_3d.active = true

@@ -15,6 +15,7 @@ func _ready() -> void:
 	animation_tree["parameters/playback"].connect("state_finished", _anim_finished)
 
 func _on_knocked_back_state_entered() -> void:
+	source_npc.activate_mainhand_weapon(false)
 	source_npc.navigation_agent.avoidance_enabled = false
 	source_npc.physical_bone_simulator.influence = 0.0
 	animation_tree.set("parameters/conditions/stagger", true)

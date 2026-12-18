@@ -10,24 +10,17 @@
 [ext_resource type="Script" uid="uid://c2i6qdosp0h2" path="res://components/hurtbox_component.gd" id="9_w1ita"]
 [ext_resource type="AudioStream" uid="uid://bcriecbp33ym8" path="res://sfx/damage/hit-tree-01-266310.mp3" id="10_7rvde"]
 [ext_resource type="ArrayMesh" uid="uid://bva25nb02lqeh" path="res://scenes/HDRP/Art/Prefabs/MysticDungeon/Art/Meshes/extracted/SM_WoodenBox_01a.SM_WoodenBox_01a.mesh" id="11_c82d0"]
-[ext_resource type="Texture2D" uid="uid://bmiecwtrxqg52" path="res://scenes/HDRP/Art/Prefabs/MysticDungeon/Art/Textures/T_Wood_Planks_01_BC.png" id="12_4fgjw"]
-[ext_resource type="Texture2D" uid="uid://cptjwep2n0wrp" path="res://scenes/HDRP/Art/Prefabs/MysticDungeon/Art/Textures/T_Wood_Planks_01_N.png" id="13_fvv8x"]
+[ext_resource type="Material" uid="uid://cbvgl2lptmve8" path="res://scenes/pieces/crate/Metal062C_1K-JPG/Metal062C_1K-JPG.tres" id="11_u0jjg"]
 [ext_resource type="Script" uid="uid://dlsydctoxqbwy" path="res://components/damage_component.gd" id="14_fiy8r"]
 [ext_resource type="Script" uid="uid://dql5v81gqvdat" path="res://components/status_effect_component.gd" id="15_i6irw"]
+[ext_resource type="AudioStream" uid="uid://d0ccktv42pnv1" path="res://sfx/damage/metal-knock-2-103060.mp3" id="15_xeeso"]
+[ext_resource type="AudioStream" uid="uid://cv1ysqh6rmcxe" path="res://sfx/damage/metal-hit-91-200421.mp3" id="16_h0uo4"]
 [ext_resource type="Script" uid="uid://cp0p4yckxtvmw" path="res://addons/game_pieces/collision_sound/collision_sound_player.gd" id="16_u2j73"]
+[ext_resource type="AudioStream" uid="uid://ct21ap4rcypbx" path="res://sfx/damage/metal_break.ogg" id="17_7bm8d"]
 [ext_resource type="PackedScene" uid="uid://dhws2ueoubwwx" path="res://components/bounding_box_component.tscn" id="17_gfvau"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_0q1br"]
 radius = 0.90000004
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lryxn"]
-albedo_color = Color(0.19163424, 0.21420673, 0.21424806, 1)
-albedo_texture = ExtResource("12_4fgjw")
-metallic = 1.0
-roughness = 0.0
-normal_enabled = true
-normal_texture = ExtResource("13_fvv8x")
-texture_filter = 4
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_h5od2"]
 radius = 1.1
@@ -62,7 +55,7 @@ emission_point_count = 512
 scale_max = 1.5
 scale_curve = SubResource("CurveTexture_4mmpl")
 
-[node name="Pickable" type="RigidBody3D" unique_id=398447372 node_paths=PackedStringArray("change_distance_interaction", "throwable_mesh", "throwable", "damage_component", "health_component") groups=["disable_collision_while_grabbed", "throwable"]]
+[node name="Pickable" type="RigidBody3D" unique_id=398447372 node_paths=PackedStringArray("change_distance_interaction", "throwable_mesh", "throwable", "damage_component") groups=["disable_collision_while_grabbed", "throwable"]]
 collision_layer = 8
 collision_mask = 14
 contact_monitor = true
@@ -75,11 +68,59 @@ throwable = NodePath(".")
 damage_component = NodePath("Crate/DamageComponent")
 shattered_mesh = ExtResource("2_xeeso")
 break_sound = ExtResource("3_h0uo4")
-health_component = NodePath("")
-metadata/interaction_container = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("4_7bm8d"),"default_context_id":0,"display_name":"Wooden Crate","override_disabled_display_name":false,"disabled_display_name":"","_enabled_context_id":0,"_interactions":Array[ExtResource("5_7nexg")]([Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("5_7nexg"),"hide_while_grabbed":true,"override_display_name":false,"display_name":"Grab","control":Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("6_r2pnm"),"type":0,"override_action_name":false,"_action":&"","action":&"interact","negative_x":&"","positive_x":&"","negative_y":&"","positive_y":&"","metadata/_custom_type_script":"uid://bxe74cq2uqemi")
-,"_triggered_last_frame":false,"metadata/_custom_type_script":"uid://5tinbhq6p45k")
-]),"metadata/_custom_type_script":"uid://ck3cei0hvspym")
-
+metadata/interaction_container = Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("4_7bm8d"),
+"default_context_id": 0,
+"display_name": "Wooden Crate",
+"override_disabled_display_name": false,
+"disabled_display_name": "",
+"_enabled_context_id": 0,
+"_interactions": Array[ExtResource("5_7nexg")]([Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("5_7nexg"),
+"hide_while_grabbed": true,
+"override_display_name": false,
+"display_name": "Grab",
+"control": Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("6_r2pnm"),
+"type": 0,
+"override_action_name": false,
+"_action": &"",
+"action": &"interact",
+"negative_x": &"",
+"positive_x": &"",
+"negative_y": &"",
+"positive_y": &"",
+"metadata/_custom_type_script": "uid://bxe74cq2uqemi"
+),
+"_triggered_last_frame": false,
+"metadata/_custom_type_script": "uid://5tinbhq6p45k"
+)]),
+"metadata/_custom_type_script": "uid://ck3cei0hvspym"
+)
 metadata/ground_type = "wood"
 
 [node name="InteractionContainer" type="Node" parent="." unique_id=345655269]
@@ -133,18 +174,11 @@ script = ExtResource("6_r2pnm")
 action = &"secondary_action"
 metadata/_custom_type_script = "uid://bxe74cq2uqemi"
 
-[node name="hurtbox_component" type="Area3D" parent="." unique_id=2078444068 node_paths=PackedStringArray("health_component", "status_component")]
+[node name="hurtbox_component" type="Area3D" parent="." unique_id=2078444068 node_paths=PackedStringArray("status_component")]
 transform = Transform3D(1, 0, 0, 0, 1, 7.549791e-08, 0, -7.549791e-08, 1, 0, 0.116808474, 0)
 collision_layer = 8
 collision_mask = 13
 script = ExtResource("9_w1ita")
-damage_weakness = Dictionary[int, float]({
-6: 1.0
-})
-status_weaknesses = Dictionary[int, float]({
-0: 0.65
-})
-health_component = NodePath("")
 status_component = NodePath("../status_effect_component2")
 invulnerability_duration = 0.5
 hit_sound = ExtResource("10_7rvde")
@@ -156,9 +190,9 @@ shape = SubResource("SphereShape3D_0q1br")
 
 [node name="Crate" type="MeshInstance3D" parent="." unique_id=485048629]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, -0.3, 0)
-gi_mode = 0
+gi_mode = 2
 mesh = ExtResource("11_c82d0")
-surface_material_override/0 = SubResource("StandardMaterial3D_lryxn")
+surface_material_override/0 = ExtResource("11_u0jjg")
 
 [node name="DamageComponent" type="Area3D" parent="Crate" unique_id=1125336493 node_paths=PackedStringArray("source")]
 transform = Transform3D(0.00059701514, 0, 0, 0, 0.00059701514, -4.5073202e-11, 0, 4.5073202e-11, 0.00059701514, 0, 0.35652363, 0)
@@ -181,7 +215,7 @@ shape = SubResource("SphereShape3D_h5od2")
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, -0.3, 0)
 shape = SubResource("ConvexPolygonShape3D_tnybn")
 
-[node name="status_effect_component2" type="GPUParticles3D" parent="." unique_id=848298093 node_paths=PackedStringArray("hurtbox", "mesh_to_affect", "health_component")]
+[node name="status_effect_component2" type="GPUParticles3D" parent="." unique_id=848298093 node_paths=PackedStringArray("hurtbox", "mesh_to_affect")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 emitting = false
 amount = 32
@@ -192,7 +226,6 @@ available_statuses = Dictionary[int, float]({
 })
 hurtbox = NodePath("../hurtbox_component")
 mesh_to_affect = NodePath("../Crate")
-health_component = NodePath("")
 metadata/_custom_type_script = "uid://dql5v81gqvdat"
 
 [node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=1087495667]
@@ -202,9 +235,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 max_polyphony = 3
 script = ExtResource("16_u2j73")
 sounds_per_velocity = Dictionary[int, AudioStream]({
-2: ExtResource("10_7rvde"),
-6: ExtResource("10_7rvde"),
-12: ExtResource("3_h0uo4")
+2: ExtResource("15_xeeso"),
+6: ExtResource("16_h0uo4"),
+12: ExtResource("17_7bm8d")
 })
 metadata/_custom_type_script = "uid://cp0p4yckxtvmw"
 

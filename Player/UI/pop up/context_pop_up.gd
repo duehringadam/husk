@@ -28,6 +28,7 @@ func show_popup():
 	if popup_tween:
 		popup_tween.kill()
 	self.show()
+	confirm.disabled = false
 	tween_box.process_mode = Node.PROCESS_MODE_INHERIT
 	open.play()
 	confirm.grab_focus()
@@ -43,7 +44,7 @@ func hide_popup():
 		return
 	if popup_tween:
 		popup_tween.kill()
-	close.play()
+	confirm.disabled = true
 	popup_tween = create_tween()
 	popup_tween.finished.connect(_on_tween_finished)
 	popup_tween.set_parallel()

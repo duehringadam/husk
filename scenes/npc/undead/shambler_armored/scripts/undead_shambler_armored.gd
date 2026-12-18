@@ -5,6 +5,8 @@ extends humanoid_npc
 
 func _ready() -> void:
 	animation_tree.active = true
+	if health_override > 0:
+		health_component.modify_max_health(health_override)
 	
 func _physics_process(delta: float) -> void:
 	if navigation_agent.avoidance_enabled:

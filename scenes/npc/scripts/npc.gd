@@ -10,6 +10,9 @@ signal target_changed(target: Node3D)
 @export_category("Dialogue")
 @export var sheet_id: String
 
+@export_category("Misc")
+@export var health_override: float
+
 @export_category("Shop Inventory")
 @export var npc_inventory: Array[item]
 @export var npc_shop: Shop
