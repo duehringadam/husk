@@ -41,6 +41,10 @@ func _ready() -> void:
 	if hurtbox:
 		if !hurtbox.is_connected("damage_taken", _on_hurtbox_component_damage_taken):
 			hurtbox.connect("damage_taken", _on_hurtbox_component_damage_taken)
+	if !self.is_in_group("throwable"):
+		self.add_to_group("throwable")
+	if !self.is_in_group("disable_collision_while_grabbed"):
+		self.add_to_group("disable_collision_while_grabbed")
 
 func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint(): return

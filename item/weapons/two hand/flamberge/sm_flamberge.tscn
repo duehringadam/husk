@@ -78,9 +78,6 @@ albedo_color = Color(1, 0, 0, 1)
 albedo_texture = ExtResource("9_10dt1")
 billboard_mode = 3
 billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_20iu3"]
 material = SubResource("StandardMaterial3D_iyi1k")
@@ -89,6 +86,10 @@ size = Vector2(0.02, 0.05)
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rbb3g"]
 radius = 0.109079
 height = 1.2121903
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mqmjg"]
+radius = 0.109079
+height = 1.510392
 
 [node name="SM_HeavySword" type="Node3D" unique_id=775150427 node_paths=PackedStringArray("damage_sound", "swing_sound", "block_sound", "equip_sound", "damage_component", "blood_drip", "bloodtimer", "weapon_mesh", "trail")]
 transform = Transform3D(5.6824824e-08, -4.9677775e-15, 1.2999991, -1.1364965e-07, -1.2999988, 0, 1.3000004, -1.136495e-07, -5.6824767e-08, 0, 0, 0)
@@ -175,3 +176,19 @@ bus = &"SFX"
 [node name="bloodtimer" type="Timer" parent="." unique_id=1109837690]
 wait_time = 15.0
 one_shot = true
+
+[node name="StaticBody3D" type="RigidBody3D" parent="." unique_id=1313257512]
+transform = Transform3D(-0.9999999, -8.742278e-08, 8.7422876e-08, 8.742278e-08, -1, -1.1464113e-14, 8.742286e-08, -3.8213654e-15, 1, -4.0348965e-08, -0.4615389, 1.7918556e-22)
+collision_mask = 12
+freeze = true
+freeze_mode = 1
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=718115228]
+transform = Transform3D(0.9999961, 1.4412171e-07, 1.360313e-07, -1.7601938e-07, 0.9999976, 7.599592e-07, -6.83648e-08, 3.427267e-07, 1.0000021, 0, 0.83138007, 0)
+shape = SubResource("CapsuleShape3D_mqmjg")
+debug_color = Color(12.204194, 0.42517358, 15.742509, 1)
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="." unique_id=914618170]
+transform = Transform3D(-0.9999999, -8.742278e-08, 8.7422876e-08, 8.742278e-08, -1, -1.1464113e-14, 8.742286e-08, -3.8213654e-15, 1, -4.034896e-08, -0.4615389, 5.972852e-23)
+remote_path = NodePath("../StaticBody3D")

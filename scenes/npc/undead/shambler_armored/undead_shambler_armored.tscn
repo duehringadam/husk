@@ -17,8 +17,10 @@
 [ext_resource type="PackedScene" uid="uid://8o45fbxpqdy1" path="res://scenes/npc/undead/shambler_armored/gore/scenes/arm_left.tscn" id="10_4vank"]
 [ext_resource type="PackedScene" uid="uid://dsbnku110pv21" path="res://scenes/npc/undead/shambler_armored/gore/scenes/arm_right.tscn" id="11_ktp1f"]
 [ext_resource type="Script" uid="uid://bb3ghyy64k2bd" path="res://addons/godot_state_charts/state_chart.gd" id="11_sc27s"]
+[ext_resource type="Script" uid="uid://cmrc6hxb0a6wm" path="res://components/percent_hp_damage_component.gd" id="12_pey7p"]
 [ext_resource type="Script" uid="uid://clt3bkcujiepo" path="res://addons/godot_state_charts/compound_state.gd" id="12_wqo65"]
 [ext_resource type="PackedScene" uid="uid://d11wsp1m5i2v3" path="res://scenes/npc/undead/shambler_armored/gore/scenes/leg_right.tscn" id="13_4yulr"]
+[ext_resource type="AudioStream" uid="uid://dk0ftcdtucymv" path="res://sfx/damage/fall_damage.ogg" id="13_40yc4"]
 [ext_resource type="PackedScene" uid="uid://cjyj7mes1duyr" path="res://scenes/npc/undead/shambler_armored/gore/scenes/head_sever_shambler.tscn" id="13_ktp1f"]
 [ext_resource type="Script" uid="uid://cj2ar2aoy2aww" path="res://addons/godot_state_charts/history_state.gd" id="13_rl354"]
 [ext_resource type="Script" uid="uid://1xhujeketj0r" path="res://addons/godot_state_charts/atomic_state.gd" id="13_xrvdv"]
@@ -377,6 +379,9 @@ height = 0.42217898
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a7j4v"]
 radius = 0.12597656
 height = 0.29589844
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7mudd"]
+radius = 0.6805518
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_314l5"]
 radius = 0.05029297
@@ -1209,11 +1214,11 @@ metadata/_custom_type_script = "uid://dndcm25sejxv1"
 [node name="PhysicalBoneSimulator3D" type="PhysicalBoneSimulator3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D" unique_id=2048399683]
 
 [node name="Physical Bone pelvis" type="PhysicalBone3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1380340519]
-transform = Transform3D(0.9090673, -0.0058874628, -0.002878562, -0.0032226632, -0.053905025, -0.9074856, 0.005706381, 0.90747225, -0.0539245, 0.01662304, 0.9733554, 0.196484)
+transform = Transform3D(0.90906733, -0.0058859023, -0.0028779914, -0.0032220008, -0.05390503, -0.9074856, 0.005704857, 0.90747225, -0.053924493, 0.01662304, 0.9733554, 0.196484)
 collision_mask = 11
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.001059369, 0.011277155, 0.007742049)
-body_offset = Transform3D(0.0006253575, -0.82052135, 0.3913958, -1.7400831e-05, 0.3913958, 0.8205212, -0.9090885, -0.00057185814, 0.00025351447, 0.006222278, -0.010766327, 0.00096754637)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0010593447, 0.011277157, 0.0077420496)
+body_offset = Transform3D(0.00062652025, -0.82052135, 0.3913958, -1.8588267e-05, 0.3913958, 0.8205212, -0.9090885, -0.0005734195, 0.00025294354, 0.006222278, -0.010766327, 0.00096754637)
 mass = 5.0
 gravity_scale = 1.5
 bone_name = "pelvis"
@@ -1304,21 +1309,21 @@ script = ExtResource("7_pey7p")
 dynamic_hit_reactor = NodePath("../../../../DynamicHitReactionComponent")
 
 [node name="chest" type="CollisionShape3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis/enemy_multiple_collision_hurtbox_component" unique_id=1921548474 node_paths=PackedStringArray("dynamic_hit_reactor")]
-transform = Transform3D(0.779533, 0.040594958, 0.6250441, 0.6235618, -0.1445352, -0.768297, 0.05915191, 0.9886666, -0.13798343, 0.0021105185, -0.00038229674, -0.30282617)
+transform = Transform3D(0.7795319, 0.040594585, 0.62504554, 0.6235631, -0.14453515, -0.768296, 0.059152402, 0.98866665, -0.13798305, 0.0021107094, -0.00038228184, -0.30282617)
 shape = SubResource("CapsuleShape3D_4vank")
 debug_color = Color(1, 0, 0, 0.41960785)
 script = ExtResource("7_pey7p")
 dynamic_hit_reactor = NodePath("../../../../DynamicHitReactionComponent")
 
 [node name="shoulder_l" type="CollisionShape3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis/enemy_multiple_collision_hurtbox_component" unique_id=974459770 node_paths=PackedStringArray("dynamic_hit_reactor")]
-transform = Transform3D(0.020275543, 0.99254, 0.12022099, 0.6823955, 0.07414351, -0.727213, -0.73070186, 0.09678286, -0.67580163, 0.11602947, -0.012398548, -0.4311967)
+transform = Transform3D(0.02027483, 0.99253976, 0.12022266, 0.6823956, 0.07414521, -0.72721285, -0.73070186, 0.0967835, -0.67580163, 0.116029754, -0.01239834, -0.43119657)
 shape = SubResource("CapsuleShape3D_ktp1f")
 debug_color = Color(1, 0, 0, 1)
 script = ExtResource("7_pey7p")
 dynamic_hit_reactor = NodePath("../../../../DynamicHitReactionComponent")
 
 [node name="upperarm_l" type="CollisionShape3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis/enemy_multiple_collision_hurtbox_component" unique_id=1405317203 node_paths=PackedStringArray("dynamic_hit_reactor", "bone_health_component")]
-transform = Transform3D(0.49762443, 0.31679484, 0.8074719, 0.83585286, 0.07361327, -0.5439954, -0.23177563, 0.9456332, -0.22816211, 0.23689711, -0.026008122, -0.36293197)
+transform = Transform3D(0.49762312, 0.3167941, 0.80747294, 0.83585376, 0.073613815, -0.543994, -0.23177531, 0.9456334, -0.2281616, 0.23689736, -0.026007704, -0.36293185)
 shape = SubResource("CapsuleShape3D_37u4q")
 debug_color = Color(0.9882353, 0, 0, 1)
 script = ExtResource("7_pey7p")
@@ -1326,7 +1331,7 @@ dynamic_hit_reactor = NodePath("../../../../DynamicHitReactionComponent")
 bone_health_component = NodePath("../../../Physical Bone upperarm_l/BoneHealthComponent")
 
 [node name="forearm_l" type="CollisionShape3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis/enemy_multiple_collision_hurtbox_component" unique_id=644879977 node_paths=PackedStringArray("dynamic_hit_reactor", "bone_health_component")]
-transform = Transform3D(-0.5359603, -0.27179018, -0.7992982, 0.7555365, -0.57687217, -0.3104589, -0.3767132, -0.7702923, 0.5145269, 0.31861168, 0.05131599, -0.052929044)
+transform = Transform3D(-0.53596133, -0.2717887, -0.7992981, 0.7555356, -0.57687265, -0.31046036, -0.3767135, -0.7702925, 0.5145264, 0.3186116, 0.051316537, -0.052928805)
 shape = SubResource("CapsuleShape3D_4yulr")
 debug_color = Color(1, 0, 0, 1)
 script = ExtResource("7_pey7p")
@@ -1334,7 +1339,7 @@ dynamic_hit_reactor = NodePath("../../../../DynamicHitReactionComponent")
 bone_health_component = NodePath("../../../Physical Bone upperarm_l/BoneHealthComponent")
 
 [node name="hand_l" type="CollisionShape3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis/enemy_multiple_collision_hurtbox_component" unique_id=903933727 node_paths=PackedStringArray("dynamic_hit_reactor", "bone_health_component")]
-transform = Transform3D(-0.54125583, 0.14849856, 0.8276413, 0.64813566, 0.70073944, 0.29813448, -0.53568846, 0.697791, -0.47552663, 0.3592273, 0.14565493, 0.08125138)
+transform = Transform3D(-0.5412566, 0.14849693, 0.8276411, 0.6481348, 0.70073974, 0.2981359, -0.5356888, 0.6977911, -0.47552615, 0.35922697, 0.14565557, 0.08125174)
 shape = SubResource("CapsuleShape3D_vxfn1")
 debug_color = Color(1, 0, 0, 1)
 script = ExtResource("7_pey7p")
@@ -1342,14 +1347,14 @@ dynamic_hit_reactor = NodePath("../../../../DynamicHitReactionComponent")
 bone_health_component = NodePath("../../../Physical Bone upperarm_l/BoneHealthComponent")
 
 [node name="shoulder_r" type="CollisionShape3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis/enemy_multiple_collision_hurtbox_component" unique_id=41178992 node_paths=PackedStringArray("dynamic_hit_reactor")]
-transform = Transform3D(0.28784677, 0.89891547, -0.3302953, 0.93385345, -0.18701565, 0.30486503, 0.21227755, -0.39620185, -0.8932872, -0.1029484, -0.014381781, -0.43771613)
+transform = Transform3D(0.28784505, 0.89891607, -0.33029526, 0.933854, -0.1870141, 0.3048645, 0.21227776, -0.3962013, -0.8932875, -0.10294811, -0.014381953, -0.437716)
 shape = SubResource("CapsuleShape3D_5ysic")
 debug_color = Color(1.0416296, 0, 0, 1)
 script = ExtResource("7_pey7p")
 dynamic_hit_reactor = NodePath("../../../../DynamicHitReactionComponent")
 
 [node name="upperarm_r" type="CollisionShape3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis/enemy_multiple_collision_hurtbox_component" unique_id=940591038 node_paths=PackedStringArray("dynamic_hit_reactor", "bone_health_component")]
-transform = Transform3D(0.61194295, 0.31348836, 0.72612, -0.75968456, -0.022411238, 0.6499053, 0.22001117, -0.9493273, 0.22443795, -0.24673316, -0.061615765, -0.36276042)
+transform = Transform3D(0.6119441, 0.313489, 0.7261187, -0.75968355, -0.022410713, 0.6499065, 0.22001156, -0.9493271, 0.22443841, -0.24673282, -0.061616175, -0.36276054)
 shape = SubResource("CapsuleShape3D_5rdkb")
 debug_color = Color(1, 0, 0, 1)
 script = ExtResource("7_pey7p")
@@ -1357,7 +1362,7 @@ dynamic_hit_reactor = NodePath("../../../../DynamicHitReactionComponent")
 bone_health_component = NodePath("../../../Physical Bone upperarm_r/BoneHealthComponent")
 
 [node name="forearm_r" type="CollisionShape3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis/enemy_multiple_collision_hurtbox_component" unique_id=1020695416 node_paths=PackedStringArray("dynamic_hit_reactor", "bone_health_component")]
-transform = Transform3D(-0.44447073, 0.17393425, 0.87874496, -0.8703309, -0.31607333, -0.37765318, 0.21206102, -0.9326549, 0.29186538, -0.29982495, -0.015646666, -0.08790076)
+transform = Transform3D(-0.4444694, 0.17393534, 0.8787454, -0.8703317, -0.316073, -0.3776517, 0.21206075, -0.9326549, 0.29186594, -0.2998249, -0.01564718, -0.087900996)
 shape = SubResource("CapsuleShape3D_ephwp")
 debug_color = Color(1, 0, 0, 1)
 script = ExtResource("7_pey7p")
@@ -1365,7 +1370,7 @@ dynamic_hit_reactor = NodePath("../../../../DynamicHitReactionComponent")
 bone_health_component = NodePath("../../../Physical Bone upperarm_r/BoneHealthComponent")
 
 [node name="hand_r" type="CollisionShape3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis/enemy_multiple_collision_hurtbox_component" unique_id=242542855 node_paths=PackedStringArray("dynamic_hit_reactor", "bone_health_component")]
-transform = Transform3D(0.87118363, 0.23653084, -0.43022358, -0.48343894, 0.56605476, -0.66773397, 0.085590616, 0.78970563, 0.60748595, -0.37053615, 0.10850938, 0.07588732)
+transform = Transform3D(0.87118447, 0.23652935, -0.43022284, -0.48343748, 0.5660552, -0.6677348, 0.08559117, 0.7897058, 0.60748565, -0.3705364, 0.10850875, 0.0758872)
 shape = SubResource("CapsuleShape3D_a333v")
 debug_color = Color(1, 0, 0, 1)
 script = ExtResource("7_pey7p")
@@ -1373,7 +1378,7 @@ dynamic_hit_reactor = NodePath("../../../../DynamicHitReactionComponent")
 bone_health_component = NodePath("../../../Physical Bone upperarm_r/BoneHealthComponent")
 
 [node name="neck" type="CollisionShape3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis/enemy_multiple_collision_hurtbox_component" unique_id=130263658 node_paths=PackedStringArray("dynamic_hit_reactor", "bone_health_component")]
-transform = Transform3D(-0.046771016, -0.9975485, -0.05205251, 0.79906857, -0.006093847, -0.6012092, 0.5994179, -0.06971261, 0.7973945, 0.0042292047, 0.006118767, -0.5645001)
+transform = Transform3D(-0.046772763, -0.9975484, -0.052051976, 0.79906857, -0.0060955607, -0.60120934, 0.599418, -0.06971324, 0.7973946, 0.004228526, 0.006118696, -0.5645001)
 shape = SubResource("CapsuleShape3D_gchwp")
 debug_color = Color(1, 0, 0, 1)
 script = ExtResource("7_pey7p")
@@ -1381,7 +1386,7 @@ dynamic_hit_reactor = NodePath("../../../../DynamicHitReactionComponent")
 bone_health_component = NodePath("../../../Physical Bone neck_01/BoneHealthComponent")
 
 [node name="head" type="CollisionShape3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis/enemy_multiple_collision_hurtbox_component" unique_id=1075707753 node_paths=PackedStringArray("dynamic_hit_reactor", "bone_health_component")]
-transform = Transform3D(-0.036179617, -0.9988303, -0.032079957, 0.9611197, -0.025984462, -0.27490643, 0.27375126, -0.040778745, 0.96093553, 0.013513852, 0.050952315, -0.6692647)
+transform = Transform3D(-0.036181435, -0.99883026, -0.032080088, 0.96111965, -0.025986178, -0.27490652, 0.27375126, -0.040779375, 0.9609356, 0.013514184, 0.050952353, -0.6692647)
 shape = SubResource("CapsuleShape3D_bros3")
 debug_color = Color(1, 0, 0, 1)
 script = ExtResource("7_pey7p")
@@ -1389,7 +1394,7 @@ dynamic_hit_reactor = NodePath("../../../../DynamicHitReactionComponent")
 bone_health_component = NodePath("../../../Physical Bone neck_01/BoneHealthComponent")
 
 [node name="thigh_r" type="CollisionShape3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis/enemy_multiple_collision_hurtbox_component" unique_id=1058416655 node_paths=PackedStringArray("dynamic_hit_reactor", "bone_health_component")]
-transform = Transform3D(0.18403113, -0.008369172, -0.98288476, 0.9697961, -0.16131654, 0.18295428, -0.16008696, -0.98686695, -0.021570927, -0.12237957, 0.054481335, 0.3239234)
+transform = Transform3D(0.18402956, -0.008368274, -0.982885, 0.9697965, -0.16131657, 0.1829526, -0.16008684, -0.986867, -0.021571545, -0.12237986, 0.054481134, 0.3239234)
 shape = SubResource("CapsuleShape3D_lmhfq")
 debug_color = Color(1, 0, 0, 0.41960785)
 script = ExtResource("7_pey7p")
@@ -1397,7 +1402,7 @@ dynamic_hit_reactor = NodePath("../../../../DynamicHitReactionComponent")
 bone_health_component = NodePath("../../../Physical Bone thigh_r/BoneHealthComponent")
 
 [node name="calf_r" type="CollisionShape3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis/enemy_multiple_collision_hurtbox_component" unique_id=697424050 node_paths=PackedStringArray("dynamic_hit_reactor", "bone_health_component")]
-transform = Transform3D(-0.77882785, -0.069600694, -0.62336415, -0.59787244, -0.21815118, 0.7713357, -0.18967307, 0.9734299, 0.12828988, -0.1518457, 0.074985504, 0.75997853)
+transform = Transform3D(-0.7788268, -0.06960093, -0.6233655, -0.59787387, -0.21815133, 0.7713347, -0.18967356, 0.9734299, 0.12828949, -0.1518463, 0.07498525, 0.75997853)
 shape = SubResource("CapsuleShape3D_e0te5")
 debug_color = Color(1, 0, 0, 1)
 script = ExtResource("7_pey7p")
@@ -1405,7 +1410,7 @@ dynamic_hit_reactor = NodePath("../../../../DynamicHitReactionComponent")
 bone_health_component = NodePath("../../../Physical Bone thigh_r/BoneHealthComponent")
 
 [node name="foot_r" type="CollisionShape3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis/enemy_multiple_collision_hurtbox_component" unique_id=1767748156 node_paths=PackedStringArray("dynamic_hit_reactor", "bone_health_component")]
-transform = Transform3D(0.7320475, -0.062949486, 0.6783392, 0.3027519, 0.9220547, -0.24115649, -0.6102848, 0.38190642, 0.694046, -0.16449071, 0.13139933, 1.0180242)
+transform = Transform3D(0.7320473, -0.062951304, 0.6783392, 0.3027532, 0.92205465, -0.24115533, -0.6102843, 0.3819064, 0.6940465, -0.16449158, 0.13139907, 1.0180242)
 shape = SubResource("CapsuleShape3D_l0mme")
 debug_color = Color(1, 0, 0, 1)
 script = ExtResource("7_pey7p")
@@ -1413,7 +1418,7 @@ dynamic_hit_reactor = NodePath("../../../../DynamicHitReactionComponent")
 bone_health_component = NodePath("../../../Physical Bone thigh_r/BoneHealthComponent")
 
 [node name="thigh_l" type="CollisionShape3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis/enemy_multiple_collision_hurtbox_component" unique_id=1960807158 node_paths=PackedStringArray("dynamic_hit_reactor", "bone_health_component")]
-transform = Transform3D(0.19704168, 0.2255682, -0.954093, -0.9721684, 0.17076102, -0.16040301, 0.12674002, 0.9591452, 0.25293735, 0.1322719, 0.05007676, 0.3184604)
+transform = Transform3D(0.19704327, 0.22556731, -0.95409286, -0.972168, 0.1707614, -0.16040465, 0.12674016, 0.9591454, 0.25293678, 0.13227162, 0.050077, 0.31846052)
 shape = SubResource("CapsuleShape3D_81hdq")
 debug_color = Color(1, 0, 0, 1)
 script = ExtResource("7_pey7p")
@@ -1421,7 +1426,7 @@ dynamic_hit_reactor = NodePath("../../../../DynamicHitReactionComponent")
 bone_health_component = NodePath("../../../Physical Bone thigh_l/BoneHealthComponent")
 
 [node name="calf_l" type="CollisionShape3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis/enemy_multiple_collision_hurtbox_component" unique_id=887016152 node_paths=PackedStringArray("dynamic_hit_reactor", "bone_health_component")]
-transform = Transform3D(0.47982723, -0.10659282, -0.87086385, 0.85662216, 0.2714667, 0.43875313, 0.18964258, -0.956527, 0.22156683, 0.18273838, 0.07632773, 0.7561501)
+transform = Transform3D(0.47982562, -0.106592685, -0.8708647, 0.85662305, 0.27146655, 0.43875164, 0.18964289, -0.9565271, 0.22156629, 0.18273777, 0.07632805, 0.75615036)
 shape = SubResource("CapsuleShape3D_1fwvp")
 debug_color = Color(18.892157, 0, 0, 1)
 script = ExtResource("7_pey7p")
@@ -1429,7 +1434,7 @@ dynamic_hit_reactor = NodePath("../../../../DynamicHitReactionComponent")
 bone_health_component = NodePath("../../../Physical Bone thigh_l/BoneHealthComponent")
 
 [node name="foot_l" type="CollisionShape3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis/enemy_multiple_collision_hurtbox_component" unique_id=303919334 node_paths=PackedStringArray("dynamic_hit_reactor", "bone_health_component")]
-transform = Transform3D(-0.4709154, 0.0008624946, -0.8821782, -0.2638727, 0.95407915, 0.14179051, 0.84178996, 0.29955387, -0.44906288, 0.21365629, 0.13747482, 1.0275196)
+transform = Transform3D(-0.47091547, 0.0008606678, -0.8821782, -0.26387355, 0.9540792, 0.14178902, 0.8417897, 0.29955387, -0.44906345, 0.2136554, 0.13747519, 1.0275198)
 shape = SubResource("CapsuleShape3D_a7j4v")
 debug_color = Color(18.892157, 0, 0, 1)
 script = ExtResource("7_pey7p")
@@ -1451,6 +1456,28 @@ mesh_to_affect = NodePath("../../../polySurface10")
 health_component = NodePath("../../../../../../HealthComponent")
 bone_health_component_array = [NodePath("../../Physical Bone upperarm_l/BoneHealthComponent"), NodePath("../../Physical Bone upperarm_r/BoneHealthComponent"), NodePath("../../Physical Bone neck_01/BoneHealthComponent"), NodePath("../../Physical Bone thigh_r/BoneHealthComponent"), NodePath("../../Physical Bone thigh_l/BoneHealthComponent")]
 metadata/_custom_type_script = "uid://dql5v81gqvdat"
+
+[node name="fallDamageComponent" type="Area3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis" unique_id=1559013560 node_paths=PackedStringArray("hit_sound", "source")]
+unique_name_in_owner = true
+collision_mask = 13
+monitoring = false
+monitorable = false
+script = ExtResource("12_pey7p")
+percent_hp_damage_types = Dictionary[int, float]({
+0: 0.1
+})
+hit_sound = NodePath("falldamage")
+source = NodePath("../../../../../..")
+metadata/_custom_type_script = "uid://cmrc6hxb0a6wm"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis/fallDamageComponent" unique_id=1279896155]
+shape = SubResource("SphereShape3D_7mudd")
+debug_color = Color(1, 0, 0, 0.42000002)
+
+[node name="falldamage" type="AudioStreamPlayer3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis/fallDamageComponent" unique_id=1254704981]
+stream = ExtResource("13_40yc4")
+max_distance = 15.0
+bus = &"SFX"
 
 [node name="Physical Bone spine_01" type="PhysicalBone3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1658171402]
 transform = Transform3D(-0.01064123, -0.90902585, -0.0022472607, -0.100663304, 0.0034119696, -0.90349406, 0.9034378, -0.010326879, -0.10069605, 0.016766137, 1.0015215, 0.19651954)
@@ -2014,11 +2041,11 @@ max_health = 100.0
 metadata/_custom_type_script = "uid://b2errsixgk2ri"
 
 [node name="Physical Bone lowerarm_l" type="PhysicalBone3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1395464248]
-transform = Transform3D(-0.32885823, 0.8274738, -0.18326361, 0.41173854, 0.3278038, 0.74125725, 0.74079007, 0.18514301, -0.49335423, 0.29496434, 1.087953, 0.20050944)
+transform = Transform3D(-0.32885823, 0.8274739, -0.1832636, 0.41173854, 0.3278038, 0.74125725, 0.74079007, 0.18514302, -0.49335417, 0.29496434, 1.087953, 0.20050944)
 collision_mask = 11
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03218615, 0.038939554, 0.07532345)
-body_offset = Transform3D(0.9090549, 0.0022955686, -0.007745713, -0.0077430606, -0.0008296743, -0.9090573, -0.002301067, 0.90908575, -0.0008092895, -0.028764933, 0.06875485, -0.035264373)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.032186154, 0.03893955, 0.07532343)
+body_offset = Transform3D(0.9090549, 0.0022955835, -0.007745743, -0.0077430606, -0.00082966685, -0.9090574, -0.002301067, 0.90908575, -0.00080928206, -0.028764933, 0.06875485, -0.035264373)
 mass = 5.0
 gravity_scale = 1.5
 bone_name = "lowerarm_l"
@@ -2258,11 +2285,11 @@ transform = Transform3D(0.9137181, -0.2575486, 0.31430534, 0.24471639, -0.268722
 remote_path = NodePath("../../Physical Bone pelvis/enemy_multiple_collision_hurtbox_component/shoulder_r")
 
 [node name="Physical Bone upperarm_r" type="PhysicalBone3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D" unique_id=634238335]
-transform = Transform3D(0.60041434, -0.60518146, 0.3157598, -0.12220954, 0.3184313, 0.8426818, -0.67157555, -0.5990018, 0.12895495, -0.20327225, 1.2594855, 0.18062331)
+transform = Transform3D(0.60041434, -0.60518146, 0.3157598, -0.12220954, 0.31843126, 0.8426818, -0.67157555, -0.5990018, 0.12895493, -0.20327225, 1.2594855, 0.18062331)
 collision_mask = 11
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.023559138, 0.021676166, 0.20023243)
-body_offset = Transform3D(0.90906537, 0.0061762035, -0.0026143119, -0.0026367158, 0.0034554377, -0.9090799, -0.006163925, 0.90906227, 0.003474161, 0.02180639, 0.18189025, -0.02054584)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.023559134, 0.021676166, 0.20023243)
+body_offset = Transform3D(0.90906537, 0.006176114, -0.0026143119, -0.0026367158, 0.0034554526, -0.9090799, -0.006163925, 0.90906227, 0.003474161, 0.02180639, 0.18189025, -0.02054584)
 mass = 5.0
 gravity_scale = 1.5
 bone_name = "upperarm_r"
@@ -2349,11 +2376,11 @@ max_health = 100.0
 metadata/_custom_type_script = "uid://b2errsixgk2ri"
 
 [node name="Physical Bone lowerarm_r" type="PhysicalBone3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1884308725]
-transform = Transform3D(0.38875008, 0.77487797, 0.27364898, 0.29190403, -0.41318905, 0.7553232, 0.7681873, -0.23512796, -0.42549905, -0.2630878, 1.0990752, 0.17248642)
+transform = Transform3D(0.38875008, 0.77487797, 0.27364895, 0.29190403, -0.41318905, 0.7553232, 0.7681873, -0.23512796, -0.42549902, -0.2630878, 1.0990752, 0.17248642)
 collision_mask = 11
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02555033, -0.042014208, 0.07568438)
-body_offset = Transform3D(0.9090414, -0.0062357634, -0.0071097314, -0.007147491, -0.0056345686, -0.909045, 0.0061896443, 0.9090505, -0.0056840926, -0.022950202, 0.06874639, 0.038465083)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025550324, -0.0420142, 0.07568438)
+body_offset = Transform3D(0.9090414, -0.0062357634, -0.0071097016, -0.007147491, -0.0056345686, -0.9090449, 0.0061896443, 0.9090505, -0.0056841, -0.022950202, 0.06874639, 0.038465083)
 mass = 5.0
 gravity_scale = 1.5
 bone_name = "lowerarm_r"
@@ -2511,11 +2538,11 @@ transform = Transform3D(0.93081397, 0.3439531, 0.12361949, -0.34759834, 0.937604
 remote_path = NodePath("../../Physical Bone pelvis/enemy_multiple_collision_hurtbox_component/hand_r")
 
 [node name="Physical Bone neck_01" type="PhysicalBone3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1184329640]
-transform = Transform3D(-0.025186017, -0.90874034, -0.0017338347, -0.3290632, 0.010736845, -0.8473773, 0.84707105, -0.022848673, -0.32923374, 0.022486918, 1.4754515, 0.2338347)
+transform = Transform3D(-0.025186017, -0.90874034, -0.0017338347, -0.3290632, 0.010736845, -0.8473773, 0.84707105, -0.022848673, -0.32923374, 0.022485988, 1.4754515, 0.23383462)
 collision_mask = 11
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0092177, -0.0011441427, -0.05072822)
-body_offset = Transform3D(0.9090825, -0.0002938509, 0.004004866, 0.004005313, 4.042592e-05, -0.9090822, 0.00029362924, 0.9090888, 4.168693e-05, 0.008582473, -0.04607916, 0.0010449486)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009217634, -0.0011451672, -0.05072822)
+body_offset = Transform3D(0.9090825, -0.0002938509, 0.004004866, 0.004005313, 4.042592e-05, -0.9090822, 0.00029362924, 0.9090888, 4.168693e-05, 0.008582413, -0.04607916, 0.0010458799)
 mass = 5.0
 gravity_scale = 1.5
 bone_name = "neck_01"
@@ -2683,11 +2710,11 @@ transform = Transform3D(0.9998289, -0.016158536, 0.009007752, 0.015878156, 0.999
 remote_path = NodePath("../../Physical Bone pelvis/enemy_multiple_collision_hurtbox_component/head")
 
 [node name="Physical Bone head" type="PhysicalBone3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1233627331]
-transform = Transform3D(-0.012544982, -0.90899503, 0.004118864, -0.3129285, 0.0004511453, -0.85353494, 0.8534428, -0.0131961405, -0.31290177, 0.022743786, 1.586144, 0.2648744)
+transform = Transform3D(-0.012539366, -0.9089951, 0.0041180006, -0.3129286, 0.00045002368, -0.8535349, 0.85344285, -0.013190569, -0.31290182, 0.022742841, 1.586144, 0.26487446)
 collision_mask = 11
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0024209325, -0.0016469135, -0.03504858)
-body_offset = Transform3D(0.9090871, -3.1214207e-05, -0.002769798, -0.0027694702, 2.0915177e-05, -0.9090868, 3.130082e-05, 0.90908873, 2.0812731e-05, -0.0022979677, -0.031855464, 0.0014978442)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0024208413, -0.0016479042, -0.035048585)
+body_offset = Transform3D(0.90908706, -2.5592744e-05, -0.0027698874, -0.0027695596, 2.1763146e-05, -0.9090868, 2.5683083e-05, 0.9090887, 2.1678396e-05, -0.0022978783, -0.031855464, 0.0014987886)
 mass = 5.0
 gravity_scale = 1.5
 bone_name = "head"
@@ -3267,9 +3294,9 @@ transform = Transform3D(0.58406156, -0.1339173, -0.8005865, 0.80899465, 0.015434
 remote_path = NodePath("../../Physical Bone pelvis/enemy_multiple_collision_hurtbox_component/foot_l")
 
 [node name="PhysicalBone3D" type="PhysicalBone3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1746289266]
-transform = Transform3D(0.26777166, -0.84476644, 0.20276672, 0.7908698, 0.32484326, 0.3089469, -0.35954088, 0.08539833, 0.83059245, -0.330043, 0.95596665, 0.27389336)
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016826954, 0.020977698, 0.014831458)
-body_offset = Transform3D(90.90444, 0.5353644, -0.75123596, -0.5374422, 90.907166, -0.2508669, 0.7497406, 0.25530195, 90.90567, 1.5295563, -1.9123459, -1.3410034)
+transform = Transform3D(0.2677716, -0.8447664, 0.20276673, 0.7908697, 0.32484323, 0.3089469, -0.35954088, 0.085398324, 0.83059245, -0.330043, 0.95596665, 0.27389336)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016826956, 0.020977698, 0.014831456)
+body_offset = Transform3D(90.904434, 0.53536224, -0.7512398, -0.53744006, 90.907166, -0.25086784, 0.7497406, 0.25530148, 90.90567, 1.5295563, -1.9123459, -1.3410034)
 mass = 5.0
 gravity_scale = 1.5
 bone_name = "ik_hand_r"
@@ -3287,7 +3314,7 @@ bone_name = "thigh_l"
 bone_idx = 74
 
 [node name="VFX_Blood_Constant_A1" parent="w(3)/SKM_Manny_Simple/Skeleton3D/thighL" unique_id=1676088552 instance=ExtResource("9_40yc4")]
-transform = Transform3D(-0.06074526, 0.12544599, -0.99014276, -0.13239291, -0.9841995, -0.11657354, -0.9891222, 0.12403016, 0.07641078, 0.12866259, 1.017431, 0.021019071)
+transform = Transform3D(-0.06074528, 0.12544595, -0.99014276, -0.13239296, -0.98419917, -0.11657354, -0.98912245, 0.124030106, 0.07641078, 0.12866259, 1.017431, 0.021019071)
 
 [node name="RemoteTransform3D" type="RemoteTransform3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/thighL" unique_id=1085541612]
 remote_path = NodePath("../VFX_Blood_Constant_A1")
@@ -3298,7 +3325,7 @@ bone_name = "thigh_r"
 bone_idx = 66
 
 [node name="VFX_Blood_Constant_A1" parent="w(3)/SKM_Manny_Simple/Skeleton3D/thighR" unique_id=433570858 instance=ExtResource("9_40yc4")]
-transform = Transform3D(-0.11926059, -0.08432946, 0.9890846, 0.14405349, -0.98718244, -0.066790886, 0.98226935, 0.13453537, 0.12988266, -0.09065147, 1.0184636, 0.019582063)
+transform = Transform3D(-0.11926061, -0.08432946, 0.9890846, 0.1440535, -0.98718244, -0.066790886, 0.98226947, 0.13453537, 0.12988266, -0.09065147, 1.0184636, 0.019582063)
 
 [node name="RemoteTransform3D" type="RemoteTransform3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/thighR" unique_id=1978870113]
 remote_path = NodePath("../VFX_Blood_Constant_A1")
@@ -3309,7 +3336,7 @@ bone_name = "clavicle_l"
 bone_idx = 7
 
 [node name="VFX_Blood_Constant_A2" parent="w(3)/SKM_Manny_Simple/Skeleton3D/shoulderL" unique_id=125807494 instance=ExtResource("9_40yc4")]
-transform = Transform3D(0.007914483, 0.9873717, 0.15748888, -0.22133607, -0.15185899, 0.9631608, 0.9750532, -0.042486113, 0.21735795, 0.041158892, 1.6046122, 0.027401343)
+transform = Transform3D(0.007914483, 0.9873696, 0.15748888, -0.22133607, -0.15185866, 0.9631608, 0.9750532, -0.04248602, 0.21735795, 0.041158892, 1.6046122, 0.027401343)
 
 [node name="RemoteTransform3D" type="RemoteTransform3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/shoulderL" unique_id=1159417965]
 remote_path = NodePath("../VFX_Blood_Constant_A2")
@@ -3320,7 +3347,7 @@ bone_name = "clavicle_r"
 bone_idx = 35
 
 [node name="VFX_Blood_Constant_A3" parent="w(3)/SKM_Manny_Simple/Skeleton3D/shoulderR" unique_id=2106306736 instance=ExtResource("9_40yc4")]
-transform = Transform3D(-0.07719407, -0.98910165, 0.12443393, -0.07265068, -0.118893094, -0.9901197, 0.99423826, -0.08548266, -0.06268837, 0.009752168, 1.605094, 0.026958644)
+transform = Transform3D(-0.07719407, -0.9891034, 0.124433845, -0.07265068, -0.1188933, -0.9901191, 0.99423826, -0.0854828, -0.062688336, 0.009752168, 1.605094, 0.026958644)
 
 [node name="RemoteTransform3D" type="RemoteTransform3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/shoulderR" unique_id=1778412299]
 remote_path = NodePath("../VFX_Blood_Constant_A3")
@@ -3331,7 +3358,7 @@ bone_name = "neck_01"
 bone_idx = 63
 
 [node name="VFX_Blood_Constant_A4" parent="w(3)/SKM_Manny_Simple/Skeleton3D/head" unique_id=256318101 instance=ExtResource("9_40yc4")]
-transform = Transform3D(-0.027389662, 0.0017404868, -0.99948573, -0.36607626, 0.93038, 0.011649219, 0.93018085, 0.36620536, -0.02484574, 0.026231434, 1.6736042, 0.04702966)
+transform = Transform3D(-0.027389662, 0.0017404865, -0.99948573, -0.36607626, 0.93037987, 0.011649219, 0.93018085, 0.3662053, -0.02484574, 0.026231434, 1.6736042, 0.04702966)
 
 [node name="RemoteTransform3D" type="RemoteTransform3D" parent="w(3)/SKM_Manny_Simple/Skeleton3D/head" unique_id=1262841515]
 remote_path = NodePath("../VFX_Blood_Constant_A4")
@@ -3776,13 +3803,15 @@ to = NodePath("../../getUp")
 event = &"get_up"
 delay_in_seconds = "0.0"
 
-[node name="knockedDown" type="Node" parent="StateChart/CompoundState/knockedDown" unique_id=1654439423 node_paths=PackedStringArray("source_npc", "state_chart", "animation_tree", "hip_bone", "physical_bone_simulator_3d")]
+[node name="knockedDown" type="Node" parent="StateChart/CompoundState/knockedDown" unique_id=1654439423 node_paths=PackedStringArray("source_npc", "state_chart", "animation_tree", "hip_bone", "physical_bone_simulator_3d", "fall_damage_component", "dynamic_hit_reactor")]
 script = ExtResource("20_2nijg")
 source_npc = NodePath("../../../..")
 state_chart = NodePath("../../..")
 animation_tree = NodePath("../../../../w(3)/AnimationTree")
 hip_bone = NodePath("../../../../w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis")
 physical_bone_simulator_3d = NodePath("../../../../w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D")
+fall_damage_component = NodePath("../../../../w(3)/SKM_Manny_Simple/Skeleton3D/PhysicalBoneSimulator3D/Physical Bone pelvis/fallDamageComponent")
+dynamic_hit_reactor = NodePath("../../../../w(3)/SKM_Manny_Simple/Skeleton3D/DynamicHitReactionComponent")
 
 [node name="getUp" type="Node" parent="StateChart/CompoundState" unique_id=995551437]
 script = ExtResource("13_xrvdv")
@@ -3864,7 +3893,7 @@ top_level = true
 
 [node name="ledgeCheck" type="ShapeCast3D" parent="ledgeCheckParent" unique_id=185931437]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
 shape = SubResource("CapsuleShape3D_unl2t")
 target_position = Vector3(0, 0, 0)
 collision_mask = 2

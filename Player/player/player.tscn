@@ -69,7 +69,7 @@ slide_on_slope = true
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2m5xu"]
 radius = 0.25
-height = 3.0
+height = 4.0
 
 [sub_resource type="Curve" id="Curve_4hpt6"]
 _data = [Vector2(0, 0), 0.0, 6.71383, 0, 0, Vector2(0.494253, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -4.95378, 0.0, 0, 0]
@@ -936,7 +936,7 @@ target_camera = NodePath("playerHands/ghoul_arms2(1)/Camera")
 
 [node name="RayCast3D" type="RayCast3D" parent="Head/Neck/Camera3D" unique_id=1535880187]
 unique_name_in_owner = true
-target_position = Vector3(0, 0, -2)
+target_position = Vector3(0, 0, -3)
 collision_mask = 2
 collide_with_areas = true
 
@@ -1106,6 +1106,10 @@ hurtbox = NodePath("../hurtbox_component")
 mesh_to_affect = NodePath("../Head/Neck/Camera3D/playerHands/ghoul_arms2(1)/Armature/Skeleton3D/Hands")
 health_component = NodePath("../HealthComponent")
 
+[node name="PauseMenuController" type="Node" parent="." unique_id=359383702]
+script = ExtResource("44_rkxts")
+pause_menu_packed = ExtResource("45_yjj6r")
+
 [node name="hud" type="Control" parent="." unique_id=89617392]
 z_index = 1
 layout_mode = 3
@@ -1116,10 +1120,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("21_ujn18")
-
-[node name="PauseMenuController" type="Node" parent="hud" unique_id=359383702]
-script = ExtResource("44_rkxts")
-pause_menu_packed = ExtResource("45_yjj6r")
 
 [node name="interactionContainer" parent="hud" unique_id=932650427 instance=ExtResource("38_4ay6w")]
 layout_mode = 1

@@ -45,6 +45,7 @@ signal focused_item_changed(_item: item)
 
 @onready var open: AudioStreamPlayer = %open
 @onready var close: AudioStreamPlayer = %close
+@onready var interaction_ray: RayCast3D = %RayCast3D
 
 var focused_item: item
 var item_add_inventory = preload("res://Player/UI/inventory/item_inventory.tscn")
@@ -56,8 +57,8 @@ func _ready() -> void:
 	SignalBus.item_interact.connect(_update_inventory)
 	SignalBus.remove_item.connect(_remove_item)
 
-
 func open_inventory():
+	interaction_ray.enabled = false
 	%inventoryTabs.focus_mode = FOCUS_ALL
 	%inventoryTabs.grab_focus()
 	var tween = get_tree().create_tween()
@@ -71,6 +72,7 @@ func open_inventory():
 	Global.player.can_attack = false
 
 func close_inventory():
+	interaction_ray.enabled = true
 	var tween = get_tree().create_tween()
 	tween.tween_property(self, "modulate:a", 0.0,.1).set_trans(Tween.TRANS_SINE)
 	tween.parallel()
@@ -195,6 +197,8 @@ func _update_equipped_items(item_inv_interact: item_inventory_interact):
 			item_inv_interact.is_equipped = true
 			if item_inv_interact.item_inventory.two_handed:
 				offhand_button.icon = null
+				if equipped_items["offhand_equipped"]:
+					equipped_items["offhand_equipped"].is_equipped = false
 				equipped_items["offhand_equipped"] = null
 		ItemEquippableType.ITEM_EQUIPPABLE_TYPES.OFFHAND:
 			if equipped_items["offhand_equipped"] != null:
@@ -202,6 +206,9 @@ func _update_equipped_items(item_inv_interact: item_inventory_interact):
 			equipped_items["offhand_equipped"] = item_inv_interact
 			offhand_button.icon = item_inv_interact.item_inventory.item_icon
 			item_inv_interact.is_equipped = true
+			if equipped_items["mainhand_equipped"] != null:
+				if equipped_items["mainhand_equipped"].item_inventory.two_handed:
+					equipped_items["mainhand_equipped"].is_equipped = false
 		ItemEquippableType.ITEM_EQUIPPABLE_TYPES.ARMOR:
 			if equipped_items["armor_equipped"] != null:
 				equipped_items["armor_equipped"].is_equipped = false

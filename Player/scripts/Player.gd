@@ -219,6 +219,9 @@ func handle_falling(delta: float) -> void:
 			fall_damage_component.monitoring = true
 			for i in fall_damage_component.percent_hp_damage_types:
 				fall_damage_component.percent_hp_damage_types[i] = abs(previous_fall_velocity/100)
+			if previous_fall_velocity > 25:
+				for k in fall_damage_component.percent_hp_damage_types:
+					fall_damage_component.percent_hp_damage_types[k] = 100
 			await get_tree().create_timer(.1).timeout
 			fall_damage_component.monitorable = false
 			fall_damage_component.monitoring = false
@@ -517,7 +520,11 @@ func _handle_rope_climbing(delta: float):
 		%rope_audio.stop()
 		is_climbing = false
 		velocity = -camera.global_transform.basis.z * jump_power + Vector3.UP
-	
+		%rope_detection.call_deferred("set_monitorable", false)
+		%rope_detection.call_deferred("set_monitoring", false)
+		await get_tree().create_timer(.5).timeout
+		%rope_detection.call_deferred("set_monitorable", true)
+		%rope_detection.call_deferred("set_monitoring", true)
 	move_and_slide()
 
 func enter_climbing() -> void:
@@ -677,6 +684,7 @@ func _on_rope_detection_body_exited(body: Node3D) -> void:
 			else:
 				player_hands.enable()
 				is_climbing = false
+				%rope_audio.stop()
 
 
 func _on_hurtbox_component_apply_slow(slow_amount: float) -> void:

@@ -6,6 +6,7 @@
 [ext_resource type="FontFile" uid="uid://bgwsxfa2fbvel" path="res://addons/madtalk/fonts/ShipporiMincho-Regular.ttf" id="4_xcdg0"]
 [ext_resource type="Script" uid="uid://b3u44yuykttw5" path="res://addons/madtalk/fade_shrink_effect.gd" id="4_yumqv"]
 [ext_resource type="Script" uid="uid://ckv1vnt3qim3w" path="res://Globals/prototype_tutorial.gd" id="7_xcdg0"]
+[ext_resource type="Theme" uid="uid://ctn68w4yfl5oa" path="res://Player/UI/UI_Theme.tres" id="7_xguta"]
 [ext_resource type="Script" uid="uid://07ul8a36b4e8" path="res://Globals/enemyhealth.gd" id="10_xguta"]
 [ext_resource type="PackedScene" uid="uid://78q517wrknfe" path="res://Player/UI/progress bars/player_health.tscn" id="11_h0fht"]
 [ext_resource type="Script" uid="uid://dgjqgiw3yw42e" path="res://components/health_component.gd" id="12_h0fht"]
@@ -243,8 +244,10 @@ current_tab = 0
 script = ExtResource("7_xcdg0")
 
 [node name="Welcome" type="PanelContainer" parent="Scene/TabContainer" unique_id=482539227]
+self_modulate = Color(0.19076231, 0.19076234, 0.19076231, 1)
 custom_minimum_size = Vector2(1280, 720)
 layout_mode = 2
+theme = ExtResource("7_xguta")
 metadata/_tab_index = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="Scene/TabContainer/Welcome" unique_id=307110745]
@@ -260,6 +263,7 @@ layout_mode = 2
 [node name="Label" type="RichTextLabel" parent="Scene/TabContainer/Welcome/MarginContainer/VBoxContainer" unique_id=787616865]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("4_xcdg0")
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 text = "[center]Welcome to HUSK! Thanks for playtesting![/center]

@@ -139,7 +139,7 @@ func cancel_hit_reaction(stop_simulator: bool = true) -> void:
 	_is_reacting = false
 	_hit_blend = 0.0
 	_active_bones.clear()
-	physical_bone_simulator.influence = 0.0
 	if stop_simulator:
+		physical_bone_simulator.influence = 0.0
 		physical_bone_simulator.physical_bones_stop_simulation()
 		physical_bone_simulator.active = false

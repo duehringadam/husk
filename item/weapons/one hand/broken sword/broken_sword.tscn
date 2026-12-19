@@ -173,6 +173,10 @@ anim_speed_max = 1.0
 [sub_resource type="QuadMesh" id="QuadMesh_adojh"]
 size = Vector2(0.05, 0.075)
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yfhgg"]
+radius = 0.109079
+height = 0.977598
+
 [node name="sword_viewmodel" type="Node3D" unique_id=1595762450 node_paths=PackedStringArray("damage_sound", "swing_sound", "block_sound", "equip_sound", "damage_component", "blood_drip", "bloodtimer", "weapon_mesh", "trail")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 script = ExtResource("1_3bige")
@@ -266,6 +270,22 @@ fixed_fps = 60
 transform_align = 3
 process_material = SubResource("ParticleProcessMaterial_0f3o6")
 draw_pass_1 = SubResource("QuadMesh_adojh")
+
+[node name="StaticBody3D" type="RigidBody3D" parent="." unique_id=801478551]
+transform = Transform3D(0.9999999, 1.7484555e-07, -9.947598e-14, -1.7484555e-07, 1, 1.528549e-14, 9.2370556e-14, -1.5285475e-14, 1, 0, 0, 0)
+collision_mask = 12
+freeze = true
+freeze_mode = 1
+continuous_cd = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=732191120]
+transform = Transform3D(0.9999961, 1.441217e-07, 1.360313e-07, -1.7601937e-07, 0.9999976, 7.599592e-07, -6.83648e-08, 3.427296e-07, 1.0000021, -3.839358e-08, 0.5649837, -9.130115e-08)
+shape = SubResource("CapsuleShape3D_yfhgg")
+debug_color = Color(12.204194, 0.42517358, 15.742509, 1)
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="." unique_id=979730882]
+transform = Transform3D(0.9999999, 1.7484555e-07, -9.947598e-14, -1.7484555e-07, 1, 1.528549e-14, 9.2370556e-14, -1.5285475e-14, 1, 0, 0, 0)
+remote_path = NodePath("../StaticBody3D")
 
 [connection signal="area_entered" from="BS2/DamageComponent" to="." method="_on_damage_component_area_entered"]
 [connection signal="body_entered" from="BS2/DamageComponent" to="." method="_on_damage_component_body_entered"]

@@ -23,12 +23,22 @@ func _ready() -> void:
 func _on_status_increment(status_type: Global.STATUS_TYPE, application_amount: float):
 	if !available_statuses.keys().has(status_type):
 		return
+	if statuses.has(status_type):
+		return
 	else:
 		if available_statuses[status_type] < 1:
 			available_statuses[status_type] += (application_amount/times_applied)
-			resistance_timer.wait_time = 10 * times_applied
-			resistance_timer.start()
-			decay_timer.start()
+			if is_instance_valid(resistance_timer):
+				resistance_timer.wait_time = 10 * times_applied
+				resistance_timer.start()
+			else:
+				resistance_timer = Timer.new()
+				add_child(resistance_timer)
+				
+			if is_instance_valid(decay_timer):
+				decay_timer.start()
+			else:
+				add_child(decay_timer)
 			if decay_tween:
 				decay_tween.kill()
 			statuses_increased.emit(available_statuses)
@@ -96,6 +106,7 @@ func status_decay():
 	decay_tween.set_parallel()
 	
 	for i in available_statuses:
+		if statuses.has(i): break
 		var start_value = available_statuses[i]
 		
 		decay_tween.tween_method(

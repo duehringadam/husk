@@ -2,6 +2,10 @@ extends humanoid_npc
 
 @onready var vocalizations: AudioStreamPlayer3D = $vocalizations
 @onready var collision_shape_3d: CollisionShape3D = $CollisionShape3D
+@onready var fall_damage_component: PercentageHealthDamageComponent = %fallDamageComponent
+
+var on_floor_last_frame: bool = false
+var previous_fall_velocity: float
 
 func _ready() -> void:
 	animation_tree.active = true
@@ -15,11 +19,6 @@ func _physics_process(delta: float) -> void:
 	var desired_vel: Vector3 = navigation_agent.velocity
 	velocity.x = desired_vel.x
 	velocity.z = desired_vel.z
-
-	if not is_on_floor():
-		velocity.y -= ProjectSettings.get_setting("physics/3d/default_gravity") * delta
-	else:
-		velocity.y = 0.0
 
 	move_and_slide()
 	_push_rigid_bodies()

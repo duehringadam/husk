@@ -12,9 +12,8 @@ signal damage_dealt
 @export var blood_drip: GPUParticles3D
 @export var bloodtimer: Timer
 @export var weapon_mesh: MeshInstance3D
-
 @export var trail: GPUTrail3D
-
+@export var rigid_body: RigidBody3D
 
 var can_attack: bool = true
 var secondary_active_bool: bool = false
@@ -25,14 +24,22 @@ func _ready() -> void:
 	equip_sound.play()
 	trail.length = 1
 	trail.visible = true
+	
+	if rigid_body == null:
+		for i in self.get_children():
+			if i is RigidBody3D:
+				rigid_body = i
 
 func activate(value: bool):
-	
 	if value:
+		rigid_body.collision_mask = 12
+		rigid_body.collision_layer = 1
 		trail.length = 12
 		swing_sound.pitch_scale = randf_range(0.9,1.1)
 		swing_sound.play()
 	else:
+		rigid_body.collision_mask = 0
+		rigid_body.collision_layer = 0
 		trail.length = 1
 
 func _on_bloodtimer_timeout() -> void:

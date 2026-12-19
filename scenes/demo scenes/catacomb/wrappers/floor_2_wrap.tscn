@@ -23,6 +23,9 @@
 [ext_resource type="PackedScene" uid="uid://db8pqnvo7sfb" path="res://scenes/nature/rocks/large/prefabs/SM_RP_Rock_8m_4K_002.tscn" id="24_yj6v6"]
 [ext_resource type="PackedScene" uid="uid://cmool5mq6fmue" path="res://scenes/nature/rocks/large/prefabs/SM_RP_Rock_4m_7_002.tscn" id="25_b7ab1"]
 [ext_resource type="PackedScene" uid="uid://dg2x0anaepo6k" path="res://scenes/pieces/Unbreakable_crate_pickable.tscn" id="25_ke5n3"]
+[ext_resource type="PackedScene" uid="uid://dmdbjepaachtp" path="res://scenes/gravestones/sarcophagus_openable.tscn" id="26_hp0xt"]
+[ext_resource type="PackedScene" uid="uid://dmdh2ylappq7h" path="res://scenes/pieces/sarcophagus_lid_pickable.tscn" id="27_r61xh"]
+[ext_resource type="PackedScene" uid="uid://cyqhr0n4cri3x" path="res://item/armor/chest/leather_armor/world_model/leather_armor_item_world.tscn" id="28_r61xh"]
 [ext_resource type="Script" uid="uid://boxi7d4dogpjl" path="res://scenes/VFX/fire/FireVFX/assets/BinbunVFX/fire_effects/src/script/vfx_fire_controller.gd" id="42_i3ie8"]
 [ext_resource type="PackedScene" uid="uid://d4n4ub6ist8t1" path="res://scenes/Hivemind/SM_TempleFloor.tscn" id="58_leb80"]
 
@@ -294,23 +297,11 @@ light_energy = 0.45
 light_bake_mode = 1
 omni_range = 10.0
 
-[node name="sarcophagus" parent="." unique_id=751979871 instance=ExtResource("6_wfl3g")]
-transform = Transform3D(-0.0013874287, 0.00017166282, 0.0014302351, 0.00036789902, 0.0019621204, 0.00012138464, -0.0013927284, 0.00034729525, -0.0013927286, 7.7000027, 13.099999, -16.100004)
-
 [node name="sarcophagus5" parent="." unique_id=936310178 instance=ExtResource("6_wfl3g")]
 transform = Transform3D(-0.0014142136, 0, 0.0014142136, 0, 0.0019999999, 0, -0.0014142136, 0, -0.0014142136, 5.400004, 21.4, -18.500004)
 
 [node name="sarcophagus6" parent="." unique_id=69689278 instance=ExtResource("6_wfl3g")]
 transform = Transform3D(-0.0014142136, 0, 0.0014142136, 0, 0.0019999999, 0, -0.0014142136, 0, -0.0014142136, 23.000004, 21.099998, -1.1000024)
-
-[node name="sarcophagus2" parent="." unique_id=1256709242 instance=ExtResource("6_wfl3g")]
-transform = Transform3D(-0.001166662, -0.0002293619, 0.001608195, 0.00012138462, 0.0019621209, 0.00036789908, -0.0016199275, 0.0003122101, -0.0011306454, 23.700003, 13.099999, -18.000008)
-
-[node name="sarcophagus3" parent="." unique_id=1340589735 instance=ExtResource("6_wfl3g")]
-transform = Transform3D(-0.0014088316, -0.00017431098, -0.0014088319, -0.00012325717, 0.00199239, -0.00012325718, 0.0014142132, -7.2759585e-12, -0.0014142129, 28.600004, 12.999999, -18.30001)
-
-[node name="sarcophagus4" parent="." unique_id=412353155 instance=ExtResource("6_wfl3g")]
-transform = Transform3D(-0.001414213, -7.2759585e-12, 0.001414213, -0.00012325715, 0.00199239, -0.00012325717, -0.0014088316, -0.00017431095, -0.0014088318, 28.500004, 12.999999, -9.700012)
 
 [node name="headstone_4" parent="." unique_id=118809191 instance=ExtResource("7_pi64k")]
 transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 14.600002, 13.1, -13.900002)
@@ -781,6 +772,333 @@ metadata/interaction_container = Object(Node,
 "disabled_display_name": "",
 "_enabled_context_id": 0,
 "_interactions": Array[Resource("res://addons/interaction_system/interaction.gd")]([Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/interaction_system/interaction.gd"),
+"hide_while_grabbed": true,
+"override_display_name": false,
+"display_name": "Grab",
+"control": Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/game_controls/vanilla/input_map_game_control.gd"),
+"type": 0,
+"override_action_name": false,
+"_action": &"",
+"action": &"interact",
+"negative_x": &"",
+"positive_x": &"",
+"negative_y": &"",
+"positive_y": &"",
+"metadata/_custom_type_script": "uid://bxe74cq2uqemi"
+),
+"_triggered_last_frame": false,
+"metadata/_custom_type_script": "uid://5tinbhq6p45k"
+)]),
+"metadata/_custom_type_script": "uid://ck3cei0hvspym"
+)
+
+[node name="sarcophagus_open" parent="." unique_id=637106540 instance=ExtResource("26_hp0xt")]
+transform = Transform3D(0.70441616, 0.08715574, -0.70441616, -0.12302232, 0.9924039, -0.00023451075, 0.6990449, 0.08682409, 0.7097874, 6.700001, 13, -15.000002)
+
+[node name="Pickable5" parent="." unique_id=522044919 instance=ExtResource("27_r61xh")]
+transform = Transform3D(0.736215, 0.23456967, -0.63479483, -0.25, 0.9659259, 0.06698729, 0.6288779, 0.10938163, 0.7697716, 7.700001, 13.7, -15.600002)
+metadata/interaction_container = Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/interaction_system/interaction_container.gd"),
+"default_context_id": 0,
+"display_name": "Sarcophagus",
+"override_disabled_display_name": false,
+"disabled_display_name": "",
+"_enabled_context_id": 0,
+"_interactions": Array[Resource("res://addons/interaction_system/interaction.gd")]([Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/interaction_system/interaction.gd"),
+"hide_while_grabbed": true,
+"override_display_name": false,
+"display_name": "Grab",
+"control": Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/game_controls/vanilla/input_map_game_control.gd"),
+"type": 0,
+"override_action_name": false,
+"_action": &"",
+"action": &"interact",
+"negative_x": &"",
+"positive_x": &"",
+"negative_y": &"",
+"positive_y": &"",
+"metadata/_custom_type_script": "uid://bxe74cq2uqemi"
+),
+"_triggered_last_frame": false,
+"metadata/_custom_type_script": "uid://5tinbhq6p45k"
+)]),
+"metadata/_custom_type_script": "uid://ck3cei0hvspym"
+)
+
+[node name="sarcophagus_open2" parent="." unique_id=2118806646 instance=ExtResource("26_hp0xt")]
+transform = Transform3D(0.57232654, 0.07075479, -0.8169677, -0.123022325, 0.99240386, -0.00023450944, 0.8107454, 0.10063947, 0.5766835, 22.655504, 13, -16.891382)
+
+[node name="Pickable6" parent="." unique_id=1766032339 instance=ExtResource("27_r61xh")]
+transform = Transform3D(0.61582667, 0.21201208, -0.75882035, -0.24999999, 0.9659259, 0.066987276, 0.74716616, 0.14845246, 0.64784604, 23.744501, 13.7, -17.30862)
+metadata/interaction_container = Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/interaction_system/interaction_container.gd"),
+"default_context_id": 0,
+"display_name": "Sarcophagus",
+"override_disabled_display_name": false,
+"disabled_display_name": "",
+"_enabled_context_id": 0,
+"_interactions": Array[Resource("res://addons/interaction_system/interaction.gd")]([Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/interaction_system/interaction.gd"),
+"hide_while_grabbed": true,
+"override_display_name": false,
+"display_name": "Grab",
+"control": Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/game_controls/vanilla/input_map_game_control.gd"),
+"type": 0,
+"override_action_name": false,
+"_action": &"",
+"action": &"interact",
+"negative_x": &"",
+"positive_x": &"",
+"negative_y": &"",
+"positive_y": &"",
+"metadata/_custom_type_script": "uid://bxe74cq2uqemi"
+),
+"_triggered_last_frame": false,
+"metadata/_custom_type_script": "uid://5tinbhq6p45k"
+)]),
+"metadata/_custom_type_script": "uid://ck3cei0hvspym"
+)
+
+[node name="sarcophagus_open3" parent="." unique_id=1834083411 instance=ExtResource("26_hp0xt")]
+transform = Transform3D(-0.6349909, -0.07889756, -0.76848036, 0.07856086, 0.9830187, -0.16583799, 0.7685149, -0.16567801, -0.6180096, 27.057568, 12.889776, -16.765284)
+
+[node name="Pickable7" parent="." unique_id=1398722839 instance=ExtResource("27_r61xh")]
+transform = Transform3D(-0.5623194, -0.08852134, -0.8221684, -0.037474096, 0.99596006, -0.08160293, 0.8260704, -0.015076937, -0.56336516, 27.742443, 13.810224, -16.03472)
+metadata/interaction_container = Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/interaction_system/interaction_container.gd"),
+"default_context_id": 0,
+"display_name": "Sarcophagus",
+"override_disabled_display_name": false,
+"disabled_display_name": "",
+"_enabled_context_id": 0,
+"_interactions": Array[Resource("res://addons/interaction_system/interaction.gd")]([Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/interaction_system/interaction.gd"),
+"hide_while_grabbed": true,
+"override_display_name": false,
+"display_name": "Grab",
+"control": Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/game_controls/vanilla/input_map_game_control.gd"),
+"type": 0,
+"override_action_name": false,
+"_action": &"",
+"action": &"interact",
+"negative_x": &"",
+"positive_x": &"",
+"negative_y": &"",
+"positive_y": &"",
+"metadata/_custom_type_script": "uid://bxe74cq2uqemi"
+),
+"_triggered_last_frame": false,
+"metadata/_custom_type_script": "uid://5tinbhq6p45k"
+)]),
+"metadata/_custom_type_script": "uid://ck3cei0hvspym"
+)
+
+[node name="sarcophagus_open4" parent="." unique_id=1442193865 instance=ExtResource("26_hp0xt")]
+transform = Transform3D(0.6465742, -0.17686142, -0.74206585, 0.07856087, 0.98301864, -0.16583799, 0.7587952, 0.048929237, 0.649489, 27.180809, 12.989777, -9.226195)
+
+[node name="Pickable8" parent="." unique_id=1909700428 instance=ExtResource("27_r61xh")]
+transform = Transform3D(0.7158748, -0.030219454, -0.6975745, -0.037474096, 0.99596, -0.08160293, 0.6972222, 0.08455842, 0.7118504, 28.019203, 13.910224, -9.773805)
+metadata/interaction_container = Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/interaction_system/interaction_container.gd"),
+"default_context_id": 0,
+"display_name": "Sarcophagus",
+"override_disabled_display_name": false,
+"disabled_display_name": "",
+"_enabled_context_id": 0,
+"_interactions": Array[Resource("res://addons/interaction_system/interaction.gd")]([Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/interaction_system/interaction.gd"),
+"hide_while_grabbed": true,
+"override_display_name": false,
+"display_name": "Grab",
+"control": Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/game_controls/vanilla/input_map_game_control.gd"),
+"type": 0,
+"override_action_name": false,
+"_action": &"",
+"action": &"interact",
+"negative_x": &"",
+"positive_x": &"",
+"negative_y": &"",
+"positive_y": &"",
+"metadata/_custom_type_script": "uid://bxe74cq2uqemi"
+),
+"_triggered_last_frame": false,
+"metadata/_custom_type_script": "uid://5tinbhq6p45k"
+)]),
+"metadata/_custom_type_script": "uid://ck3cei0hvspym"
+)
+
+[node name="Pickable9" parent="." unique_id=2119350781 instance=ExtResource("28_r61xh")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 5.5000005, 19.4, -12.400002)
+metadata/interaction_container = Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/interaction_system/interaction_container.gd"),
+"default_context_id": 0,
+"display_name": "Broken Sword",
+"override_disabled_display_name": false,
+"disabled_display_name": "",
+"_enabled_context_id": 0,
+"_interactions": Array[Resource("res://addons/interaction_system/interaction.gd")]([Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/interaction_system/interaction.gd"),
+"hide_while_grabbed": true,
+"override_display_name": false,
+"display_name": "Grab",
+"control": Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://addons/game_controls/vanilla/input_map_game_control.gd"),
+"type": 0,
+"override_action_name": false,
+"_action": &"",
+"action": &"interact",
+"negative_x": &"",
+"positive_x": &"",
+"negative_y": &"",
+"positive_y": &"",
+"metadata/_custom_type_script": "uid://bxe74cq2uqemi"
+),
+"_triggered_last_frame": false,
+"metadata/_custom_type_script": "uid://5tinbhq6p45k"
+), Object(Node,
 "unique_name_in_owner": false,
 "process_mode": 0,
 "process_priority": 0,

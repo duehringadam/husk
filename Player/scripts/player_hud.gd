@@ -9,18 +9,21 @@ var consumable_open: bool = false
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
+		get_viewport().set_input_as_handled()
 		inventory_menu()
-	if event.is_action_pressed("consumable"):
+	elif event.is_action_pressed("ui_cancel") and inventory_open:
+		get_viewport().set_input_as_handled()
+		inventory_menu()
+	elif event.is_action_pressed("consumable"):
 		consumable_menu()
-	if event.is_action_released("consumable"):
+	elif event.is_action_released("consumable"):
 		consumable_menu()
-		
-func inventory_menu():
+
+func inventory_menu() -> void:
 	if inventory_open:
 		inventory.close_inventory()
 	else:
 		inventory.open_inventory()
-
 	inventory_open = !inventory_open
 
 func consumable_menu():

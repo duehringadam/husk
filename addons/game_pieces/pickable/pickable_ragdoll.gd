@@ -27,6 +27,12 @@ var _is_rotating: bool = false
 var _delay_timer: Tween = null
 var holding_input = true
 
+func _ready() -> void:
+	if !self.is_in_group("throwable"):
+		self.add_to_group("throwable")
+	if !self.is_in_group("disable_collision_while_grabbed"):
+		self.add_to_group("disable_collision_while_grabbed")
+
 func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint(): return
 	if _is_grabbed:

@@ -11,6 +11,8 @@ signal pickable_grabbed(value: bool)
 @export var collision_excluding_joint: Joint3D
 @export var hands: Array[Node3D]
 
+@onready var inventory: PanelContainer = %inventory
+
 var raycast: RayCast3D
 var _collider: Node3D = null
 var _dropped_object_this_frame: bool = false

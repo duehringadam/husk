@@ -5,23 +5,18 @@ extends StaticBody3D
 @onready var overlaid_menu = $CheckpointScreen
 
 var checkpoint_id: String = ""
+var _interaction_controller: InteractionController = null
 
 func _ready() -> void:
-	var scene_file = owner.scene_file_path if owner else "global"
-	
-	var node_path = self.get_path()
-	
+	var current_scene: Node = get_tree().current_scene
+	var scene_file: String = current_scene.scene_file_path if current_scene else "global"
+	var node_path: NodePath = current_scene.get_path_to(self) if current_scene else self.get_path()
+
 	checkpoint_id = scene_file + "::" + str(node_path)
 
 func _on_rest_on_complete(controller: InteractionController) -> void:
-	overlaid_menu.visible = true
-	overlaid_menu.process_mode = Node.PROCESS_MODE_INHERIT
-	GamePiecesEventBus.emit_signal("camera_lock_requested", true)
-	SignalBus.emit_signal("player_full_restore")
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	Global.player.can_attack = false
-	Global.player.can_move = false
-	Global.player.can_jump = false
-	SaveConfig.set_config("Location", "Saved Checkpoint", checkpoint_id)
-	SaveConfig.set_config("Player_stats", "Saved Stats", Global.player.player_stats)
-	SaveConfig.set_config("Enemy_list", "Saved Enemies", "lorem ipsum")
+	if _interaction_controller != null: return
+	_interaction_controller = controller
+	get_viewport().set_input_as_handled()
+	overlaid_menu.show_menu(checkpoint_id)
+	

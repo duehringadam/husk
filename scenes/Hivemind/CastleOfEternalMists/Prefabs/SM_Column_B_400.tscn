@@ -2,8 +2,18 @@
 
 [ext_resource type="ArrayMesh" uid="uid://cp8ki8vnkiiki" path="res://scenes/Hivemind/CastleOfEternalMists/URP/Art/Meshes/Column/SM_Column_B_400.tres" id="1_v36vf"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_v36vf"]
+size = Vector3(1.3515742, 3.998715, 1.3650041)
+
 [node name="SM_Column_B_400" type="Node3D" unique_id=1828467639]
 
 [node name="SM_Column_B_400_LOD0" type="MeshInstance3D" parent="." unique_id=1382397322]
 lod_bias = 0.05
 mesh = ExtResource("1_v36vf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="SM_Column_B_400_LOD0" unique_id=948135505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.006175339, 1.9999542, -0.004652202)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SM_Column_B_400_LOD0/StaticBody3D" unique_id=73497846]
+shape = SubResource("BoxShape3D_v36vf")

@@ -17,10 +17,10 @@ func _ready() -> void:
 	GamePiecesEventBus.attack_lock_requested.connect(_on_attack_lock_requested)
 	SignalBus.emit_signal("player_stats_changed", player_stats)
 	
-	#if SaveManager.get_player_saved_position("Saved Position") != null:
-		#global_position = SaveConfig.get_config("Location", "Saved Position")
-	#else:
-		#global_position = current_area_default_spawn
+	if SaveManager.get_player_saved_position("Saved Position") != null:
+		global_position = SaveConfig.get_config("Location", "Saved Position")
+	else:
+		global_position = current_area_default_spawn
 		
 	if SaveManager.get_inventory_from_config("Saved Inventory", inventory.inventory) != null:
 		var inventory_list = SaveManager.get_inventory_from_config("Saved Inventory", inventory.inventory)
