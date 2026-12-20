@@ -1,6 +1,7 @@
 extends Control
 
 signal is_open(value: bool)
+@onready var margin_container: MarginContainer = $MarginContainer
 
 func _on_level_up_pressed() -> void:
 	pass # Replace with function body.
@@ -13,6 +14,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_exit_pressed() -> void:
 	get_viewport().set_input_as_handled()
+	var tween = get_tree().create_tween()
+	tween.set_parallel()
+	tween.tween_property(self, "modulate:a", 0,.15).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(margin_container, "offset_transform_position", Vector2(0,15), .15).set_trans(Tween.TRANS_SINE)
+	await tween.finished
 	self.hide()
 	is_open.emit(false)
 	self.process_mode = Node.PROCESS_MODE_DISABLED
@@ -24,8 +30,12 @@ func _on_exit_pressed() -> void:
 	
 
 func show_menu(checkpoint_id: String):
-	get_viewport().set_process_unhandled_input(true)
 	self.show()
+	get_viewport().set_process_unhandled_input(true)
+	var tween = get_tree().create_tween()
+	tween.set_parallel()
+	tween.tween_property(self, "modulate:a", 1,.15).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(margin_container, "offset_transform_position", Vector2.ZERO, .15).set_trans(Tween.TRANS_SINE)
 	is_open.emit(true)
 	process_mode = Node.PROCESS_MODE_INHERIT
 	GamePiecesEventBus.emit_signal("camera_lock_requested", true)
