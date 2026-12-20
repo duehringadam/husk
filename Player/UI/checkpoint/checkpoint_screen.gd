@@ -1,5 +1,6 @@
 extends Control
 
+signal is_open(value: bool)
 
 func _on_level_up_pressed() -> void:
 	pass # Replace with function body.
@@ -13,6 +14,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_exit_pressed() -> void:
 	get_viewport().set_input_as_handled()
 	self.hide()
+	is_open.emit(false)
 	self.process_mode = Node.PROCESS_MODE_DISABLED
 	GamePiecesEventBus.emit_signal("camera_lock_requested", false)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -23,7 +25,8 @@ func _on_exit_pressed() -> void:
 
 func show_menu(checkpoint_id: String):
 	get_viewport().set_process_unhandled_input(true)
-	visible = true
+	self.show()
+	is_open.emit(true)
 	process_mode = Node.PROCESS_MODE_INHERIT
 	GamePiecesEventBus.emit_signal("camera_lock_requested", true)
 	SignalBus.emit_signal("player_full_restore")

@@ -3,6 +3,7 @@ extends StaticBody3D
 
 @onready var checkpoint_respawn_point: Node3D = $checkpointRespawnPoint
 @onready var overlaid_menu = $CheckpointScreen
+@onready var rest: AudioStreamPlayer = $rest
 
 var checkpoint_id: String = ""
 var _interaction_controller: InteractionController = null
@@ -19,4 +20,8 @@ func _on_rest_on_complete(controller: InteractionController) -> void:
 	_interaction_controller = controller
 	get_viewport().set_input_as_handled()
 	overlaid_menu.show_menu(checkpoint_id)
-	
+	rest.play()
+
+
+func _on_checkpoint_screen_is_open(value: bool) -> void:
+	if !value: _interaction_controller = null

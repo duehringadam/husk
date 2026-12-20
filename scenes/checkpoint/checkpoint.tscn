@@ -8,6 +8,7 @@
 [ext_resource type="Material" uid="uid://cp8iqrhaq24j8" path="res://scenes/HDRP/Art/Materials/M_Statue_Shield.material" id="7_t5ejf"]
 [ext_resource type="PackedScene" uid="uid://y7w14u4p3mvi" path="res://Player/UI/checkpoint/checkpoint_screen.tscn" id="8_8fdy5"]
 [ext_resource type="AudioStream" uid="uid://bvhe47tt4aumm" path="res://sfx/music/wip1.wav" id="8_i5ghl"]
+[ext_resource type="AudioStream" uid="uid://bhk7ln1kd6awb" path="res://sfx/UI/Husk_Rest.wav" id="9_04aj2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i07x5"]
 resource_name = "MI_Statue_Shield"
@@ -147,4 +148,9 @@ autoplay = true
 max_distance = 10.0
 bus = &"SFX"
 
+[node name="rest" type="AudioStreamPlayer" parent="." unique_id=252572234]
+stream = ExtResource("9_04aj2")
+bus = &"SFX"
+
 [connection signal="on_complete" from="InteractionContainer/rest" to="." method="_on_rest_on_complete"]
+[connection signal="is_open" from="CheckpointScreen" to="." method="_on_checkpoint_screen_is_open"]
