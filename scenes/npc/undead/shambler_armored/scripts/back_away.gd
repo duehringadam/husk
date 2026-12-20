@@ -6,7 +6,7 @@ extends Node
 @export var source_npc: npc
 @export var animation_tree: AnimationTree
 @export var state_chart: StateChart
-
+@export var wall_detect_back: RayCast3D
 @onready var back_away_timer: Timer = %backAwayTimer
 
 var target
@@ -42,6 +42,8 @@ func _on_back_away_state_physics_processing(delta: float) -> void:
 	var retreat_pos = NavigationServer3D.map_get_closest_point(get_tree().current_scene.get_world_3d().get_navigation_map(), source_npc.global_position + (retreat_dir * back_up_speed))
 	source_npc.navigation_agent.set_target_position(retreat_pos)
 	face_target(delta)
+	if wall_detect_back.is_colliding():
+		state_chart.send_event("chase")
 	
 	if source_npc.global_position.distance_to(target.global_position) >= desired_distance:
 		state_chart.send_event("circle_around")

@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://dlsydctoxqbwy" path="res://components/damage_component.gd" id="11_4l0uk"]
 [ext_resource type="Script" uid="uid://cp0p4yckxtvmw" path="res://addons/game_pieces/collision_sound/collision_sound_player.gd" id="12_k2d38"]
 [ext_resource type="PackedScene" uid="uid://dhws2ueoubwwx" path="res://components/bounding_box_component.tscn" id="13_2pdis"]
-[ext_resource type="ArrayMesh" uid="uid://cp3sc5eonbqb0" path="res://scenes/doors/lever/ground_lever_mesh.tres" id="14_iv26o"]
+[ext_resource type="ArrayMesh" uid="uid://5vypnx7gak5n" path="res://scenes/doors/lever/ground_lever.tres" id="14_iv26o"]
 [ext_resource type="PackedScene" uid="uid://d2e2atgp576jq" path="res://scenes/VFX/GodotLootVFX/assets/BinbunVFX/loot_effects/effects/floating/loot_vfx_common.tscn" id="18_1jfwx"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_iv26o"]
@@ -202,7 +202,9 @@ metadata/_custom_type_script = "uid://cp0p4yckxtvmw"
 mesh = NodePath("../lever")
 
 [node name="lever" type="MeshInstance3D" parent="." unique_id=2051512054]
-transform = Transform3D(0.3, -2.384042e-31, -1.073677e-15, 0, 0.3, -6.6613384e-17, 1.073677e-15, 6.6613384e-17, 0.3, 0, 0, 0)
+transform = Transform3D(29.999998, -2.3840414e-29, -1.0736768e-13, -1.0736768e-13, -1.3113415e-06, -29.999998, -4.693191e-21, 29.999998, -1.3113415e-06, 0, 0, 0)
+layers = 2
+gi_mode = 2
 mesh = ExtResource("14_iv26o")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=594094445]
@@ -210,7 +212,7 @@ transform = Transform3D(0.3, -2.384042e-31, -1.073677e-15, 0, 0.3, -6.6613384e-1
 shape = SubResource("ConvexPolygonShape3D_iv26o")
 
 [node name="LootVFX_Common" parent="." unique_id=49600779 instance=ExtResource("18_1jfwx")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.20254675, 0.14111489)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.4, 0.002546735, 0.04111489)
 emission = 1.0
 light_energy = 0.1
 flare_amount = 0.1

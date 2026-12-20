@@ -20,6 +20,8 @@ func _physics_process(delta: float) -> void:
 	velocity.x = desired_vel.x
 	velocity.z = desired_vel.z
 
+	if !is_on_floor():
+		velocity.y -= ProjectSettings.get_setting("physics/3d/default_gravity")
 	move_and_slide()
 	_push_rigid_bodies()
 

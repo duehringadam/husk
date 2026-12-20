@@ -9,6 +9,8 @@ extends Node
 @export var animation_tree: AnimationTree
 @export var state_chart: StateChart
 
+@export var wall_detect_right: RayCast3D
+@export var wall_detect_left: RayCast3D
 @onready var circle_timer: Timer = %circleTimer
 
 var target: Node3D
@@ -17,6 +19,8 @@ var target_circle_time: float
 
 func _on_circle_around_state_entered() -> void:
 	target = source_npc.target
+	if source_npc.global_position.distance_to(target.global_position) <= ideal_distance:
+		state_chart.send_event("chase")
 	circle_dir = 1 if randf() > 0.5 else -1
 	target_circle_time = randf_range(minimum_circle_time, maximum_circle_time)
 	circle_timer.wait_time = maximum_circle_time
@@ -54,6 +58,12 @@ func _on_circle_around_state_physics_processing(delta: float) -> void:
 	var circle_pos = NavigationServer3D.map_get_closest_point(get_tree().current_scene.get_world_3d().get_navigation_map(), source_npc.global_position + (move_dir * circle_speed))
 	source_npc.navigation_agent.set_target_position(circle_pos)
 	face_target(delta)
+	
+	if wall_detect_right.is_colliding():
+		circle_dir = -1
+	if wall_detect_left.is_colliding():
+		circle_dir = 1
+	
 
 func face_target(delta: float):
 	var target_dir = (source_npc.target.global_position - source_npc.global_position).normalized()
@@ -69,6 +79,8 @@ func roll_attack_chance():
 			circle_timer.wait_time = randf_range(minimum_circle_time, maximum_circle_time)
 			if randf() > 0.3:
 				circle_dir *= -1
+		if source_npc.global_position.distance_to(target.global_position) <= ideal_distance:
+			state_chart.send_event("chase")
 
 
 func _on_approach_detector_rapid_approach_detected() -> void:

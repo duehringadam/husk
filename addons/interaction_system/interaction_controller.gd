@@ -21,9 +21,8 @@ func _process(_delta: float) -> void:
 	if Engine.is_editor_hint(): return
 	var active_controls: Array[String] = []
 	for interaction in _focused_interactions:
-		if is_instance_valid(interaction):
-			if interaction.process_interaction(self):
-				active_controls.append(interaction.control.control_id())
+		if interaction != null && interaction.process_interaction(self):
+			active_controls.append(interaction.control.control_id())
 	
 	for equipped_object in _equipped_objects:
 		var container: InteractionContainer = InteractionContainer.from(equipped_object)
@@ -34,7 +33,6 @@ func _process(_delta: float) -> void:
 
 func on_new_object_available(node: Node) -> void:
 	if _picked_object != null:
-		
 		_prepare_prompts_for_display(InteractionContainer.from(_picked_object), true)
 		return
 	
@@ -47,7 +45,6 @@ func on_new_object_available(node: Node) -> void:
 
 
 func _clear_prompts() -> void:
-	if _focused_interactions.is_empty(): return
 	clear_action_prompts.emit()
 	_focused_interactions = []
 	_focused_object_name = ""
@@ -81,9 +78,21 @@ func release_grabbed() -> void:
 	_clear_prompts()
 
 
+func is_grabbing() -> bool: return _picked_object != null
+
+
 func equip_object(object: Node) -> bool:
 	_equipped_objects.append(object)
 	return true
+
+func unequip_object(object: Node) -> bool:
+	_equipped_objects.erase(object)
+	return true
+
+
+func unequip_all() -> void:
+	for object: Node3D in _equipped_objects:
+		unequip_object(object)
 
 
 func drop_object(object: Node) -> bool:

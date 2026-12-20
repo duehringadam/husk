@@ -541,7 +541,8 @@ func telekinesis_hold():
 
 func telekinesis_throw():
 	telekinesis_hold_bool = false
+	animation_tree.set("parameters/offhandActivateBlendTree/Transition/transition_request", "deactivate")
 	
 func telekinesis_fail():
 	telekinesis_hold_bool = false
-	animation_tree.set("parameters/offhandActivateBlendTree/Transition/transition_request", "stun")
+	animation_tree.set("parameters/offhandActivateBlendTree/Transition/transition_request", "cant_use")

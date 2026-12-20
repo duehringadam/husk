@@ -20,7 +20,8 @@ func _on_attack_state_entered() -> void:
 	#elif attack_cooldown.time_left <= 0:
 		#attack_cooldown.wait_time = attack_cooldown_time
 		#attack_cooldown.start()
-	
+		
+	if !source_npc.right_arm: state_chart.send_event("idle")
 	if source_npc.has_shield:
 		source_npc.is_blocking = false
 	attack_counter = 1

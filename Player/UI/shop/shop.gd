@@ -29,8 +29,12 @@ var is_open: bool = false
 func _ready() -> void:
 	update_shop_list()
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory") && is_open:
+		get_viewport().set_input_as_handled()
+		close_shop()
+	if event.is_action_pressed("ui_cancel") && is_open:
+		get_viewport().set_input_as_handled()
 		close_shop()
 
 func update_shop_list():
@@ -38,6 +42,7 @@ func update_shop_list():
 		_update_inventory(items)
 
 func open_shop():
+	get_viewport().set_input_as_handled()
 	is_open = !is_open
 	visible = is_open
 	var tween = get_tree().create_tween()

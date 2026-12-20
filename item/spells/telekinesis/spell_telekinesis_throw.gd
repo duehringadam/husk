@@ -3,7 +3,6 @@ extends Node
 @export var spell: Node3D
 @export var state_chart: StateChart
 @export var spell_telekinesis: Node3D
-@onready var hold_particles: GPUParticles3D = %hold_particles
 
 
 func _on_throw_state_entered() -> void:

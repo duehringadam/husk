@@ -7,6 +7,7 @@ extends RigidBody3D
 @export var change_distance_interaction: Interaction
 @export var release_distance: float = 4.0
 @export_range(0,1.0) var hold_duration: float = 0.3
+var press_to_grab: bool = false
 
 @export var throwable_mesh: MeshInstance3D
 @export var throwable: RigidBody3D
@@ -34,6 +35,7 @@ var is_thrown: bool = false
 var telekinesis_grabbed: bool = false
 const MAX_DAMAGE_SCALE_VELOCITY: float = 30
 const MIN_DAMAGE_SCALE_VELOCITY: float = 10
+var _grab_button_released: bool = false
 
 func _ready() -> void:
 	if shattered_mesh:
@@ -107,7 +109,9 @@ func _input(event: InputEvent) -> void:
 
 
 func _while_grabbed(controller: InteractionController) -> void:
-	if _interaction_controller != null: return
+	if _interaction_controller != null: 
+		if press_to_grab and _grab_button_released and !telekinesis_grabbed: _released(controller)
+		return
 	# Again cool down to avoid player flying off
 	damage_component.collision_mask = 12
 	if _delay_timer != null and _delay_timer.is_running(): return
@@ -128,7 +132,9 @@ func _while_grabbed(controller: InteractionController) -> void:
 	_initial_position *= 0.8
 
 func telekinesis_grab(controller: InteractionController):
-	if _interaction_controller != null: return
+	if _interaction_controller != null: 
+		if press_to_grab and _grab_button_released: _released(controller)
+		return
 	# Again cool down to avoid player flying off
 	if _delay_timer != null and _delay_timer.is_running(): return
 	telekinesis_grabbed = true
@@ -152,6 +158,10 @@ func telekinesis_grab(controller: InteractionController):
 func _released(_c: InteractionController) -> void:
 	if _c != _interaction_controller: return
 	if _interaction_controller == null: return
+	if press_to_grab and not _grab_button_released: 
+		_grab_button_released = true
+		return
+	_grab_button_released = false
 	if _delay_timer != null: 
 		_delay_timer.kill()
 	if !is_thrown:
@@ -212,7 +222,8 @@ func _on_rigidbody_entered(body: Node) -> void:
 		if health_component:
 			health_component.modify_health(-(throwable.linear_velocity.length()))
 	if telekinesis_grabbed && is_thrown:
-		health_component.died.emit()
+		if health_component:
+			health_component.died.emit()
 
 func break_object():
 	if shattered_mesh:

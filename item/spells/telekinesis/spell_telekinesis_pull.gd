@@ -15,7 +15,7 @@ func _on_pulling_state_physics_processing(delta: float) -> void:
 	if is_instance_valid(spell.grabbed_object) && spell.grabbed_object is Pickable:
 		spell.grabbed_object.hold_time = 1.0
 		spell.grabbed_object.holding_input = true
-		if not Input.is_action_pressed("attack_secondary"):
+		if not Input.is_action_pressed("attack_secondary") || spell.grabbed_object == null:
 			spell.grabbed_object.hold_time = 0.0
 			spell.grabbed_object.holding_input = false
 			state_chart.send_event("fail")

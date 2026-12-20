@@ -28,5 +28,7 @@ func _on_holding_state_physics_processing(delta: float) -> void:
 			state_chart.send_event("throw")
 		if Input.is_action_just_pressed("interact"):
 			state_chart.send_event("fail")
+	else:
+		state_chart.send_event("fail")
 	if !is_instance_valid(spell_telekinesis.grabbed_object):
 		state_chart.send_event("fail")

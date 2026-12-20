@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://5tinbhq6p45k" path="res://addons/interaction_system/interaction.gd" id="5_664if"]
 [ext_resource type="Script" uid="uid://bxe74cq2uqemi" path="res://addons/game_controls/vanilla/input_map_game_control.gd" id="6_gapxg"]
 [ext_resource type="Script" uid="uid://doc0okecalxnp" path="res://addons/interaction_system/interaction_context.gd" id="7_itwry"]
-[ext_resource type="Script" uid="uid://dgjqgiw3yw42e" path="res://components/health_component.gd" id="8_ye0j0"]
 [ext_resource type="Script" uid="uid://c2i6qdosp0h2" path="res://components/hurtbox_component.gd" id="9_t001a"]
 [ext_resource type="AudioStream" uid="uid://bcriecbp33ym8" path="res://sfx/damage/hit-tree-01-266310.mp3" id="10_2gbw4"]
 [ext_resource type="Material" uid="uid://m713" path="res://scenes/3DForge/3DForge/Fantasy_Interiors/Villages_&_Towns/Materials/fi_village_catacombs.tres" id="12_fp2f5"]
@@ -20,11 +19,8 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_0q1br"]
 radius = 0.1
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_v84x8"]
-points = PackedVector3Array(0.105571784, 0.0067574037, -0.02541478, 0.039783392, 0.2351689, 0.0026187194, 0.039834265, 0.23538105, -0.0019875923, -0.14010456, -0.0035291687, 0.012554923, 0.109845616, 0.08650076, 0.09119921, -0.057904776, 0.06786114, -0.09519605, -0.07041747, 0.1694515, 0.06667114, 0.15525797, 0.10525771, -0.04821105, -0.06615404, 0.16964342, -0.07089922, 0.049302764, 0.025682483, 0.09141139, 0.0950526, 0.1560306, -0.089693286, 0.053943284, 0.025778515, -0.090682514, 0.12231107, 0.18346635, 0.044020735, -0.07082983, 0.05932022, 0.0900104, 0.039578456, 0.17436428, 0.085550815, 0.14801477, 0.04404282, 0.035491172, -0.08054305, 0.18382733, -0.011219244, -0.12022644, 0.0011007801, -0.035066582, 0.12856072, 0.19372253, -0.0066565913, 0.10127076, 0.010957511, 0.05907676, -0.020452071, 0.22550184, -0.03435561, 0.15756047, 0.10503522, 0.044950634, -0.020392492, 0.2253062, 0.03492729, 0.13420355, 0.06268317, -0.072574124, 0.06763256, 0.2072681, -0.06231725, -0.10465055, 0.1423928, -0.029982483, -0.0018612138, 0.1789124, -0.08480777, -0.094171345, 0.15138744, 0.04876789, 0.0672979, 0.20673823, 0.06257621, 0.095499046, 0.15157151, 0.09081224, 0.059211466, 0.00093338074, -0.04457612, -0.053345032, 0.07715901, 0.09596966)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_231q1"]
-resource_name = "fi_village_catacombs"
+[sub_resource type="SphereShape3D" id="SphereShape3D_kur6e"]
+radius = 0.2
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_8tpuc"]
 _surfaces = [{
@@ -50,7 +46,7 @@ _surfaces = [{
 "index_count": 870,
 "index_data": PackedByteArray("AAABAAIA1QDWANcAAwAEAAUAqgCrAKwABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgDYANkAFAASANoArQDaABIA2gATABQArQDbANoA2gDcABMA2wDcANoA3QATANwAFQDcANsAFQDdANwAFgAXABgAGQAaABsA3gDfAOAA3gDgAOEA4QDgAOIA4QDiAOMA5ADlAOYA5ADmAOcA5wDmAOgA5wDoAOkA6gDrAOwA6gDtAOsA7QDuAOsA7QDvAO4A8ADxAPIA8ADzAPEA8wD0APEA8wD1APQA9gD3APgA9gD5APcA+QD6APcA+QD7APoA/AD9AP4A/AD+AP8A/wD+AAAB/wAAAQEBAgEDAQQBAgEFAQMBBQEGAQMBBQEHAQYBCAEJAQoBCAEKAQsBCwEKAQwBCwEMAQ0BDgEPARABDgEQAREBEQEQARIBEQESARMBFAEVARYBFAEXARUBFwEYARUBFwEZARgBGgEbARwBGgEcAR0BHQEcAR4BHQEeAR8BIAEhASIBIAEiASMBIwEiASQBIwEkASUBrwAmAScBKAGvACcBsAAoAScBHACxALAAsACxACgBKAGxAK4AKAGuACkBKQGuACoBHQApASoBHgAoASkBrwAoAR4AHgArAa8AKwG1AK8AtQAsAa8AtQAgACwBLQEgALUAHwAtAbUAKwEfALUAsgArAR4AsgAfACsBsgAeALMAsgC2AB8ALgGyALMALgG2ALIALgEvAbYAMAG2AC8BLwG0ADABMAG0ALcAMQEwAbcAIQAwATEBMQEyASEAIwAyATEBJAAyASMAIwAxATMBtwAzATEBNAEkACMAJAA0ASYANAElACYAtwAnADMBMwEnACgAIgAnALcAKQAnACIAKgArACwALQAqACwANQEqAC0ALgAvADAAMQAvAC4ALwAxADIANQA2ATQANwE2ATUANQAzADcBNgA3ADgAOAA3ADkAOgA5ADcAPQA7ALgAOwA8ALgAOwA+ADwAPAA4AbgAPAC5ADgBOQE4AbkAPAC6ALkAOgFAAEEAPwBAADoBPwBCAEAAQgA/AEMARABFAEYARgBFADsBRQBHADsBSABJAEoASQBLAEoAPAFNAE4ATQA8AT0BTwA9ATwBTwA8AVAAUAA8AUwAUQA+AT8BuwA/AT4BPwG7AEABQAG7AFMAPgFBAbsAQQG8ALsAQgFBAT4BQQFDAbwAQwFBAUIBQwFCAVIAUgBCAVQAVQBEAVcARAFVAFYAWABZAEUBvQBYAEUBvQBFAVoAWgBbAL0AvgBdAL8AvgC/AFwAvwBGAVwAwABcAEYBXADAAMEAwABHAcEARgFIAcAAwABJAUcBSAFJAcAARwFJAV4ASQFKAV4ASQFIAUoBSgHDAF4ASAFLAUoBSgFLAcMAwgBLAUgBwwBLAV8AwwBfAGAAYQBiAGMAYQBjAMQAYwBkAMQAYQDEAEwBxABkAGgATAHEAGUAaABnAMQAxABmAGUAxABnAGYAxQBNAWkATQHFAGoATQFqAE4BagBsAE4BTgFsAGsAbQBuAG8AbQBwAG4AcQBPAVABUAFPAVEBcgBRAU8BcwBQAVEBdABQAXMAdQB2AHcAeAB2AHUAeQB6AHsAewB6AFIBUgF8AHsAxgB+AH8AxgCAAH4AgACBAH4AxgB9AIAAUwFUAYQAVQFUAVMBggBVAVMBggBWAVUBVwFUAVUBVAFXAccAxwBXAYMAyABXAVUByABVAVYBWAHIAFYBWAFZAcgAhQBZAVgBhQBaAVkBhQCHAFoBWwFZAVoBWwFcAVkBXQFcAVsBXgFcAV0ByQBdAVsByQBbAYYAyQCGAMoAXwHJAMoAygCNAF8BXwGMAMkAyQCMAIsAXQHJAIsAiwBgAV0BXQFgAV4BiwCJAGABYAGJAIoAigDLAGABywBeAWABywCIAF4BYQHNAGIBzgBiAc0AYgHOAGMBzABiAWMBZAFiAcwAZQGPAJAAZgGPAGUBkQBmAWUBkQCOAGYBZwGSAJMAkgBnAc8AaAHPAGcBzwBpAZIAzwCVAGkBlADPAGgBlQDPAGoBawHPAJQAagHPAGsBawGUANAAlgBqAWsBlwCWAGsBbAFtAW4BbwFuAW0BmACZAJoAmgCbAJgAmACbAJwAnQCeAJ8AoACdAJ8A0QCiAKMA0gDRAKMA0wDSAKMAoQDRANIA0wCmANIAcAGhANIApgBwAdIA1AChAHAB1ACkAKEAcQHUAHABcQFwAaYAcQFyAdQApQByAXEBqAClAHEBqABxAXMBpgBzAXEBdAFzAaYAdAGnAHMBpgCpAHQBdQGnAHQBdQF0AakA"),
 "lods": [0.03896727, PackedByteArray("AAABAAIAAwAEAAUAqgCrAKwABgAHAAgACQAKAAsADAANAA4ADwAQABEAFAASAK0ArQATABQAFQATAK0AFgAXABgAGQAaABsArgCvALAAsACxAK4AHACxALAArwCuAB4AHQAeAK4AHgCyAK8AsgAeALMAtACyALMAsgC1AK8AtQAgAK8AHwAgALUAsgAfALUAsgC2AB8AtAC2ALIAtgC0ALcAIwC2ALcAIQC2ACMAIwAkACEAJQAkACMAJAAlACYAtwAnACMAIwAnACgAIgAnALcAKQAnACIAKgArACwALQAqACwALgAvADAAMQAvAC4ALwAxADIAMwA0ADUANgA3ADgAOAA3ADkAOgA5ADcAPQA7ALgAOwA8ALgAOwA+ADwAPAC5ALgAPAC6ALkAPwBAAEEAPwBCAEAAQgA/AEMARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATwBNAEwATwBMAFAAUQC7AFMAUQC8ALsAVAC8AFEAvABUAFIAVQBWAFcAvQBYAFkAvQBZAFoAWgBbAL0AvgBdAL8AvgC/AFwAwABcAL8AXADAAMEAwQDAAF4AvwDCAMAAwADDAF4AwADCAMMAwgBfAMMAwwBfAGAAYQBiAGMAYQBjAMQAYwBkAMQAYQDEAGUAxABkAGgAxABmAGUAaABnAMQAxABnAGYAaQDFAGoAaQBqAGsAagBsAGsAbQBuAG8AbQBwAG4AcQByAHMAdABxAHMAdQB2AHcAeAB2AHUAeQB6AHsAegB8AHsAxgB+AH8AxgCAAH4AgACBAH4AxgB9AIAAggDHAIQAgwDHAIIAyACDAIIAhQDIAIIAhQCGAMgAhQCHAIYAhgCIAMgAyQCIAIYAyQCGAMoAyQDLAIgAjADJAMoAygCNAIwAyQCMAIsAiwDLAMkAiwCJAMsAywCJAIoAzADNAM4AjgCPAJAAkQCOAJAAkgCTAM8AlADPAJMAzwCVAJIA0ADPAJQAlQDPANAAlgCVANAAlwCWANAAmACZAJoAmgCbAJgAmACbAJwAnQCeAJ8AoACdAJ8A0QCiAKMA0gDRAKMA0wDSAKMAoQDRANIA0wCmANIA1AChANIA1ACkAKEApQDUANIApQDSAKYApgCnAKUAqAClAKcAqQCnAKYA"), 0.21932903, PackedByteArray("AAABAAIAAwAEAAUABgAHAAgACQAKAAsADAANAA4ADwAQABEAEgATABQAFQATABIAFgAXABgAGQAaABsAHAAdAB4AHgAfABwAHwAgABwAHgAhAB8AIgAhAB4AIwAhACIAIwAkACEAJQAkACMAJAAlACYAIgAnACMAIwAnACgAKQAnACIAKgArACwALQAqACwALgAvADAAMQAvAC4ALwAxADIAMwA0ADUANgA3ADgAOAA3ADkAOgA5ADcAOwA8AD0AOwA+ADwAPwBAAEEAPwBCAEAAQgA/AEMARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATwBNAEwATwBMAFAAUQBSAFMAVABSAFEAVQBWAFcAWABZAFoAWgBbAFgAXABdAF4AXQBfAF4AXgBfAGAAYQBiAGMAYQBjAGQAYQBkAGUAZABmAGUAZABnAGYAaABnAGQAaQBqAGsAagBsAGsAbQBuAG8AbQBwAG4AcQByAHMAdABxAHMAdQB2AHcAeAB2AHUAeQB6AHsAegB8AHsAfQB+AH8AfQCAAH4AgACBAH4AggCDAIQAhQCDAIIAhQCGAIMAhQCHAIYAhgCIAIMAiACJAIoAiwCJAIgAiwCIAIYAhgCMAIsAhgCNAIwAjgCPAJAAkQCOAJAAkgCTAJQAlACVAJIAlgCVAJQAlwCWAJQAmACZAJoAmgCbAJgAmACbAJwAnQCeAJ8AoACdAJ8AoQCiAKMApAChAKMApQCkAKMApQCjAKYApgCnAKUAqAClAKcAqQCnAKYA")],
-"material": SubResource("StandardMaterial3D_231q1"),
+"material": ExtResource("12_fp2f5"),
 "name": "fi_village_catacombs",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -60,6 +56,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_8tpuc")
 
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_v84x8"]
+points = PackedVector3Array(0.105571784, 0.0067574037, -0.02541478, 0.039783392, 0.2351689, 0.0026187194, 0.039834265, 0.23538105, -0.0019875923, -0.14010456, -0.0035291687, 0.012554923, 0.109845616, 0.08650076, 0.09119921, -0.057904776, 0.06786114, -0.09519605, -0.07041747, 0.1694515, 0.06667114, 0.15525797, 0.10525771, -0.04821105, -0.06615404, 0.16964342, -0.07089922, 0.049302764, 0.025682483, 0.09141139, 0.0950526, 0.1560306, -0.089693286, 0.053943284, 0.025778515, -0.090682514, 0.12231107, 0.18346635, 0.044020735, -0.07082983, 0.05932022, 0.0900104, 0.039578456, 0.17436428, 0.085550815, 0.14801477, 0.04404282, 0.035491172, -0.08054305, 0.18382733, -0.011219244, -0.12022644, 0.0011007801, -0.035066582, 0.12856072, 0.19372253, -0.0066565913, 0.10127076, 0.010957511, 0.05907676, -0.020452071, 0.22550184, -0.03435561, 0.15756047, 0.10503522, 0.044950634, -0.020392492, 0.2253062, 0.03492729, 0.13420355, 0.06268317, -0.072574124, 0.06763256, 0.2072681, -0.06231725, -0.10465055, 0.1423928, -0.029982483, -0.0018612138, 0.1789124, -0.08480777, -0.094171345, 0.15138744, 0.04876789, 0.0672979, 0.20673823, 0.06257621, 0.095499046, 0.15157151, 0.09081224, 0.059211466, 0.00093338074, -0.04457612, -0.053345032, 0.07715901, 0.09596966)
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_v4udn"]
 random_pitch = 1.122462
 random_volume_offset_db = 2.0
@@ -68,7 +67,7 @@ stream_0/stream = ExtResource("14_jjf0t")
 stream_1/stream = ExtResource("15_d82q7")
 stream_2/stream = ExtResource("15_k4i4e")
 
-[node name="Pickable" type="RigidBody3D" unique_id=398447372 node_paths=PackedStringArray("change_distance_interaction", "throwable", "damage_component", "health_component") groups=["disable_collision_while_grabbed", "throwable"]]
+[node name="Pickable" type="RigidBody3D" unique_id=398447372 node_paths=PackedStringArray("change_distance_interaction", "throwable_mesh", "throwable", "damage_component", "health_component") groups=["disable_collision_while_grabbed", "throwable"]]
 collision_layer = 8
 collision_mask = 14
 contact_monitor = true
@@ -76,14 +75,64 @@ max_contacts_reported = 1
 angular_damp = 5.0
 script = ExtResource("1_d82q7")
 change_distance_interaction = NodePath("InteractionContainer/WhileGrabbed/Change Distance")
+throwable_mesh = NodePath("Skull")
 throwable = NodePath(".")
 damage_component = NodePath("DamageComponent")
 break_sound = ExtResource("3_dir4h")
-health_component = NodePath("HealthComponent")
-metadata/interaction_container = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("4_rccj2"),"default_context_id":0,"display_name":"Skull","override_disabled_display_name":false,"disabled_display_name":"","_enabled_context_id":0,"_interactions":Array[ExtResource("5_664if")]([Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("5_664if"),"hide_while_grabbed":true,"override_display_name":false,"display_name":"Grab","control":Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("6_gapxg"),"type":0,"override_action_name":false,"_action":&"","action":&"interact","negative_x":&"","positive_x":&"","negative_y":&"","positive_y":&"","metadata/_custom_type_script":"uid://bxe74cq2uqemi")
-,"_triggered_last_frame":false,"metadata/_custom_type_script":"uid://5tinbhq6p45k")
-]),"metadata/_custom_type_script":"uid://ck3cei0hvspym")
-
+health_component = NodePath("")
+metadata/interaction_container = Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("4_rccj2"),
+"default_context_id": 0,
+"display_name": "Skull",
+"override_disabled_display_name": false,
+"disabled_display_name": "",
+"_enabled_context_id": 0,
+"_interactions": Array[ExtResource("5_664if")]([Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("5_664if"),
+"hide_while_grabbed": true,
+"override_display_name": false,
+"display_name": "Grab",
+"control": Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("6_gapxg"),
+"type": 0,
+"override_action_name": false,
+"_action": &"",
+"action": &"interact",
+"negative_x": &"",
+"positive_x": &"",
+"negative_y": &"",
+"positive_y": &"",
+"metadata/_custom_type_script": "uid://bxe74cq2uqemi"
+),
+"_triggered_last_frame": false,
+"metadata/_custom_type_script": "uid://5tinbhq6p45k"
+)]),
+"metadata/_custom_type_script": "uid://ck3cei0hvspym"
+)
 metadata/ground_type = "wood"
 
 [node name="InteractionContainer" type="Node" parent="." unique_id=345655269]
@@ -137,12 +186,6 @@ script = ExtResource("6_gapxg")
 action = &"secondary_action"
 metadata/_custom_type_script = "uid://bxe74cq2uqemi"
 
-[node name="HealthComponent" type="Node3D" parent="." unique_id=1423222075]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-script = ExtResource("8_ye0j0")
-max_health = 9999.0
-metadata/_custom_type_script = "uid://dgjqgiw3yw42e"
-
 [node name="hurtbox_component" type="Area3D" parent="." unique_id=2078444068 node_paths=PackedStringArray("health_component")]
 transform = Transform3D(1, 0, 0, 0, 1, 7.549791e-08, 0, -7.549791e-08, 1, 0, 0.116808474, 0)
 collision_layer = 8
@@ -164,7 +207,7 @@ status_resistances = Dictionary[int, float]({
 2: 999.0,
 3: 999.0
 })
-health_component = NodePath("../HealthComponent")
+health_component = NodePath("")
 invulnerability_duration = 0.5
 hit_sound = ExtResource("10_2gbw4")
 metadata/_custom_type_script = "uid://c2i6qdosp0h2"
@@ -174,7 +217,7 @@ transform = Transform3D(1, 0, 0, 0, 1, -7.5497915e-08, 0, 7.5497915e-08, 1, 0, 0
 shape = SubResource("SphereShape3D_0q1br")
 
 [node name="DamageComponent" type="Area3D" parent="." unique_id=1125336493 node_paths=PackedStringArray("source")]
-transform = Transform3D(0.00077611965, 0, 0, 0, 0.00077611965, -5.859516e-11, 0, 5.859516e-11, 0.00077611965, 0, 0.1634807, 0)
+transform = Transform3D(1, 0, 0, 0, 1, -7.549759e-08, 0, 7.549759e-08, 1, 0, 0.1634807, 0)
 collision_mask = 5
 monitoring = false
 monitorable = false
@@ -186,12 +229,13 @@ stance_damage_value = 1.0
 source = NodePath("..")
 metadata/_custom_type_script = "uid://dlsydctoxqbwy"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DamageComponent" unique_id=1547899025]
-shape = SubResource("ConvexPolygonShape3D_v84x8")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DamageComponent" unique_id=1047785418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06487218, 4.897692e-09)
+shape = SubResource("SphereShape3D_kur6e")
 
 [node name="Skull" type="MeshInstance3D" parent="." unique_id=483904873]
+gi_mode = 2
 mesh = SubResource("ArrayMesh_v60uu")
-surface_material_override/0 = ExtResource("12_fp2f5")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2011119868]
 shape = SubResource("ConvexPolygonShape3D_v84x8")
@@ -218,5 +262,4 @@ mesh = NodePath("../Skull")
 [connection signal="on_complete" from="InteractionContainer/WhileGrabbed/Rotate" to="." method="_stopped_rotating"]
 [connection signal="on_trigger" from="InteractionContainer/WhileGrabbed/Rotate" to="." method="_while_rotating"]
 [connection signal="on_complete" from="InteractionContainer/WhileGrabbed/Throw" to="." method="_on_throw"]
-[connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]
 [connection signal="damage_dealt" from="DamageComponent" to="." method="_on_damage_component_damage_dealt"]

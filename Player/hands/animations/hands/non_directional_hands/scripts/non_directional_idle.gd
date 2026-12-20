@@ -30,18 +30,6 @@ func _on_idle_state_exited() -> void:
 	animation_tree.set("parameters/conditions/idle", false)
 	weapon.can_attack = false
 
-func _on_idle_state_input(event: InputEvent) -> void:
-	if event.is_action_pressed("attack_secondary") && weapon.offhand_weapon && weapon.can_attack:
-			state_chart.send_event("offhand")
-	if weapon.mainhand_weapon:
-		if weapon.mainhand_weapon.item_category == ItemEquippableType.ITEM_WEAPON_CATEGORY.RANGED_WEAPON && event.is_action_pressed("attack_secondary") && !weapon.offhand_weapon && weapon.can_attack:
-			if Global.player.stamina_component.current_stamina <= 0: return
-			state_chart.send_event("aim")
-		elif event.is_action_pressed("attack_secondary") && !weapon.offhand_weapon && weapon.can_attack:
-			if Global.player.stamina_component.current_stamina <= 0: return
-			state_chart.send_event("block")
-
-
 func _on_idle_state_processing(delta: float) -> void:
 	if weapon.mainhand_weapon && weapon.can_attack && Global.player.can_attack:
 		if weapon.mainhand_weapon.item_category == ItemEquippableType.ITEM_WEAPON_CATEGORY.RANGED_WEAPON: return
@@ -55,7 +43,17 @@ func _on_idle_state_processing(delta: float) -> void:
 			state_chart.send_event("swing")
 		if current_held_duration >= hold_duration:
 			state_chart.send_event("heavy")
-				
+	if Input.is_action_pressed("attack_secondary") && weapon.offhand_weapon && weapon.can_attack:
+			state_chart.send_event("offhand")
+	if weapon.mainhand_weapon:
+		if weapon.mainhand_weapon.item_category == ItemEquippableType.ITEM_WEAPON_CATEGORY.RANGED_WEAPON && Input.is_action_pressed("attack_secondary") && !weapon.offhand_weapon && weapon.can_attack:
+			if Global.player.stamina_component.current_stamina <= 0: return
+			state_chart.send_event("aim")
+		elif Input.is_action_pressed("attack_secondary") && !weapon.offhand_weapon && weapon.can_attack && not Input.is_action_pressed("attack_primary"):
+			if Global.player.stamina_component.current_stamina <= 0: return
+			state_chart.send_event("block")
+			
+	
 func on_kick(value: bool):
 	if value:
 		state_chart.send_event("kick")
