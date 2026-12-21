@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dgsxblv2pnmjg"]
+
+[ext_resource type="Texture2D" uid="uid://c8ih8gkcbv510" path="res://scenes/VFX/textures/T_Decal_BloodSplatter45k.png" id="1_1gvxx"]
+[ext_resource type="Texture2D" uid="uid://bj1w7n4xjv6xj" path="res://scenes/VFX/textures/T_Decal_BloodSplatter45ki_N.png" id="2_rv4iw"]
+[ext_resource type="Script" uid="uid://clbfen1n4no6h" path="res://scenes/VFX/Scenes/blood_pool_decal.gd" id="3_18t22"]
+
+[sub_resource type="Gradient" id="Gradient_v73b0"]
+offsets = PackedFloat32Array(0, 0.99170125)
+colors = PackedColorArray(0.38039216, 0, 0, 1, 0.38039216, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_v4udn"]
+gradient = SubResource("Gradient_v73b0")
+
+[node name="Decal" type="Decal" unique_id=695111248]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+size = Vector3(0.75, 0.2, 0.75)
+texture_albedo = ExtResource("1_1gvxx")
+texture_normal = ExtResource("2_rv4iw")
+texture_orm = SubResource("GradientTexture1D_v4udn")
+modulate = Color(0.38039216, 0, 0, 1)
+script = ExtResource("3_18t22")

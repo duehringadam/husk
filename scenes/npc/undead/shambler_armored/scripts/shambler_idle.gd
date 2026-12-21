@@ -5,13 +5,13 @@ extends Node
 @export var state_chart: StateChart
 
 func _on_idle_state_entered() -> void:
+	source_npc.activate_mainhand_weapon(false)
 	source_npc.navigation_agent.set_velocity(Vector3.ZERO)
 	animation_tree.active = true
 	animation_tree.set("parameters/conditions/idle", true)
 	animation_tree.set("parameters/conditions/walk", false)
-	
 	state_chart.send_event("move")
-	source_npc.activate_mainhand_weapon(false)
+	
 
 
 func _on_idle_state_exited() -> void:

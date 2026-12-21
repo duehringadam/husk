@@ -53,7 +53,7 @@ radius = 0.3026278
 
 [node name="head" type="RigidBody3D" unique_id=689027593 node_paths=PackedStringArray("change_distance_interaction", "throwable_mesh", "throwable", "damage_component") groups=["disable_collision_while_grabbed", "limb_sever", "throwable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 2.910383e-09, 0, -7.712515e-10, 1, 0, 0, 0)
-collision_layer = 8
+collision_layer = 16
 collision_mask = 15
 contact_monitor = true
 max_contacts_reported = 1
@@ -63,10 +63,59 @@ change_distance_interaction = NodePath("InteractionContainer/WhileGrabbed/Change
 throwable_mesh = NodePath("head")
 throwable = NodePath(".")
 damage_component = NodePath("DamageComponent")
-metadata/interaction_container = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("2_alfkh"),"default_context_id":0,"display_name":"Severed Head","override_disabled_display_name":false,"disabled_display_name":"","_enabled_context_id":0,"_interactions":Array[ExtResource("3_cgj4q")]([Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_cgj4q"),"hide_while_grabbed":true,"override_display_name":false,"display_name":"Grab","control":Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("4_gpti3"),"type":0,"override_action_name":false,"_action":&"","action":&"interact","negative_x":&"","positive_x":&"","negative_y":&"","positive_y":&"","metadata/_custom_type_script":"uid://bxe74cq2uqemi")
-,"_triggered_last_frame":false,"metadata/_custom_type_script":"uid://5tinbhq6p45k")
-]),"metadata/_custom_type_script":"uid://ck3cei0hvspym")
-
+metadata/interaction_container = Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("2_alfkh"),
+"default_context_id": 0,
+"display_name": "Severed Head",
+"override_disabled_display_name": false,
+"disabled_display_name": "",
+"_enabled_context_id": 0,
+"_interactions": Array[ExtResource("3_cgj4q")]([Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("3_cgj4q"),
+"hide_while_grabbed": true,
+"override_display_name": false,
+"display_name": "Grab",
+"control": Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("4_gpti3"),
+"type": 0,
+"override_action_name": false,
+"_action": &"",
+"action": &"interact",
+"negative_x": &"",
+"positive_x": &"",
+"negative_y": &"",
+"positive_y": &"",
+"metadata/_custom_type_script": "uid://bxe74cq2uqemi"
+),
+"_triggered_last_frame": false,
+"metadata/_custom_type_script": "uid://5tinbhq6p45k"
+)]),
+"metadata/_custom_type_script": "uid://ck3cei0hvspym"
+)
 
 [node name="InteractionContainer" type="Node" parent="." unique_id=1274696373]
 script = ExtResource("2_alfkh")

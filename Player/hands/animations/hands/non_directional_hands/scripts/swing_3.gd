@@ -14,6 +14,8 @@ var check_buffer: bool = false
 var block_pressed: bool = false
 
 func _on_swing_3_state_entered() -> void:
+	input_buffer.stop()
+	end_timer.stop()
 	var anim_length = animation_tree.get("parameters/attackBlendTree/output/current_length")
 	end_timer.wait_time = clampf(anim_length, 1.0,3.0)
 	input_buffer.wait_time = hand.mainhand_weapon.charge_time

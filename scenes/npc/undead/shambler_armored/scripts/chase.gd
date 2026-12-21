@@ -14,6 +14,7 @@ var nav_agent: NavigationAgent3D
 var tree_root: AnimationNodeStateMachine
 
 func _on_chase_state_entered() -> void:
+	source_npc.activate_mainhand_weapon(false)
 	if source_npc.has_shield:
 		animation_tree["parameters/walkBlendTree/shieldWalkBlend/blend_position"] = Vector2(0.0,-1.0)
 	

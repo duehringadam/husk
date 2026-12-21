@@ -48,6 +48,7 @@
 [ext_resource type="AnimationNodeAnimation" uid="uid://s0y8gffdohia" path="res://Player/hands/animations/hands/non_directional_hands/animation tree resources/mainhand/ranged/mainhand_ranged_aim.tres" id="35_truim"]
 [ext_resource type="Script" uid="uid://dxoqe73rfoqbm" path="res://Player/player/stun.gd" id="39_adxgc"]
 [ext_resource type="AudioStream" uid="uid://du7ihf843sngd" path="res://sfx/damage/husk_Poise_break.wav" id="40_qu502"]
+[ext_resource type="Script" uid="uid://dtsqtfrp33jka" path="res://addons/godot_state_charts/expression_guard.gd" id="40_xh7d3"]
 [ext_resource type="Script" uid="uid://7f7s2nbr0o0m" path="res://Player/hands/animations/hands/non_directional_hands/scripts/heavy.gd" id="42_wegtq"]
 [ext_resource type="AudioStream" uid="uid://cxaiegc58ql2r" path="res://sfx/UI/Fantasy_Game_Item_Pickup_Leather_Armor.wav" id="43_qe8i1"]
 [ext_resource type="Script" uid="uid://iv2706kf1uf6" path="res://Player/scripts/aim_ranged.gd" id="47_cah3s"]
@@ -142,7 +143,7 @@ nodes/offhandIdle/position = Vector2(-180, 140)
 node_connections = [&"output", 0, &"Blend2", &"Blend2", 0, &"offhandIdle", &"Blend2", 1, &"mainhandEquip"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_uiu8h"]
-graph_offset = Vector2(-324.2536, -20.87384)
+graph_offset = Vector2(-186.21751, -95.84342)
 nodes/output/position = Vector2(600, 160)
 nodes/Transition/node = ExtResource("22_rtjjs")
 nodes/Transition/position = Vector2(60, 80)
@@ -395,6 +396,11 @@ states/twoHandNewEquip/node = SubResource("AnimationNodeBlendTree_00qp1")
 states/twoHandNewEquip/position = Vector2(-14.20105, 19.880219)
 transitions = ["startEquip", "idle", SubResource("AnimationNodeStateMachineTransition_aqvbn"), "Start", "startEquip", SubResource("AnimationNodeStateMachineTransition_qy4af"), "idle", "mainhandBlockBlendTree", SubResource("AnimationNodeStateMachineTransition_ugr0r"), "mainhandBlockBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_wo10k"), "idle", "offhandActivateBlendTree", SubResource("AnimationNodeStateMachineTransition_baoko"), "offhandActivateBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_630c4"), "attackBlendTree", "mainhandBlockBlendTree", SubResource("AnimationNodeStateMachineTransition_1vdwj"), "idle", "offhandNewEquip", SubResource("AnimationNodeStateMachineTransition_uiu8h"), "idle", "mainhandNewEquip", SubResource("AnimationNodeStateMachineTransition_srh5u"), "offhandNewEquip", "idle", SubResource("AnimationNodeStateMachineTransition_fghts"), "mainhandNewEquip", "idle", SubResource("AnimationNodeStateMachineTransition_2bxjj"), "idle", "twoHandNewEquip", SubResource("AnimationNodeStateMachineTransition_4lk0e"), "twoHandNewEquip", "idle", SubResource("AnimationNodeStateMachineTransition_adxgc"), "attackBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_cah3s"), "heavyAttackBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_wegtq"), "idle", "heavyAttackBlendTree", SubResource("AnimationNodeStateMachineTransition_ms0s2"), "heavyAttackBlendTree", "attackBlendTree", SubResource("AnimationNodeStateMachineTransition_ovbmv"), "mainhandBlockBlendTree", "heavyAttackBlendTree", SubResource("AnimationNodeStateMachineTransition_fjvcj"), "offhandActivateBlendTree", "stunBlendTree", SubResource("AnimationNodeStateMachineTransition_pj710"), "mainhandBlockBlendTree", "stunBlendTree", SubResource("AnimationNodeStateMachineTransition_truim"), "stunBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_7k3g1"), "idle", "rangedBlendTree", SubResource("AnimationNodeStateMachineTransition_nmoj1"), "rangedBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_ddh47"), "idle", "kickBlendTree", SubResource("AnimationNodeStateMachineTransition_xh7d3"), "kickBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_olqhh")]
 graph_offset = Vector2(-132.12083, -56.512257)
+
+[sub_resource type="Resource" id="Resource_v4udn"]
+script = ExtResource("40_xh7d3")
+expression = "can_deactivate"
+metadata/_custom_type_script = "uid://dtsqtfrp33jka"
 
 [node name="playerHands" type="Marker3D" unique_id=1178015951 node_paths=PackedStringArray("hands", "bone_attachment", "left_bone_attachment", "animation_tree", "anim_player", "skeleton", "state_chart")]
 script = ExtResource("1_uiu8h")
@@ -863,6 +869,7 @@ far = 1000.0
 libraries/ = ExtResource("8_uiu8h")
 
 [node name="AnimationTree" type="AnimationTree" parent="ghoul_arms2(1)" unique_id=1330822349]
+active = false
 tree_root = SubResource("AnimationNodeStateMachine_ofbms")
 anim_player = NodePath("../AnimationPlayer")
 parameters/conditions/aim = false
@@ -903,6 +910,10 @@ parameters/stunBlendTree/Blend2/blend_amount = 1.0
 [node name="StateChart" type="Node" parent="ghoul_arms2(1)" unique_id=778767563]
 script = ExtResource("21_xh7d3")
 track_in_editor = true
+initial_expression_properties = {
+"can_deactivate": true,
+"deactivate_delay": 0.0
+}
 metadata/_custom_type_script = "uid://bb3ghyy64k2bd"
 
 [node name="CompoundState" type="Node" parent="ghoul_arms2(1)/StateChart" unique_id=1470744194]
@@ -913,7 +924,8 @@ initial_state = NodePath("idle")
 script = ExtResource("24_1db53")
 to = NodePath("../idle")
 event = &"idle"
-delay_in_seconds = "0.0"
+guard = SubResource("Resource_v4udn")
+delay_in_seconds = "deactivate_delay"
 
 [node name="toSwing" type="Node" parent="ghoul_arms2(1)/StateChart/CompoundState" unique_id=435251461]
 script = ExtResource("24_1db53")

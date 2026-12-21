@@ -12,6 +12,7 @@ signal pickable_grabbed(value: bool)
 @export var hands: Array[Node3D]
 
 @onready var inventory: PanelContainer = %inventory
+@onready var player_hands: Marker3D = %playerHands
 
 var raycast: RayCast3D
 var _collider: Node3D = null
@@ -29,6 +30,7 @@ func _physics_process(_delta: float) -> void:
 		collider_changed()
 	if _collider == null and not _focused_interactions.is_empty() and _picked_object == null:
 		_clear_prompts()
+		player_hands.enable()
 	# guarantees attempting a refresh each frame while an object is grabbed
 	# refresh however will only succeed on the frame grabbed object is released.
 	if _picked_object != null: 

@@ -7,6 +7,8 @@ extends Node3D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 var blood_decal = preload("res://scenes/VFX/Scenes/Blood_Pool_Decal.tscn")
+var blood_decal_2 = preload("res://scenes/VFX/Scenes/Blood_Pool_Decal_2.tscn")
+var blood_decal_3 = preload("res://scenes/VFX/Scenes/Blood_Pool_Decal_3.tscn")
 var space_state
 
 func _ready() -> void:
@@ -25,19 +27,31 @@ func take_damage() -> void:
 
 	var hit_point = surface_data["point"]
 	var hit_normal = surface_data["normal"]
-
-	var decal = blood_decal.instantiate() as Decal
+	
+	var decal
+	
+	var rand_decal_idx = randi_range(1,3)
+	match rand_decal_idx:
+		1:
+			decal = blood_decal.instantiate() as Decal
+		2:
+			decal = blood_decal_2.instantiate() as Decal
+		3:
+			decal = blood_decal_3.instantiate() as Decal
+		
 	get_tree().current_scene.add_child(decal)
 
 	decal.global_position = hit_point
-	
+
 	var up := Vector3.UP
 	if abs(hit_normal.dot(Vector3.UP)) > 0.999:
-		up = Vector3.RIGHT # or Vector3.FORWARD
+		up = Vector3.RIGHT
 		
 	decal.global_transform.basis = Basis.looking_at(hit_normal, up)
-	
 	decal.rotate_object_local(Vector3.RIGHT, deg_to_rad(-90))
+	
+	# Spin the decal randomly on the surface plane (around its local Y projection axis)
+	decal.rotate_object_local(Vector3.UP, randf_range(0.0, TAU))
 
 
 func _on_hurtbox_component_damage_taken(actual: float, source: DamageComponent, hit_dir: Vector3) -> void:

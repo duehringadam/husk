@@ -3,8 +3,8 @@ extends Pickable
 
 @export var item_to_loot: item
 @onready var collision_shape_3d: CollisionShape3D = $CollisionShape3D
-var target_basis
 
+var target_basis
 var uid_string:String
 var is_dropped: bool = false
 

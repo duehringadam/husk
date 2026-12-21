@@ -33,16 +33,17 @@ func _on_idle_state_exited() -> void:
 func _on_idle_state_processing(delta: float) -> void:
 	if Global.player.stamina_component.current_stamina <= 0: return
 	
-	if Input.is_action_pressed("attack_secondary") && weapon.mainhand_weapon != null:
-		
-		if weapon.mainhand_weapon.item_category == ItemEquippableType.ITEM_WEAPON_CATEGORY.RANGED_WEAPON:
-			state_chart.send_event("aim")
-		elif !weapon.offhand_weapon && weapon.can_attack && not Input.is_action_pressed("attack_primary"):
+	if Input.is_action_pressed("attack_secondary") && weapon.mainhand_weapon != null && weapon.mainhand_weapon.item_category != ItemEquippableType.ITEM_WEAPON_CATEGORY.RANGED_WEAPON:
+		if !weapon.offhand_weapon && weapon.can_attack && not Input.is_action_pressed("attack_primary"):
 			state_chart.send_event("block")
 	
 	if weapon.mainhand_weapon && weapon.can_attack && Global.player.can_attack:
+		if Input.is_action_just_pressed("attack_primary"):
+			if weapon.mainhand_weapon.item_category == ItemEquippableType.ITEM_WEAPON_CATEGORY.RANGED_WEAPON:
+				state_chart.send_event("aim")
+	
+	if weapon.mainhand_weapon && weapon.can_attack && Global.player.can_attack:
 		if weapon.mainhand_weapon.item_category == ItemEquippableType.ITEM_WEAPON_CATEGORY.RANGED_WEAPON: return
-		if Global.player.stamina_component.current_stamina <= 0: return
 		if Input.is_action_pressed("attack_primary"):
 			current_held_duration += delta
 			SignalBus.emit_signal("primary_active", true)
@@ -53,11 +54,10 @@ func _on_idle_state_processing(delta: float) -> void:
 		if current_held_duration >= hold_duration:
 			state_chart.send_event("heavy")
 	
-	if Input.is_action_pressed("attack_secondary") && weapon.offhand_weapon && weapon.can_attack:
+	if Input.is_action_just_pressed("attack_secondary") && weapon.offhand_weapon && weapon.can_attack:
+			weapon.can_attack = false
 			state_chart.send_event("offhand")
-	
-	
-			
+
 	
 func on_kick(value: bool):
 	if value:

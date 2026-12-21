@@ -77,6 +77,7 @@ bones/0/enabled = true
 bones/0/position = Vector3(0.1066904, 0.97978455, 0.0069834986)
 bones/0/rotation = Quaternion(-0.00014269866, -0.017332975, 0.999591, -0.02274777)
 bones/0/scale = Vector3(1, 0.99999994, 0.99999994)
+bones/0/skin_scale = Vector3(1, 1, 1)
 bones/1/name = "mixamorig_LeftLeg"
 bones/1/parent = 0
 bones/1/rest = Transform3D(0.9999898, -0.0044516507, -0.00074679434, 0.004472778, 0.9995036, 0.031190814, 0.00060757285, -0.031193841, 0.9995132, -9.076757e-09, 0.36604428, -7.1304385e-10)
@@ -84,6 +85,7 @@ bones/1/enabled = true
 bones/1/position = Vector3(-9.076757e-09, 0.36604428, -7.1304385e-10)
 bones/1/rotation = Quaternion(-0.0155981, -0.00033863384, 0.0022313842, 0.9998758)
 bones/1/scale = Vector3(1, 1.0000001, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
 bones/2/name = "mixamorig_LeftFoot"
 bones/2/parent = 1
 bones/2/rest = Transform3D(0.99037427, -0.13840787, 0.0014288576, 0.024803665, 0.16730729, -0.9855927, 0.1361747, 0.9761413, 0.16912985, 1.0442818e-08, 0.5438515, -4.9185473e-09)
@@ -91,6 +93,7 @@ bones/2/enabled = true
 bones/2/position = Vector3(1.0442818e-08, 0.5438515, -4.9185473e-09)
 bones/2/rotation = Quaternion(0.6430275, -0.0441677, 0.053498328, 0.7626945)
 bones/2/scale = Vector3(0.99999994, 1.0000001, 0.99999994)
+bones/2/skin_scale = Vector3(1, 1, 1)
 script = ExtResource("1_ye57n")
 
 [node name="leftleg" type="MeshInstance3D" parent="Skeleton3D" unique_id=58011381]
@@ -103,8 +106,8 @@ surface_material_override/0 = ExtResource("2_ea4l8")
 
 [node name="Physical Bone mixamorig_RightArm" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" unique_id=236607783 node_paths=PackedStringArray("throwable_mesh", "throwable", "damage_component") groups=["disable_collision_while_grabbed", "limb_sever", "throwable"]]
 transform = Transform3D(-0.99896514, 0.00050331745, -0.045481365, -0.045471475, -0.034660853, 0.99836415, -0.0010739289, 0.999399, 0.03464787, 0.11292913, 0.8427303, 0.0022185394)
-collision_layer = 8
-collision_mask = 7
+collision_layer = 16
+collision_mask = 15
 joint_type = 5
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.906102e-06, 8.537261e-06, 0.13727891)
 body_offset = Transform3D(1.0000002, 9.324867e-08, -5.1636016e-07, -5.119946e-07, 2.592802e-06, -1.0000002, -9.289943e-08, 1.0000001, 2.592802e-06, 4.976988e-06, 0.13727894, -8.893199e-06)
@@ -176,10 +179,59 @@ script = ExtResource("1_5u1mo")
 throwable_mesh = NodePath("../../leftleg")
 throwable = NodePath(".")
 damage_component = NodePath("DamageComponent")
-metadata/interaction_container = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_ye57n"),"default_context_id":0,"display_name":"Severed Leg","override_disabled_display_name":false,"disabled_display_name":"","_enabled_context_id":0,"_interactions":Array[ExtResource("4_ea4l8")]([Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("4_ea4l8"),"hide_while_grabbed":true,"override_display_name":false,"display_name":"Grab","control":Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("5_swk2r"),"type":0,"override_action_name":false,"_action":&"","action":&"interact","negative_x":&"","positive_x":&"","negative_y":&"","positive_y":&"","metadata/_custom_type_script":"uid://bxe74cq2uqemi")
-,"_triggered_last_frame":false,"metadata/_custom_type_script":"uid://5tinbhq6p45k")
-]),"metadata/_custom_type_script":"uid://ck3cei0hvspym")
-
+metadata/interaction_container = Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("3_ye57n"),
+"default_context_id": 0,
+"display_name": "Severed Leg",
+"override_disabled_display_name": false,
+"disabled_display_name": "",
+"_enabled_context_id": 0,
+"_interactions": Array[ExtResource("4_ea4l8")]([Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("4_ea4l8"),
+"hide_while_grabbed": true,
+"override_display_name": false,
+"display_name": "Grab",
+"control": Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("5_swk2r"),
+"type": 0,
+"override_action_name": false,
+"_action": &"",
+"action": &"interact",
+"negative_x": &"",
+"positive_x": &"",
+"negative_y": &"",
+"positive_y": &"",
+"metadata/_custom_type_script": "uid://bxe74cq2uqemi"
+),
+"_triggered_last_frame": false,
+"metadata/_custom_type_script": "uid://5tinbhq6p45k"
+)]),
+"metadata/_custom_type_script": "uid://ck3cei0hvspym"
+)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig_RightArm" unique_id=1629139153]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
@@ -273,8 +325,8 @@ shape = SubResource("CapsuleShape3D_cyugt")
 
 [node name="Physical Bone mixamorig_RightForeArm" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" unique_id=1525777808 node_paths=PackedStringArray("throwable_mesh", "throwable", "damage_component")]
 transform = Transform3D(-0.9987513, 0.002668929, -0.049889036, -0.049956523, -0.065748096, 0.996585, -0.0006202944, 0.9978327, 0.06579932, 0.13312687, 0.41891694, -0.018601822)
-collision_layer = 8
-collision_mask = 7
+collision_layer = 16
+collision_mask = 15
 joint_type = 5
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2465184e-06, 8.9357576e-07, 0.19609213)
 body_offset = Transform3D(1.0000002, -1.1983793e-06, -1.6024824e-06, -1.6092308e-06, 9.313226e-07, -1.0000001, 1.1979137e-06, 1.0000002, 9.23872e-07, -4.9322844e-06, 0.19609216, -1.0747463e-06)
@@ -346,10 +398,59 @@ script = ExtResource("1_5u1mo")
 throwable_mesh = NodePath("../../leftleg")
 throwable = NodePath(".")
 damage_component = NodePath("../Physical Bone mixamorig_RightArm/DamageComponent")
-metadata/interaction_container = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_ye57n"),"default_context_id":0,"display_name":"Severed Leg","override_disabled_display_name":false,"disabled_display_name":"","_enabled_context_id":0,"_interactions":Array[ExtResource("4_ea4l8")]([Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("4_ea4l8"),"hide_while_grabbed":true,"override_display_name":false,"display_name":"Grab","control":Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("5_swk2r"),"type":0,"override_action_name":false,"_action":&"","action":&"interact","negative_x":&"","positive_x":&"","negative_y":&"","positive_y":&"","metadata/_custom_type_script":"uid://bxe74cq2uqemi")
-,"_triggered_last_frame":false,"metadata/_custom_type_script":"uid://5tinbhq6p45k")
-]),"metadata/_custom_type_script":"uid://ck3cei0hvspym")
-
+metadata/interaction_container = Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("3_ye57n"),
+"default_context_id": 0,
+"display_name": "Severed Leg",
+"override_disabled_display_name": false,
+"disabled_display_name": "",
+"_enabled_context_id": 0,
+"_interactions": Array[ExtResource("4_ea4l8")]([Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("4_ea4l8"),
+"hide_while_grabbed": true,
+"override_display_name": false,
+"display_name": "Grab",
+"control": Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("5_swk2r"),
+"type": 0,
+"override_action_name": false,
+"_action": &"",
+"action": &"interact",
+"negative_x": &"",
+"positive_x": &"",
+"negative_y": &"",
+"positive_y": &"",
+"metadata/_custom_type_script": "uid://bxe74cq2uqemi"
+),
+"_triggered_last_frame": false,
+"metadata/_custom_type_script": "uid://5tinbhq6p45k"
+)]),
+"metadata/_custom_type_script": "uid://ck3cei0hvspym"
+)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig_RightForeArm" unique_id=671435550]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
@@ -409,12 +510,12 @@ metadata/_custom_type_script = "uid://bxe74cq2uqemi"
 [node name="PickupSound" type="AudioStreamPlayer" parent="Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig_RightForeArm" unique_id=1793076911]
 
 [node name="Physical Bone mixamorig_RightHand" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" unique_id=2099460659 node_paths=PackedStringArray("throwable_mesh", "throwable", "damage_component")]
-transform = Transform3D(0.64073515, 0.66649526, 0.38110715, 0.7637503, -0.6039947, -0.22776294, 0.07838377, 0.4370064, -0.89603657, 0.13891593, 0.079282105, -0.014297955)
-collision_layer = 8
-collision_mask = 7
+transform = Transform3D(0.64073515, 0.66649526, 0.38110706, 0.7637503, -0.60399467, -0.22776291, 0.07838377, 0.43700632, -0.8960365, 0.13891593, 0.079282105, -0.014297955)
+collision_layer = 16
+collision_mask = 15
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4803914e-05, 1.2054108e-05, 0.030342653)
-body_offset = Transform3D(-0.6857803, -0.549569, -0.4771581, 5.066395e-07, 0.6556087, -0.75510085, 0.72780895, -0.5178334, -0.44960326, 0.014467858, 0.02290386, 0.013666451)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4804845e-05, 1.2053642e-05, 0.030342648)
+body_offset = Transform3D(-0.6857803, -0.549569, -0.4771582, 5.066395e-07, 0.6556088, -0.7551009, 0.72780895, -0.5178335, -0.4496033, 0.014467858, 0.02290386, 0.013666451)
 bone_name = "mixamorig_LeftFoot"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -483,10 +584,59 @@ script = ExtResource("1_5u1mo")
 throwable_mesh = NodePath("../../leftleg")
 throwable = NodePath(".")
 damage_component = NodePath("../Physical Bone mixamorig_RightArm/DamageComponent")
-metadata/interaction_container = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_ye57n"),"default_context_id":0,"display_name":"Severed Leg","override_disabled_display_name":false,"disabled_display_name":"","_enabled_context_id":0,"_interactions":Array[ExtResource("4_ea4l8")]([Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("4_ea4l8"),"hide_while_grabbed":true,"override_display_name":false,"display_name":"Grab","control":Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("5_swk2r"),"type":0,"override_action_name":false,"_action":&"","action":&"interact","negative_x":&"","positive_x":&"","negative_y":&"","positive_y":&"","metadata/_custom_type_script":"uid://bxe74cq2uqemi")
-,"_triggered_last_frame":false,"metadata/_custom_type_script":"uid://5tinbhq6p45k")
-]),"metadata/_custom_type_script":"uid://ck3cei0hvspym")
-
+metadata/interaction_container = Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("3_ye57n"),
+"default_context_id": 0,
+"display_name": "Severed Leg",
+"override_disabled_display_name": false,
+"disabled_display_name": "",
+"_enabled_context_id": 0,
+"_interactions": Array[ExtResource("4_ea4l8")]([Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("4_ea4l8"),
+"hide_while_grabbed": true,
+"override_display_name": false,
+"display_name": "Grab",
+"control": Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": ExtResource("5_swk2r"),
+"type": 0,
+"override_action_name": false,
+"_action": &"",
+"action": &"interact",
+"negative_x": &"",
+"positive_x": &"",
+"negative_y": &"",
+"positive_y": &"",
+"metadata/_custom_type_script": "uid://bxe74cq2uqemi"
+),
+"_triggered_last_frame": false,
+"metadata/_custom_type_script": "uid://5tinbhq6p45k"
+)]),
+"metadata/_custom_type_script": "uid://ck3cei0hvspym"
+)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig_RightHand" unique_id=1372795525]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)

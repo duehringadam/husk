@@ -15,7 +15,7 @@ func _on_aim_ranged_state_exited() -> void:
 
 
 func _on_aim_ranged_state_input(event: InputEvent) -> void:
-	if event.is_action_released("attack_secondary"):
+	if event.is_action_pressed("attack_secondary"):
 		var anim_length = animation_tree.get("parameters/rangedBlendTree/output/current_length")
 		var anim_current_pos = animation_tree.get("parameters/rangedBlendTree/output/current_position")
 		
@@ -25,7 +25,7 @@ func _on_aim_ranged_state_input(event: InputEvent) -> void:
 		bone_attach.get_child(0).deactivate()
 		state_chart.send_event("idle")
 	
-	if event.is_action_pressed("attack_primary"):
+	if event.is_action_released("attack_primary"):
 		var anim_length = animation_tree.get("parameters/rangedBlendTree/output/current_length")
 		var anim_current_pos = animation_tree.get("parameters/rangedBlendTree/output/current_position")
 		

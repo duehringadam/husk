@@ -8,6 +8,7 @@ var on_floor_last_frame: bool = false
 var previous_fall_velocity: float
 
 func _ready() -> void:
+	_update_is_infested(is_infested)
 	animation_tree.active = true
 	if health_override > 0:
 		health_component.modify_max_health(health_override)
@@ -54,7 +55,9 @@ func head_lost(value: bool)-> void:
 func fall():
 	state_chart.send_event("knocked_down")
 	physical_bone_simulator.physical_bones_start_simulation()
-	SPEED = 0
+	for i in physical_bone_simulator.get_children():
+		if i is PhysicalBone3D:
+			i.collision_mask = 11
 	
 func _on_stance_component_stance_changed(amount: float, new_value: float, source: DamageComponent) -> void:
 	if stance_component:

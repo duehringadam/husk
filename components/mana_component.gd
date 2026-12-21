@@ -19,6 +19,10 @@ func _ready() -> void:
 	SignalBus.connect("player_stats_changed", func(_stats: Dictionary):set_max_mana(base_mana))
 	SignalBus.connect("player_full_restore", func():set_current_mana(max_mana))
 
+func _process(delta: float) -> void:
+	if current_mana < max_mana:
+		modify_mana(1 * delta)
+
 func modify_mana(amount: float):
 	current_mana = clampf(current_mana + amount, 0, max_mana)
 	emit_signal("mana_changed", amount, current_mana)

@@ -12,32 +12,50 @@ var _active_bones: Array[StringName] = []
 var _physical_bone_map: Dictionary = {}
 var _is_reacting: bool = false
 var _hit_blend: float = 0.0
-const ANCHOR_BONES: Array[StringName] = [&"pelivs", &"root", &"spine_01", &"spine_02"]
+const ANCHOR_BONES: Array[StringName] = [&"pelvis", &"root", &"spine_01", &"spine_02"]
 
 func _ready() -> void:
 	for i in physical_bone_simulator.get_children():
 		if i is PhysicalBone3D:
 			_physical_bone_map[i.bone_name] = i
+			i.tree_exiting.connect(_on_limb_severed.bind(i.bone_name))
 	if !knocked_back_state.is_connected("state_entered", cancel_hit_reaction):
 		knocked_back_state.connect("state_entered", cancel_hit_reaction)
 	#if !knocked_down_state.is_connected("state_entered", cancel_hit_reaction):
 		#knocked_down_state.connect("state_entered", cancel_hit_reaction)
+
+func _on_limb_severed(bone_name: StringName):
+	_physical_bone_map.erase(bone_name)
+	_active_bones.erase(bone_name)
 
 func _physics_process(delta: float) -> void:
 	if not _is_reacting:
 		return
 
 	_apply_pose_matching_forces(delta)
-
-	_hit_blend = move_toward(_hit_blend, 0.0, 3 * delta)
+	
+	for bone_name: StringName in _active_bones:
+		var bone = _physical_bone_map.get(bone_name)
+		if is_instance_valid(bone):
+			bone.linear_velocity = bone.linear_velocity.limit_length(6)
+			bone.angular_velocity = bone.angular_velocity.limit_length(6)
+			
+	_hit_blend = move_toward(_hit_blend, 0.0, 3.0 * delta)
 	physical_bone_simulator.influence = _hit_blend
 
 	if _hit_blend <= 0.001:
+		_hit_blend = 0
+		for bone_name: StringName in _active_bones:
+			var bone = _physical_bone_map.get(bone_name)
+			if is_instance_valid(bone):
+				bone.linear_velocity = Vector3.ZERO
+				bone.angular_velocity = Vector3.ZERO
 		_is_reacting = false
 		_active_bones.clear()
 		physical_bone_simulator.physical_bones_stop_simulation()
 		physical_bone_simulator.active = true
 		physical_bone_simulator.influence = 1.0
+		
 
 func hit_react(bone_name: StringName,hit_dir: Vector3, hit_position: Vector3 = Vector3.ZERO) -> void:
 	if health_component.current_health <= 0:
@@ -50,7 +68,6 @@ func hit_react(bone_name: StringName,hit_dir: Vector3, hit_position: Vector3 = V
 	
 	var hit_group: Dictionary = _get_bone_and_neighbors(bone_name)
 
-	
 	if not _is_reacting:
 		_active_bones.assign(hit_group.keys())
 		physical_bone_simulator.active = true
@@ -71,8 +88,9 @@ func hit_react(bone_name: StringName,hit_dir: Vector3, hit_position: Vector3 = V
 	for b_name: StringName in hit_group.keys():
 		var depth: int = hit_group[b_name]
 		var bone: PhysicalBone3D = _physical_bone_map[b_name]
-		var offset: Vector3 = hit_position if depth == 0 else Vector3.ZERO
-		bone.apply_impulse(-(hit_dir * 8) * scale, offset)
+		var falloff: float = pow(neighbor_impulse_falloff, depth)
+		var offset: Vector3 = (hit_position - bone.global_position) if (depth == 0 and hit_position != Vector3.ZERO) else Vector3.ZERO
+		bone.apply_impulse(-hit_dir.normalized() * 8 * falloff, offset)
 
 func _get_bone_and_neighbors(target_name: StringName, max_depth: int = 2) -> Dictionary:
 	var result: Dictionary = {} # StringName -> int (depth)

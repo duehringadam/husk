@@ -26,6 +26,7 @@ signal set_stack_size(value: int)
 @export var constant_mana_drain: bool = false
 @export var constant_mana_drain_cost: int = 0
 @export_range(0.0,1.25) var charge_time: float = 1.0
+@export var is_channeled: bool = false
 
 @export_category("Item Scenes")
 @export var item_scene: PackedScene

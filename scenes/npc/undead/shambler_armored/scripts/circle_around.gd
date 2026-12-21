@@ -18,6 +18,7 @@ var circle_dir: int = 1
 var target_circle_time: float
 
 func _on_circle_around_state_entered() -> void:
+	source_npc.activate_mainhand_weapon(false)
 	target = source_npc.target
 	if source_npc.global_position.distance_to(target.global_position) <= ideal_distance:
 		state_chart.send_event("chase")

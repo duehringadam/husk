@@ -14,6 +14,7 @@ func _ready() -> void:
 	animation_tree["parameters/playback"].connect("state_finished", _anim_finished)
 
 func _on_attack_state_entered() -> void:
+	source_npc.activate_mainhand_weapon(false)
 	#print("ENTER:" + str(attack_cooldown.time_left))
 	#if attack_cooldown.time_left > 0:
 		#state_chart.send_event("back_away")

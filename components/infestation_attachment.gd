@@ -6,6 +6,7 @@ signal spawn_enemy
 @export var linear_force: float = 8.0
 @export var target_bone: PhysicalBone3D
 @export var health_component: HealthComponent
+@export var status_effect_comp: status_effect_component
 @export var blood_decal:PackedScene
 @export var enemy_scene: PackedScene
 
@@ -22,6 +23,9 @@ func _ready() -> void:
 	if health_component:
 		if !health_component.is_connected("died", start_infestation):
 			health_component.connect("died", start_infestation)
+	if status_effect_comp:
+		if !status_effect_comp.is_connected("status_activated", burn_start_infestation):
+			status_effect_comp.connect("status_activated", burn_start_infestation)
 
 	if enemy_scene:
 		var enemy_scene_add = enemy_scene.instantiate()
@@ -37,6 +41,11 @@ func _ready() -> void:
 	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
 	noise.frequency = 0.8 
 
+func burn_start_infestation(effects: Array[status_effect]):
+	for i in effects:
+		if i.effect_type == Global.STATUS_TYPE.BURNING:
+			start_infestation()
+
 func start_infestation():
 	if !has_activated:
 		has_activated = true
@@ -49,6 +58,7 @@ func _spawn_enemy():
 	enemy.state_chart.send_event("idle")
 	enemy.animation_tree.active = true
 	enemy.visible = true
+	health_component.modify_health(-99999999)
 	
 func trigger_twitch() -> void:
 	if not target_bone:
@@ -65,7 +75,7 @@ func trigger_twitch() -> void:
 	var lz = noise.get_noise_2d(seed_time, 0.0)
 	
 	var raw_vector = Vector3(lx, ly, lz).normalized()
-	var linear_impulse = raw_vector * linear_force / target_bone.mass
+	var linear_impulse = (raw_vector * linear_force) / target_bone.mass
 	
 	target_bone.apply_central_impulse(linear_impulse * times_activated)
 	times_activated += 1

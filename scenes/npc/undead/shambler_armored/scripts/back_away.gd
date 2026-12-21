@@ -12,6 +12,7 @@ extends Node
 var target
 
 func _on_back_away_state_entered() -> void:
+	source_npc.activate_mainhand_weapon(false)
 	if source_npc.has_shield && health_component.current_health <= (health_component.max_health/1.5):
 		animation_tree["parameters/walkBlendTree/shieldWalkBlend/blend_position"] = Vector2(0.0,-1.0)
 		source_npc.is_blocking = true

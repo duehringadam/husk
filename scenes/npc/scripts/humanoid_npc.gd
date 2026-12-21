@@ -13,7 +13,7 @@ extends npc
 @export var current_animation_state_machine: AnimationNodeStateMachine
 
 @export_category("Infestation")
-@export var is_infested: bool = false: set = _update_is_infested
+@export var is_infested: bool = false
 @export var infestation_bone_attach: PackedScene
 @export var bone_to_affect: PhysicalBone3D
 @export var skeleton: Skeleton3D
@@ -104,13 +104,15 @@ func _update_secondary_weapon(weapon: npc_weapon):
 func _update_is_infested(value: bool):
 	is_infested = value
 	if value:
-		var infestation_attachment: BoneAttachment3D = infestation_bone_attach.instantiate()
-		skeleton.add_child(infestation_attachment)
+		var infestation_attachment = infestation_bone_attach.instantiate()
 		infestation_attachment.bone_idx = bone_to_affect.get_bone_id()
 		infestation_attachment.bone_name = bone_to_affect["bone_name"]
 		infestation_attachment.global_position = bone_to_affect.global_position
 		infestation_attachment.health_component = health_component
 		infestation_attachment.target_bone = bone_to_affect
+		infestation_attachment.status_effect_comp = hurtbox.status_component
+		skeleton.add_child(infestation_attachment)
+		
 
 func _update_secondary_weapon_active(value: bool):
 	secondary_weapon_active = value
