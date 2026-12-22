@@ -29,3 +29,9 @@ func deactivate():
 		damage_component.monitorable  = false
 		damage_component.monitoring = false
 		particles.emitting = true
+
+func no_mana():
+	firesfx.stop()
+	vfx_fire.visible = false
+	particles.emitting = false
+	is_active = false

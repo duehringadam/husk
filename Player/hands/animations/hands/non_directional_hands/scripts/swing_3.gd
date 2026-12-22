@@ -6,48 +6,87 @@ extends Node
 @export var animation_player: AnimationPlayer
 @export var hand: Node3D
 
+@export var attack_3_animation_resource: Resource
+
 @onready var input_buffer: Timer = $"../inputBuffer"
 @onready var end_timer: Timer = $"../endTimer"
 
 var weapon
 var check_buffer: bool = false
 var block_pressed: bool = false
+var _has_exited: bool = true
 
 func _on_swing_3_state_entered() -> void:
+	_has_exited = false
+	check_buffer = false
+	block_pressed = false
+	
 	input_buffer.stop()
 	end_timer.stop()
-	var anim_length = animation_tree.get("parameters/attackBlendTree/output/current_length")
-	end_timer.wait_time = clampf(anim_length, 1.0,3.0)
-	input_buffer.wait_time = hand.mainhand_weapon.charge_time
+	
+	animation_tree.set("parameters/conditions/light_attack", true)
+	animation_tree.set("parameters/attackBlendTree/Transition/transition_request", "attack_3")
+	
+	var anim_length: float = animation_tree.get_animation(attack_3_animation_resource.animation).length
+	
+	var current_pos = animation_tree.get("parameters/attackBlendTree/Transition/current_position")
+	var current_state = animation_tree.get("parameters/attackBlendTree/Transition/current_state")
+	
+	var elapsed: float = 0.0
+	if current_state == "attack_3" and current_pos != null and current_pos < anim_length:
+		elapsed = max(0.0, current_pos)
+	
+	var time_left: float = max(0.05, anim_length - elapsed)
+	
+	end_timer.wait_time = time_left
+	input_buffer.wait_time = min(hand.mainhand_weapon.charge_time, time_left * 0.8)
 	end_timer.start()
 	input_buffer.start()
-	Global.player.stamina_component.modify_stamina(-40)
-	animation_tree["parameters/attackBlendTree/Transition/transition_request"] = "attack_3"
+	
+	Global.player.stamina_component.modify_stamina(-hand.mainhand_weapon.stamina_cost)
 	SignalBus.emit_signal("primary_active", true)
-	var tween = get_tree().create_tween()
-	tween.tween_property(Global.player.camera,"fov", Global.camera_fov,.25)
 
 
 func _on_swing_3_state_exited() -> void:
-	pass
-
+	_has_exited = true
+	animation_tree.set("parameters/conditions/light_attack", false)
+	check_buffer = false
+	block_pressed = false
+	input_buffer.stop()
+	end_timer.stop()
 
 func _on_swing_3_state_input(event: InputEvent) -> void:
-	if Input.is_action_pressed("attack_secondary") && check_buffer:
-				block_pressed = true
+	if _has_exited or not check_buffer:
+		return
+	if event.is_action_pressed("attack_secondary"):
+		block_pressed = true
 
 
 func _on_swing_3_state_physics_processing(delta: float) -> void:
-	if check_buffer && end_timer.time_left > 0:
-		if block_pressed && hand.offhand_weapon:
-			state_chart.send_event("offhand")
-		elif block_pressed && !hand.offhand_weapon:
-			state_chart.send_event("block")
+	if _has_exited:
+		return
+	if check_buffer and end_timer.time_left > 0.0:
+		if block_pressed and hand.offhand_weapon:
+			_exit_state("offhand")
+		elif block_pressed and not hand.offhand_weapon:
+			_exit_state("block")
 
 
 func _on_end_timer_timeout() -> void:
-	state_chart.send_event("idle")
+	if _has_exited:
+		return
+	_exit_state("idle")
 
+func _exit_state(event_name: String) -> void:
+	if _has_exited:
+		return
+	_has_exited = true
+	check_buffer = false
+	state_chart.set_expression_property("can_transition", true)
+	state_chart.send_event(event_name)
+	state_chart.set_expression_property("can_transition", false)
 
 func _on_input_buffer_timeout() -> void:
-	pass # Replace with function body.
+	if _has_exited:
+		return
+	check_buffer = true

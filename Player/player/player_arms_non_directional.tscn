@@ -143,7 +143,7 @@ nodes/offhandIdle/position = Vector2(-180, 140)
 node_connections = [&"output", 0, &"Blend2", &"Blend2", 0, &"offhandIdle", &"Blend2", 1, &"mainhandEquip"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_uiu8h"]
-graph_offset = Vector2(-186.21751, -95.84342)
+graph_offset = Vector2(-421.9069, 56.384335)
 nodes/output/position = Vector2(600, 160)
 nodes/Transition/node = ExtResource("22_rtjjs")
 nodes/Transition/position = Vector2(60, 80)
@@ -399,7 +399,52 @@ graph_offset = Vector2(-132.12083, -56.512257)
 
 [sub_resource type="Resource" id="Resource_v4udn"]
 script = ExtResource("40_xh7d3")
-expression = "can_deactivate"
+expression = "can_transition"
+metadata/_custom_type_script = "uid://dtsqtfrp33jka"
+
+[sub_resource type="Resource" id="Resource_mjnvi"]
+script = ExtResource("40_xh7d3")
+expression = "can_transition"
+metadata/_custom_type_script = "uid://dtsqtfrp33jka"
+
+[sub_resource type="Resource" id="Resource_kur6e"]
+script = ExtResource("40_xh7d3")
+expression = "can_transition"
+metadata/_custom_type_script = "uid://dtsqtfrp33jka"
+
+[sub_resource type="Resource" id="Resource_gi4cx"]
+script = ExtResource("40_xh7d3")
+expression = "can_transition"
+metadata/_custom_type_script = "uid://dtsqtfrp33jka"
+
+[sub_resource type="Resource" id="Resource_6yf53"]
+script = ExtResource("40_xh7d3")
+expression = "can_transition"
+metadata/_custom_type_script = "uid://dtsqtfrp33jka"
+
+[sub_resource type="Resource" id="Resource_wspnu"]
+script = ExtResource("40_xh7d3")
+expression = "can_transition"
+metadata/_custom_type_script = "uid://dtsqtfrp33jka"
+
+[sub_resource type="Resource" id="Resource_0mplr"]
+script = ExtResource("40_xh7d3")
+expression = "can_transition"
+metadata/_custom_type_script = "uid://dtsqtfrp33jka"
+
+[sub_resource type="Resource" id="Resource_hkg3h"]
+script = ExtResource("40_xh7d3")
+expression = "can_transition"
+metadata/_custom_type_script = "uid://dtsqtfrp33jka"
+
+[sub_resource type="Resource" id="Resource_uwwod"]
+script = ExtResource("40_xh7d3")
+expression = "can_transition"
+metadata/_custom_type_script = "uid://dtsqtfrp33jka"
+
+[sub_resource type="Resource" id="Resource_ig706"]
+script = ExtResource("40_xh7d3")
+expression = "can_transition"
 metadata/_custom_type_script = "uid://dtsqtfrp33jka"
 
 [node name="playerHands" type="Marker3D" unique_id=1178015951 node_paths=PackedStringArray("hands", "bone_attachment", "left_bone_attachment", "animation_tree", "anim_player", "skeleton", "state_chart")]
@@ -911,8 +956,8 @@ parameters/stunBlendTree/Blend2/blend_amount = 1.0
 script = ExtResource("21_xh7d3")
 track_in_editor = true
 initial_expression_properties = {
-"can_deactivate": true,
-"deactivate_delay": 0.0
+"can_buffer": false,
+"can_transition": true
 }
 metadata/_custom_type_script = "uid://bb3ghyy64k2bd"
 
@@ -925,36 +970,41 @@ script = ExtResource("24_1db53")
 to = NodePath("../idle")
 event = &"idle"
 guard = SubResource("Resource_v4udn")
-delay_in_seconds = "deactivate_delay"
+delay_in_seconds = "0.0"
 
 [node name="toSwing" type="Node" parent="ghoul_arms2(1)/StateChart/CompoundState" unique_id=435251461]
 script = ExtResource("24_1db53")
 to = NodePath("../swing")
 event = &"swing"
+guard = SubResource("Resource_mjnvi")
 delay_in_seconds = "0.0"
 
 [node name="toSwing2" type="Node" parent="ghoul_arms2(1)/StateChart/CompoundState" unique_id=675211177]
 script = ExtResource("24_1db53")
 to = NodePath("../swing2")
 event = &"swing_2"
+guard = SubResource("Resource_kur6e")
 delay_in_seconds = "0.0"
 
 [node name="toSwing3" type="Node" parent="ghoul_arms2(1)/StateChart/CompoundState" unique_id=306659442]
 script = ExtResource("24_1db53")
 to = NodePath("../swing3")
 event = &"swing_3"
+guard = SubResource("Resource_gi4cx")
 delay_in_seconds = "0.0"
 
 [node name="toOffhandActivate" type="Node" parent="ghoul_arms2(1)/StateChart/CompoundState" unique_id=168007792]
 script = ExtResource("24_1db53")
 to = NodePath("../offhandActivate")
 event = &"offhand"
+guard = SubResource("Resource_6yf53")
 delay_in_seconds = "0.0"
 
 [node name="toBlock" type="Node" parent="ghoul_arms2(1)/StateChart/CompoundState" unique_id=1049798077]
 script = ExtResource("24_1db53")
 to = NodePath("../mainhandBlock")
 event = &"block"
+guard = SubResource("Resource_wspnu")
 delay_in_seconds = "0.0"
 
 [node name="toStun" type="Node" parent="ghoul_arms2(1)/StateChart/CompoundState" unique_id=1887534842]
@@ -967,24 +1017,28 @@ delay_in_seconds = "0.0"
 script = ExtResource("24_1db53")
 to = NodePath("../heavySwing")
 event = &"heavy"
+guard = SubResource("Resource_0mplr")
 delay_in_seconds = "0.0"
 
 [node name="toAimRanged" type="Node" parent="ghoul_arms2(1)/StateChart/CompoundState" unique_id=327065552]
 script = ExtResource("24_1db53")
 to = NodePath("../aimRanged")
 event = &"aim"
+guard = SubResource("Resource_hkg3h")
 delay_in_seconds = "0.0"
 
 [node name="toShoot" type="Node" parent="ghoul_arms2(1)/StateChart/CompoundState" unique_id=1653337703]
 script = ExtResource("24_1db53")
 to = NodePath("../shoot")
 event = &"shoot"
+guard = SubResource("Resource_uwwod")
 delay_in_seconds = "0.0"
 
 [node name="toKick" type="Node" parent="ghoul_arms2(1)/StateChart/CompoundState" unique_id=575842703]
 script = ExtResource("24_1db53")
 to = NodePath("../kick")
 event = &"kick"
+guard = SubResource("Resource_ig706")
 delay_in_seconds = "0.0"
 
 [node name="toOffhandCantUse" type="Node" parent="ghoul_arms2(1)/StateChart/CompoundState" unique_id=1045003090]
@@ -1014,6 +1068,7 @@ bone_attach = NodePath("../../../../Armature/Skeleton3D/rightBoneAttach")
 animation_tree = NodePath("../../../../AnimationTree")
 animation_player = NodePath("../../../../AnimationPlayer")
 hand = NodePath("../../../../..")
+attack_1_animation_resource = ExtResource("9_srh5u")
 
 [node name="inputBuffer" type="Timer" parent="ghoul_arms2(1)/StateChart/CompoundState/swing" unique_id=2147047206]
 wait_time = 0.55
@@ -1032,6 +1087,7 @@ bone_attach = NodePath("../../../../Armature/Skeleton3D/rightBoneAttach")
 animation_tree = NodePath("../../../../AnimationTree")
 animation_player = NodePath("../../../../AnimationPlayer")
 hand = NodePath("../../../../..")
+attack_2_animation_resource = ExtResource("10_fghts")
 
 [node name="inputBuffer" type="Timer" parent="ghoul_arms2(1)/StateChart/CompoundState/swing2" unique_id=2071982165]
 wait_time = 0.55
@@ -1050,6 +1106,7 @@ bone_attach = NodePath("../../../../Armature/Skeleton3D/rightBoneAttach")
 animation_tree = NodePath("../../../../AnimationTree")
 animation_player = NodePath("../../../../AnimationPlayer")
 hand = NodePath("../../../../..")
+attack_3_animation_resource = ExtResource("11_630c4")
 
 [node name="inputBuffer" type="Timer" parent="ghoul_arms2(1)/StateChart/CompoundState/swing3" unique_id=313708142]
 wait_time = 0.55
@@ -1068,6 +1125,7 @@ bone_attach = NodePath("../../../../Armature/Skeleton3D/rightBoneAttach")
 animation_tree = NodePath("../../../../AnimationTree")
 animation_player = NodePath("../../../../AnimationPlayer")
 hand = NodePath("../../../../..")
+heavy_attack_animation_resource = ExtResource("7_qs5di")
 
 [node name="endTimer" type="Timer" parent="ghoul_arms2(1)/StateChart/CompoundState/heavySwing" unique_id=1422576384]
 wait_time = 1.5

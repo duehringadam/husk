@@ -6,6 +6,8 @@ extends Node
 @export var animation_player: AnimationPlayer
 @export var hand: Node3D
 
+@export var attack_1_animation_resource: Resource
+
 @onready var input_buffer: Timer = $"../inputBuffer"
 @onready var end_timer: Timer = $"../endTimer"
 
@@ -20,19 +22,24 @@ func _on_swing_state_entered() -> void:
 	input_buffer.stop()
 	end_timer.stop()
 	
-	input_buffer.wait_time = hand.mainhand_weapon.charge_time
-	var anim_length = animation_tree.get("parameters/attackBlendTree/output/current_length")
-	end_timer.wait_time = clampf(anim_length, 1.0,3.0)
-	animation_tree.set("parameters/conditions/light_attack", true)
-	animation_tree["parameters/attackBlendTree/Transition/transition_request"] = "attack_1"
-	current_attack_state = animation_tree["parameters/attackBlendTree/Transition/current_state"]
-	input_buffer.start()
-	end_timer.start()
+	state_chart.set_expression_property("can_transition", false)
+	
 	check_buffer = false
 	attack_pressed = false
+	block_pressed = false
+	
+	animation_tree.set("parameters/conditions/light_attack", true)
+	animation_tree["parameters/attackBlendTree/Transition/transition_request"] = "attack_1"
+	
+	var anim_length = animation_tree.get_animation(attack_1_animation_resource.animation).length
+	end_timer.wait_time = clampf(anim_length, 1.0,3.0)
+	input_buffer.wait_time = hand.mainhand_weapon.charge_time
+	current_attack_state = animation_tree["parameters/attackBlendTree/Transition/current_state"]
+	
+	input_buffer.start()
+	end_timer.start()
+	
 	Global.player.stamina_component.modify_stamina(-hand.mainhand_weapon.stamina_cost)
-	var tween = get_tree().create_tween()
-	tween.tween_property(Global.player.camera,"fov", Global.camera_fov,.25)
 
 
 func _on_swing_state_exited() -> void:
@@ -45,13 +52,13 @@ func _on_swing_state_exited() -> void:
 
 
 func _on_swing_state_physics_processing(delta: float) -> void:
-	if check_buffer && end_timer.time_left > 0:
+	if check_buffer && end_timer.time_left > 0.0:
 		if attack_pressed:
-			state_chart.send_event("swing_2")
+			_transition("swing_2")
 		if block_pressed && hand.offhand_weapon:
-			state_chart.send_event("offhand")
+			_transition("offhand")
 		elif block_pressed && !hand.offhand_weapon:
-			state_chart.send_event("block")
+			_transition("block")
 
 
 func _on_swing_state_input(event: InputEvent) -> void:
@@ -64,8 +71,11 @@ func _on_swing_state_input(event: InputEvent) -> void:
 func _on_input_buffer_timeout() -> void:
 	check_buffer = true
 
-
 func _on_end_timer_timeout() -> void:
-	if attack_pressed: return
-	
-	state_chart.send_event("idle")
+	_transition("idle")
+
+func _transition(event_name: String) -> void:
+	check_buffer = false
+	state_chart.set_expression_property("can_transition", true)
+	state_chart.send_event(event_name)
+	state_chart.set_expression_property("can_transition", false)

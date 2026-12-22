@@ -17,9 +17,11 @@ func _ready() -> void:
 func _on_idle_state_entered() -> void:
 	current_held_duration = 0
 	end_timer.start()
+	state_chart.set_expression_property("can_transition", true)
 	animation_tree.set("parameters/conditions/offhand", false)
 	animation_tree.set("parameters/conditions/attack", false)
 	animation_tree.set("parameters/conditions/idle", true)
+	animation_tree.set("parameters/conditions/kick", false)
 	if main_bone_attach.get_child_count() > 0:
 		SignalBus.emit_signal("primary_active", false)
 	weapon.can_attack = true
@@ -35,30 +37,40 @@ func _on_idle_state_processing(delta: float) -> void:
 	
 	if Input.is_action_pressed("attack_secondary") && weapon.mainhand_weapon != null && weapon.mainhand_weapon.item_category != ItemEquippableType.ITEM_WEAPON_CATEGORY.RANGED_WEAPON:
 		if !weapon.offhand_weapon && weapon.can_attack && not Input.is_action_pressed("attack_primary"):
-			state_chart.send_event("block")
+			transition_to("block")
+			return
 	
 	if weapon.mainhand_weapon && weapon.can_attack && Global.player.can_attack:
 		if Input.is_action_just_pressed("attack_primary"):
 			if weapon.mainhand_weapon.item_category == ItemEquippableType.ITEM_WEAPON_CATEGORY.RANGED_WEAPON:
-				state_chart.send_event("aim")
+				transition_to("aim")
+				return
 	
 	if weapon.mainhand_weapon && weapon.can_attack && Global.player.can_attack:
 		if weapon.mainhand_weapon.item_category == ItemEquippableType.ITEM_WEAPON_CATEGORY.RANGED_WEAPON: return
 		if Input.is_action_pressed("attack_primary"):
 			current_held_duration += delta
 			SignalBus.emit_signal("primary_active", true)
-			animation_tree.set("parameters/conditions/attack",true)
+			animation_tree.set("parameters/conditions/attack", true)
 		if Input.is_action_just_released("attack_primary") && current_held_duration < hold_duration:
-			animation_tree.set("parameters/conditions/attack",true)
-			state_chart.send_event("swing")
+			animation_tree.set("parameters/conditions/attack", true)
+			transition_to("swing")
+			return
 		if current_held_duration >= hold_duration:
-			state_chart.send_event("heavy")
+			transition_to("heavy")
+			return
 	
 	if Input.is_action_just_pressed("attack_secondary") && weapon.offhand_weapon && weapon.can_attack:
-			weapon.can_attack = false
-			state_chart.send_event("offhand")
+		weapon.can_attack = false
+		transition_to("offhand")
+		return
 
-	
-func on_kick(value: bool):
+func on_kick(value: bool) -> void:
 	if value:
-		state_chart.send_event("kick")
+		transition_to("kick")
+
+
+func transition_to(event_name: String) -> void:
+	state_chart.set_expression_property("can_transition", true)
+	state_chart.send_event(event_name)
+	state_chart.set_expression_property("can_transition", false)
