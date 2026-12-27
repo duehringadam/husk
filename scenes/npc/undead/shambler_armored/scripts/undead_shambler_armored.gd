@@ -4,6 +4,8 @@ extends humanoid_npc
 @onready var collision_shape_3d: CollisionShape3D = $CollisionShape3D
 @onready var fall_damage_component: PercentageHealthDamageComponent = %fallDamageComponent
 
+@export var can_roam: bool = true
+
 var on_floor_last_frame: bool = false
 var previous_fall_velocity: float
 
@@ -160,7 +162,7 @@ func _on_bone_health_component_bones_severed(bones: Array) -> void:
 
 func _on_status_effect_component_status_activated(effects: Array[status_effect]) -> void:
 	for i in effects:
-		if i.effect_type == Global.STATUS_TYPE.BURNING:
+		if i.effect_type == Global.STATUS_TYPE.BURNING && is_infested:
 			state_chart.set_expression_property("death_special", true)
 			await get_tree().create_timer(5).timeout
 			state_chart.send_event("dead")

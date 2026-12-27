@@ -1,6 +1,31 @@
 [gd_scene format=3 uid="uid://cd0jbh4metflb"]
 
 [ext_resource type="Script" uid="uid://dgeewyjjpk4qn" path="res://addons/maaacks_menus_template/base/scenes/loading_screen/loading_screen.gd" id="1_gbk34"]
+[ext_resource type="Texture2D" uid="uid://cumds6chju5fk" path="res://Player/UI/loading_screensplash/loading.png" id="2_uqyf0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v4udn"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kur6e"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 6
 
 [node name="LoadingScreen" type="CanvasLayer" unique_id=128173359]
 process_mode = 3
@@ -36,31 +61,42 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("2_uqyf0")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1548113576]
-layout_mode = 0
-anchor_top = 0.5
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=2111180285]
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = 30.0
-offset_top = -23.0
-offset_right = -30.0
-offset_bottom = 98.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer" unique_id=1548113576]
+layout_mode = 2
+size_flags_vertical = 8
 theme_override_constants/separation = 50
 
-[node name="ProgressLabel" type="Label" parent="Control/VBoxContainer" unique_id=941115650]
+[node name="ProgressLabel" type="Label" parent="Control/MarginContainer/VBoxContainer" unique_id=941115650]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
 text = "Loading..."
 horizontal_alignment = 1
 
-[node name="ProgressBar" type="ProgressBar" parent="Control/VBoxContainer" unique_id=1086953772]
+[node name="ProgressBar" type="ProgressBar" parent="Control/MarginContainer/VBoxContainer" unique_id=1086953772]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 50)
+custom_minimum_size = Vector2(500, 25)
 layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_v4udn")
+theme_override_styles/fill = SubResource("StyleBoxFlat_kur6e")
 max_value = 1.0
+show_percentage = false
 
 [node name="ErrorMessage" type="AcceptDialog" parent="Control" unique_id=1471751153]
 unique_name_in_owner = true

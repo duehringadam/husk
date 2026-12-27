@@ -55,10 +55,10 @@ func _on_swing_state_physics_processing(delta: float) -> void:
 	if check_buffer && end_timer.time_left > 0.0:
 		if attack_pressed:
 			_transition("swing_2")
-		if block_pressed && hand.offhand_weapon:
-			_transition("offhand")
-		elif block_pressed && !hand.offhand_weapon:
-			_transition("block")
+		#if block_pressed && hand.offhand_weapon:
+		#	_transition("offhand")
+		#elif block_pressed && !hand.offhand_weapon:
+		#	_transition("block")
 
 
 func _on_swing_state_input(event: InputEvent) -> void:

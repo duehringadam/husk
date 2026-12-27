@@ -13,9 +13,10 @@ var is_enabled: bool = false
 func _ready() -> void:
 	pass
 
-func _input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
 		if is_enabled:
+			get_viewport().set_input_as_handled()
 			hide_popup()
 
 func set_popup_text(message: String, button_message: String = "OK"):
@@ -27,6 +28,7 @@ func show_popup():
 		return
 	if popup_tween:
 		popup_tween.kill()
+	get_viewport().set_input_as_handled()
 	self.show()
 	confirm.disabled = false
 	tween_box.process_mode = Node.PROCESS_MODE_INHERIT
@@ -45,6 +47,7 @@ func hide_popup():
 	if popup_tween:
 		popup_tween.kill()
 	confirm.disabled = true
+	confirm.release_focus()
 	popup_tween = create_tween()
 	popup_tween.finished.connect(_on_tween_finished)
 	popup_tween.set_parallel()
@@ -53,6 +56,7 @@ func hide_popup():
 	popup_tween.tween_property(tween_box, "modulate:a", 0, .1)
 	await popup_tween.finished
 	tween_box.process_mode = Node.PROCESS_MODE_DISABLED
+	self.hide()
 
 func activate():
 	if is_enabled:

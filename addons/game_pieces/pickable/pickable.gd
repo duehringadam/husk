@@ -38,6 +38,9 @@ const MIN_DAMAGE_SCALE_VELOCITY: float = 10
 var _grab_button_released: bool = false
 
 func _ready() -> void:
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	sleeping_state_changed.connect(_on_sleeping_state_changed)
+	
 	if shattered_mesh:
 		shattered_mesh_add = shattered_mesh.instantiate()
 	if hurtbox:
@@ -47,6 +50,13 @@ func _ready() -> void:
 		self.add_to_group("throwable")
 	if !self.is_in_group("disable_collision_while_grabbed"):
 		self.add_to_group("disable_collision_while_grabbed")
+
+func _on_sleeping_state_changed() -> void:
+	if sleeping:
+		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	else:
+		reset_physics_interpolation()
+		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 
 func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint(): return

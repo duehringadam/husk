@@ -42,7 +42,6 @@
 [ext_resource type="Material" uid="uid://biwy" path="res://scenes/Hivemind/CastleOfEternalMists/URP/Art/Materials/Instances/M_Column_A.tres" id="37_n8iet"]
 [ext_resource type="PackedScene" uid="uid://d4n4ub6iqtdps" path="res://scenes/Hivemind/CastleOfEternalMists/Prefabs/SM_Debris_A.tscn" id="38_to5k8"]
 [ext_resource type="Material" uid="uid://bi0e" path="res://scenes/Hivemind/CastleOfEternalMists/URP/Art/Materials/Instances/M_BrickStoneWall_Damage_Scalex2.tres" id="39_pwda1"]
-[ext_resource type="PackedScene" uid="uid://ymiu2vsxluj2" path="res://scenes/ladders/ladder.tscn" id="40_5domu"]
 [ext_resource type="PackedScene" uid="uid://d4n4ub6iq0ehe" path="res://scenes/Hivemind/CastleOfEternalMists/Prefabs/SM_Debris_C.tscn" id="41_ub0br"]
 [ext_resource type="PackedScene" uid="uid://d4n4ub6iqx07i" path="res://scenes/Hivemind/CastleOfEternalMists/Prefabs/SM_ArchWall_Dome_1200_A_Ruined_A.tscn" id="42_bt7fw"]
 [ext_resource type="ArrayOccluder3D" uid="uid://c8hf3j4gr0do1" path="res://scenes/demo scenes/catacomb/catacomb_floor_3c.occ" id="44_kgh0r"]
@@ -1001,8 +1000,13 @@ transform = Transform3D(-0.7071068, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, -0.707
 [node name="SM_ArchWall_Dome_1200_A6" parent="." unique_id=2051546213 instance=ExtResource("10_f7j88")]
 transform = Transform3D(-0.7071068, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, -0.7071068, -34.822826, 38.592, -81.62735)
 
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=1582354156]
+transform = Transform3D(0.9999994, 0, 0, 0, 1, 0, 0, 0, 1.1999992, -36.55525, 34.901096, -64.6468)
+radius = 0.5
+affect_navigation_mesh = true
+
 [node name="SM_Stairs_4x6_AM_Stairs_M_Bricks_A_M_Bricks_B_Floor_M_Bricks_C_M_BrickStoneWall_Disp" parent="." unique_id=842729728 instance=ExtResource("13_o2xc7")]
-transform = Transform3D(-0.70710623, 9.272586e-08, -0.8485277, 0, 1, 1.5736089e-07, 0.7071065, 9.272585e-08, -0.8485275, -32.93429, 34.692, -61.49574)
+transform = Transform3D(-0.70710623, 9.272586e-08, -0.8485277, 0, 1, 1.5736089e-07, 0.7071065, 9.272585e-08, -0.8485275, -32.93429, 34.791996, -61.49574)
 
 [node name="SM_Wall_400x600_Down" parent="." unique_id=387306476 instance=ExtResource("14_3xiui")]
 transform = Transform3D(3.090862e-08, -0.7071067, -0.7071068, -1, -4.371139e-08, 0, -3.090862e-08, 0.7071068, -0.7071067, -37.742615, 38.491997, -57.818783)
@@ -1873,12 +1877,6 @@ collision_layer = 2
 [node name="Shape" type="CollisionShape3D" parent="UBDoor/_UBCollision" unique_id=58904812]
 shape = SubResource("ConcavePolygonShape3D_poyrs")
 
-[node name="SM_Ladder01" parent="." unique_id=873189115 instance=ExtResource("40_5domu")]
-transform = Transform3D(0.7071069, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, 0.7071069, -10.126606, 30.992, -56.713974)
-
-[node name="SM_Ladder02" parent="." unique_id=356205007 instance=ExtResource("40_5domu")]
-transform = Transform3D(0.7071069, 0, -0.70710665, 0, 1, 0, 0.70710665, 0, 0.7071069, -10.126606, 34.992, -56.713974)
-
 [node name="SM_Debris_C" parent="." unique_id=290335876 instance=ExtResource("41_ub0br")]
 transform = Transform3D(-0.7071068, -0.5416752, 0.45451948, 0, 0.64278764, 0.76604444, -0.7071067, 0.5416752, -0.45451954, -5.878941, 48.192, -59.688847)
 
@@ -1996,7 +1994,7 @@ metadata/interaction_container = Object(Node,
 )
 
 [node name="Pickable2" parent="." unique_id=1885856655 instance=ExtResource("48_hffsg")]
-transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -39.200005, 39.5, -88.700005)
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -41.89971, 35.52168, -85.17096)
 metadata/interaction_container = Object(Node,
 "unique_name_in_owner": false,
 "process_mode": 0,

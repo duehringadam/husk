@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://y81lgoq4tx0y"]
+
+[ext_resource type="Theme" uid="uid://ctn68w4yfl5oa" path="res://Player/UI/UI_Theme.tres" id="1_dn7xr"]
+[ext_resource type="Script" uid="uid://dosqqtsn141qu" path="res://Globals/tutorial_hint.gd" id="1_ttrym"]
+[ext_resource type="Texture2D" uid="uid://noitn23wqr58" path="res://Player/UI/inventory/textures/AdobeStock_1863314883.jpeg" id="2_ttrym"]
+[ext_resource type="Texture2D" uid="uid://de6tcw73ykju" path="res://Player/UI/HuskFrames/SVG/Option 1.svg" id="3_gkyka"]
+[ext_resource type="FontFile" uid="uid://bgwsxfa2fbvel" path="res://addons/madtalk/fonts/ShipporiMincho-Regular.ttf" id="4_7nil3"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v4udn"]
+texture = ExtResource("2_ttrym")
+modulate_color = Color(0.12941177, 0.12941177, 0.12941177, 0.90588236)
+
+[node name="tutorialHint" type="Control" unique_id=1746815951]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ttrym")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1103719735]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=225688810]
+custom_minimum_size = Vector2(500, 200)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme = ExtResource("1_dn7xr")
+theme_override_styles/panel = SubResource("StyleBoxTexture_v4udn")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer/PanelContainer" unique_id=1358402719]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+texture = ExtResource("3_gkyka")
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
+
+[node name="messageText" type="Label" parent="MarginContainer/PanelContainer/NinePatchRect" unique_id=1949926156]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -243.0
+offset_top = -97.0
+offset_right = 245.0
+offset_bottom = 92.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 10
+theme_override_fonts/font = ExtResource("4_7nil3")
+theme_override_font_sizes/font_size = 24
+text = "The rope bow will create climbable ropes when fired into wooden surfaces"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

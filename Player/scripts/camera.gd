@@ -19,7 +19,7 @@ func _ready() -> void:
 	if !hurtbox.is_connected("damage_taken", _on_hurtbox_component_damage_taken):
 		hurtbox.connect("damage_taken", _on_hurtbox_component_damage_taken)
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	self.rotation_degrees = target_camera.rotation_degrees
 	self.fov = target_camera.fov
 	if PlayerConfig.get_config("GameSettings", "CameraShake", true):

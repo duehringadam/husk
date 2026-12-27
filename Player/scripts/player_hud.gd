@@ -7,7 +7,7 @@ extends Control
 var inventory_open: bool = false
 var consumable_open: bool = false
 
-func _input(event: InputEvent) -> void:
+func _shortcut_input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
 		get_viewport().set_input_as_handled()
 		inventory_menu()

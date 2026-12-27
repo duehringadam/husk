@@ -65,11 +65,6 @@ func _on_swing_3_state_input(event: InputEvent) -> void:
 func _on_swing_3_state_physics_processing(delta: float) -> void:
 	if _has_exited:
 		return
-	if check_buffer and end_timer.time_left > 0.0:
-		if block_pressed and hand.offhand_weapon:
-			_exit_state("offhand")
-		elif block_pressed and not hand.offhand_weapon:
-			_exit_state("block")
 
 
 func _on_end_timer_timeout() -> void:

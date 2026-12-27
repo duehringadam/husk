@@ -10,6 +10,7 @@ var _anim_started: bool = false
 var _has_exited: bool = false
 
 func _on_offhand_activate_state_entered() -> void:
+	SignalBus.emit_signal("secondary_active",true)
 	_anim_started = false
 	_has_exited = false
 	_is_finishing = not hand.offhand_weapon.is_channeled
@@ -35,13 +36,10 @@ func _on_offhand_activate_state_entered() -> void:
 
 func _on_offhand_activate_state_exited() -> void:
 	bone_attach.get_child(0).deactivate()
-	animation_tree.set("parameters/offhandActivateBlendTree/Transition/transition_request", "deactivate")
+	SignalBus.emit_signal("secondary_active",false)
 	animation_tree.set("parameters/conditions/offhand", false)
 
 func _on_offhand_activate_state_input(event: InputEvent) -> void:
-	if event.is_action_pressed("attack_primary") and hand.mainhand_weapon:
-		_exit_state("swing")
-
 	if event.is_action_released("attack_secondary") and hand.offhand_weapon.is_channeled:
 		_start_channeled_deactivate()
 
@@ -91,7 +89,10 @@ func _start_channeled_deactivate() -> void:
 	_anim_started = false
 	bone_attach.get_child(0).deactivate()
 	animation_tree.set("parameters/offhandActivateBlendTree/Transition/transition_request", "deactivate")
-
+	if hand.offhand_weapon.is_channeled:
+		_exit_state("idle")
+		animation_tree.set("parameters/conditions/offhand", false)
+		
 func _exit_state(event_name: String) -> void:
 	if _has_exited:
 		return

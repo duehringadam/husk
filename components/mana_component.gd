@@ -21,7 +21,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if current_mana < max_mana:
-		modify_mana(1 * delta)
+		modify_mana(.25 * delta)
 
 func modify_mana(amount: float):
 	current_mana = clampf(current_mana + amount, 0, max_mana)

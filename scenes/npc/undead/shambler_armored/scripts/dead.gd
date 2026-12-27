@@ -15,6 +15,7 @@ func _on_dead_state_entered() -> void:
 	source_npc.navigation_agent.set_velocity(Vector3.ZERO)
 	source_npc.activate_mainhand_weapon(false)
 	dead.play()
+	source_npc.set_physics_process(false)
 	if state_chart.get_expression_property("death_special"):
 		animation_tree["parameters/playback"].travel("death_special")
 	else:

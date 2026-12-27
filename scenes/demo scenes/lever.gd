@@ -36,6 +36,7 @@ func _on_interact_on_complete(controller: InteractionController) -> void:
 
 func _on_item_area_body_entered(body: Node3D) -> void:
 	if body is Pickable and body == lever_to_find:
+		Global.player.player_hands.enable()
 		collision.disabled = true
 		var mesh = body.throwable_mesh
 		mesh.reparent(self, true)

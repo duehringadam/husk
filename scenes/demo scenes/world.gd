@@ -10,6 +10,5 @@ func _ready() -> void:
 	WorldStreamer.startup_regions_ready.connect(_on_startup_ready, CONNECT_ONE_SHOT)
 	WorldStreamer.initialize_world(active_regions, starting_islands)
 
-
 func _on_startup_ready() -> void:
 	player.set_physics_process(true)

@@ -33,6 +33,9 @@ func _on_chase_state_physics_processing(delta: float) -> void:
 	if not target or not is_instance_valid(target):
 		state_chart.send_event("idle")
 		return
+	
+	if !source_npc.right_arm:
+		state_chart.send_event("back_away")
 
 	animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].y = lerpf(animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].y, 1.0, delta * 10)
 	animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].x = lerpf(animation_tree["parameters/walkBlendTree/walkBlend/blend_position"].x, 0.0, delta * 10)

@@ -9,6 +9,8 @@ var uid_string:String
 var is_dropped: bool = false
 
 func _ready() -> void:
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	sleeping_state_changed.connect(_on_sleeping_state_changed)
 	assert(item_to_loot != null, "Item resource cannot be null!")
 	if !self.is_in_group("throwable"):
 		self.add_to_group("throwable")
@@ -24,6 +26,12 @@ func _ready() -> void:
 		if global_item_stored == true:
 			self.queue_free()
 	
+func _on_sleeping_state_changed() -> void:
+	if sleeping:
+		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	else:
+		reset_physics_interpolation()
+		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint(): return

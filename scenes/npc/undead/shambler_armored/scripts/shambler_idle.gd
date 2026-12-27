@@ -10,7 +10,8 @@ func _on_idle_state_entered() -> void:
 	animation_tree.active = true
 	animation_tree.set("parameters/conditions/idle", true)
 	animation_tree.set("parameters/conditions/walk", false)
-	state_chart.send_event("move")
+	if source_npc.can_roam:
+		state_chart.send_event("move")
 	
 
 

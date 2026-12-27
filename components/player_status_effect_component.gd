@@ -143,7 +143,8 @@ func _on_death():
 	for i in statuses.values():
 		remove_status(i)
 	for i in get_children():
-		i.queue_free()
+		if is_instance_valid(i) && i is DamageComponent:
+			i.queue_free()
 		
 func reduce_resistances(amount: float, duration: float):
 	var stored_resists: Dictionary = hurtbox.damage_resistances.duplicate()

@@ -22,6 +22,7 @@ func _on_idle_state_entered() -> void:
 	animation_tree.set("parameters/conditions/attack", false)
 	animation_tree.set("parameters/conditions/idle", true)
 	animation_tree.set("parameters/conditions/kick", false)
+	SignalBus.emit_signal("is_blocking", false)
 	if main_bone_attach.get_child_count() > 0:
 		SignalBus.emit_signal("primary_active", false)
 	weapon.can_attack = true
@@ -60,7 +61,7 @@ func _on_idle_state_processing(delta: float) -> void:
 			transition_to("heavy")
 			return
 	
-	if Input.is_action_just_pressed("attack_secondary") && weapon.offhand_weapon && weapon.can_attack:
+	if Input.is_action_just_pressed("attack_secondary") && weapon.offhand_weapon && weapon.can_attack && not Input.is_action_pressed("attack_primary"):
 		weapon.can_attack = false
 		transition_to("offhand")
 		return
