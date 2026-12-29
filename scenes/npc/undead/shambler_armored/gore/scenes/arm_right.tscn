@@ -10,6 +10,10 @@
 [ext_resource type="Script" uid="uid://doc0okecalxnp" path="res://addons/interaction_system/interaction_context.gd" id="6_kmgmm"]
 [ext_resource type="PackedScene" uid="uid://8mghnok3kdig" path="res://components/bounding_box_ragdoll_component.tscn" id="8_8wr3y"]
 [ext_resource type="Script" uid="uid://dlsydctoxqbwy" path="res://components/damage_component.gd" id="9_q7k1u"]
+[ext_resource type="Script" uid="uid://cp0p4yckxtvmw" path="res://addons/game_pieces/collision_sound/collision_sound_player.gd" id="11_1xbqq"]
+[ext_resource type="AudioStream" uid="uid://dwwnccq55n2ej" path="res://sfx/damage/gore impact/gore_impact_1.ogg" id="12_t7hfm"]
+[ext_resource type="AudioStream" uid="uid://c4v87loeskc3a" path="res://sfx/damage/gore impact/gore_impact_2.ogg" id="13_iqkvo"]
+[ext_resource type="AudioStream" uid="uid://j0gcu0bl5w83" path="res://sfx/damage/gore impact/gore_impact_3.ogg" id="14_g0vhj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tfr7c"]
 resource_name = "soldier"
@@ -358,8 +362,8 @@ joint_constraints/x/linear_equilibrium_point = 0.0
 joint_constraints/x/linear_restitution = 0.5
 joint_constraints/x/linear_damping = 1.0
 joint_constraints/x/angular_limit_enabled = true
-joint_constraints/x/angular_limit_upper = 9.999997
-joint_constraints/x/angular_limit_lower = -9.999997
+joint_constraints/x/angular_limit_upper = 9.999996
+joint_constraints/x/angular_limit_lower = -9.999996
 joint_constraints/x/angular_limit_softness = 0.5
 joint_constraints/x/angular_restitution = 0.0
 joint_constraints/x/angular_damping = 1.0
@@ -379,8 +383,8 @@ joint_constraints/y/linear_equilibrium_point = 0.0
 joint_constraints/y/linear_restitution = 0.5
 joint_constraints/y/linear_damping = 1.0
 joint_constraints/y/angular_limit_enabled = true
-joint_constraints/y/angular_limit_upper = 9.999997
-joint_constraints/y/angular_limit_lower = -9.999997
+joint_constraints/y/angular_limit_upper = 9.999996
+joint_constraints/y/angular_limit_lower = -9.999996
 joint_constraints/y/angular_limit_softness = 0.5
 joint_constraints/y/angular_restitution = 0.0
 joint_constraints/y/angular_damping = 1.0
@@ -400,8 +404,8 @@ joint_constraints/z/linear_equilibrium_point = 0.0
 joint_constraints/z/linear_restitution = 0.5
 joint_constraints/z/linear_damping = 1.0
 joint_constraints/z/angular_limit_enabled = true
-joint_constraints/z/angular_limit_upper = 9.999997
-joint_constraints/z/angular_limit_lower = -9.999997
+joint_constraints/z/angular_limit_upper = 9.999996
+joint_constraints/z/angular_limit_lower = -9.999996
 joint_constraints/z/angular_limit_softness = 0.5
 joint_constraints/z/angular_restitution = 0.0
 joint_constraints/z/angular_damping = 1.0
@@ -468,8 +472,8 @@ joint_constraints/x/linear_equilibrium_point = 0.0
 joint_constraints/x/linear_restitution = 0.5
 joint_constraints/x/linear_damping = 1.0
 joint_constraints/x/angular_limit_enabled = true
-joint_constraints/x/angular_limit_upper = 9.999997
-joint_constraints/x/angular_limit_lower = -9.999997
+joint_constraints/x/angular_limit_upper = 9.999996
+joint_constraints/x/angular_limit_lower = -9.999996
 joint_constraints/x/angular_limit_softness = 0.5
 joint_constraints/x/angular_restitution = 0.0
 joint_constraints/x/angular_damping = 1.0
@@ -489,8 +493,8 @@ joint_constraints/y/linear_equilibrium_point = 0.0
 joint_constraints/y/linear_restitution = 0.5
 joint_constraints/y/linear_damping = 1.0
 joint_constraints/y/angular_limit_enabled = true
-joint_constraints/y/angular_limit_upper = 9.999997
-joint_constraints/y/angular_limit_lower = -9.999997
+joint_constraints/y/angular_limit_upper = 9.999996
+joint_constraints/y/angular_limit_lower = -9.999996
 joint_constraints/y/angular_limit_softness = 0.5
 joint_constraints/y/angular_restitution = 0.0
 joint_constraints/y/angular_damping = 1.0
@@ -510,8 +514,8 @@ joint_constraints/z/linear_equilibrium_point = 0.0
 joint_constraints/z/linear_restitution = 0.5
 joint_constraints/z/linear_damping = 1.0
 joint_constraints/z/angular_limit_enabled = true
-joint_constraints/z/angular_limit_upper = 9.999997
-joint_constraints/z/angular_limit_lower = -9.999997
+joint_constraints/z/angular_limit_upper = 9.999996
+joint_constraints/z/angular_limit_lower = -9.999996
 joint_constraints/z/angular_limit_softness = 0.5
 joint_constraints/z/angular_restitution = 0.0
 joint_constraints/z/angular_damping = 1.0
@@ -668,6 +672,18 @@ shape = SubResource("CapsuleShape3D_kmgmm")
 
 [node name="PickupSound" type="AudioStreamPlayer" parent="Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig_RightArm" unique_id=998390903]
 
+[node name="CollisionSoundPlayer" type="AudioStreamPlayer3D" parent="Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig_RightArm" unique_id=194798551]
+max_distance = 10.0
+max_polyphony = 3
+bus = &"SFX"
+script = ExtResource("11_1xbqq")
+sounds_per_velocity = Dictionary[int, AudioStream]({
+2: ExtResource("12_t7hfm"),
+6: ExtResource("13_iqkvo"),
+12: ExtResource("14_g0vhj")
+})
+metadata/_custom_type_script = "uid://cp0p4yckxtvmw"
+
 [node name="Physical Bone mixamorig_RightForeArm" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" unique_id=1859712540 node_paths=PackedStringArray("throwable_mesh", "throwable", "damage_component")]
 transform = Transform3D(-0.020191548, 0.69858706, 0.7152401, 0.55315226, -0.58811456, 0.5900372, 0.83283544, 0.40755045, -0.3745501, -0.51753026, 1.3602612, -0.034487583)
 collision_layer = 16
@@ -687,8 +703,8 @@ joint_constraints/x/linear_equilibrium_point = 0.0
 joint_constraints/x/linear_restitution = 0.5
 joint_constraints/x/linear_damping = 1.0
 joint_constraints/x/angular_limit_enabled = true
-joint_constraints/x/angular_limit_upper = 9.999997
-joint_constraints/x/angular_limit_lower = -9.999997
+joint_constraints/x/angular_limit_upper = 9.999996
+joint_constraints/x/angular_limit_lower = -9.999996
 joint_constraints/x/angular_limit_softness = 0.5
 joint_constraints/x/angular_restitution = 0.0
 joint_constraints/x/angular_damping = 1.0
@@ -708,8 +724,8 @@ joint_constraints/y/linear_equilibrium_point = 0.0
 joint_constraints/y/linear_restitution = 0.5
 joint_constraints/y/linear_damping = 1.0
 joint_constraints/y/angular_limit_enabled = true
-joint_constraints/y/angular_limit_upper = 9.999997
-joint_constraints/y/angular_limit_lower = -9.999997
+joint_constraints/y/angular_limit_upper = 9.999996
+joint_constraints/y/angular_limit_lower = -9.999996
 joint_constraints/y/angular_limit_softness = 0.5
 joint_constraints/y/angular_restitution = 0.0
 joint_constraints/y/angular_damping = 1.0
@@ -729,8 +745,8 @@ joint_constraints/z/linear_equilibrium_point = 0.0
 joint_constraints/z/linear_restitution = 0.5
 joint_constraints/z/linear_damping = 1.0
 joint_constraints/z/angular_limit_enabled = true
-joint_constraints/z/angular_limit_upper = 9.999997
-joint_constraints/z/angular_limit_lower = -9.999997
+joint_constraints/z/angular_limit_upper = 9.999996
+joint_constraints/z/angular_limit_lower = -9.999996
 joint_constraints/z/angular_limit_softness = 0.5
 joint_constraints/z/angular_restitution = 0.0
 joint_constraints/z/angular_damping = 1.0
@@ -873,8 +889,8 @@ joint_constraints/x/linear_equilibrium_point = 0.0
 joint_constraints/x/linear_restitution = 0.5
 joint_constraints/x/linear_damping = 1.0
 joint_constraints/x/angular_limit_enabled = true
-joint_constraints/x/angular_limit_upper = 9.999997
-joint_constraints/x/angular_limit_lower = -9.999997
+joint_constraints/x/angular_limit_upper = 9.999996
+joint_constraints/x/angular_limit_lower = -9.999996
 joint_constraints/x/angular_limit_softness = 0.5
 joint_constraints/x/angular_restitution = 0.0
 joint_constraints/x/angular_damping = 1.0
@@ -894,8 +910,8 @@ joint_constraints/y/linear_equilibrium_point = 0.0
 joint_constraints/y/linear_restitution = 0.5
 joint_constraints/y/linear_damping = 1.0
 joint_constraints/y/angular_limit_enabled = true
-joint_constraints/y/angular_limit_upper = 9.999997
-joint_constraints/y/angular_limit_lower = -9.999997
+joint_constraints/y/angular_limit_upper = 9.999996
+joint_constraints/y/angular_limit_lower = -9.999996
 joint_constraints/y/angular_limit_softness = 0.5
 joint_constraints/y/angular_restitution = 0.0
 joint_constraints/y/angular_damping = 1.0
@@ -915,8 +931,8 @@ joint_constraints/z/linear_equilibrium_point = 0.0
 joint_constraints/z/linear_restitution = 0.5
 joint_constraints/z/linear_damping = 1.0
 joint_constraints/z/angular_limit_enabled = true
-joint_constraints/z/angular_limit_upper = 9.999997
-joint_constraints/z/angular_limit_lower = -9.999997
+joint_constraints/z/angular_limit_upper = 9.999996
+joint_constraints/z/angular_limit_lower = -9.999996
 joint_constraints/z/angular_limit_softness = 0.5
 joint_constraints/z/angular_restitution = 0.0
 joint_constraints/z/angular_damping = 1.0

@@ -9,13 +9,19 @@ var _is_finishing: bool = false
 var _anim_started: bool = false
 var _has_exited: bool = false
 
+func _ready() -> void:
+	SignalBus.connect("kick_active", on_kick)
+
+func on_kick(value: bool) -> void:
+	if value:
+		_exit_state("kick")
+
 func _on_offhand_activate_state_entered() -> void:
 	SignalBus.emit_signal("secondary_active",true)
 	_anim_started = false
 	_has_exited = false
 	_is_finishing = not hand.offhand_weapon.is_channeled
 	
-	hand.can_attack = false
 	
 	if Global.player.stamina_component.current_stamina <= 0:
 		_exit_state("offhand_cantuse")

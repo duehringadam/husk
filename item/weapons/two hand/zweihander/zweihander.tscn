@@ -83,11 +83,7 @@ size = Vector2(0.02, 0.05)
 radius = 0.109079
 height = 1.2121903
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1y6yt"]
-radius = 0.109079
-height = 1.510392
-
-[node name="SM_HeavySword" type="Node3D" unique_id=775150427 node_paths=PackedStringArray("damage_sound", "swing_sound", "block_sound", "equip_sound", "damage_component", "blood_drip", "bloodtimer", "weapon_mesh", "trail", "rigid_body")]
+[node name="SM_HeavySword" type="Node3D" unique_id=775150427 node_paths=PackedStringArray("damage_sound", "swing_sound", "block_sound", "equip_sound", "damage_component", "blood_drip", "bloodtimer", "weapon_mesh", "trail")]
 transform = Transform3D(5.6824824e-08, -4.9677775e-15, 1.2999991, -1.1364965e-07, -1.2999988, 0, 1.3000004, -1.136495e-07, -5.6824767e-08, 0, 0, 0)
 script = ExtResource("1_dfk43")
 damage_sound = NodePath("hit")
@@ -99,7 +95,6 @@ blood_drip = NodePath("SM_HeavySword1/blood drip")
 bloodtimer = NodePath("bloodtimer")
 weapon_mesh = NodePath("SM_HeavySword1")
 trail = NodePath("SM_HeavySword1/GPUTrail3D")
-rigid_body = NodePath("StaticBody3D")
 
 [node name="SM_HeavySword1" type="MeshInstance3D" parent="." unique_id=1497619174]
 material_override = ExtResource("2_p7w1q")
@@ -173,18 +168,5 @@ bus = &"SFX"
 wait_time = 15.0
 one_shot = true
 
-[node name="StaticBody3D" type="RigidBody3D" parent="." unique_id=210804917]
-transform = Transform3D(-0.9999999, -8.742278e-08, 8.7422876e-08, 8.742278e-08, -1, -1.1464113e-14, 8.742286e-08, -3.8213654e-15, 1, -4.0348965e-08, -0.4615389, 1.7918556e-22)
-collision_mask = 12
-freeze = true
-freeze_mode = 1
-continuous_cd = true
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=586945328]
-transform = Transform3D(0.9999961, 1.4412171e-07, 1.360313e-07, -1.7601938e-07, 0.9999976, 7.599592e-07, -6.83648e-08, 3.427267e-07, 1.0000021, 0, 0.83138007, 0)
-shape = SubResource("CapsuleShape3D_1y6yt")
-debug_color = Color(12.204194, 0.42517358, 15.742509, 1)
-
 [node name="RemoteTransform3D" type="RemoteTransform3D" parent="." unique_id=983761645]
 transform = Transform3D(-0.9999999, -8.742278e-08, 8.7422876e-08, 8.742278e-08, -1, -1.1464113e-14, 8.742286e-08, -3.8213654e-15, 1, -4.034896e-08, -0.4615389, 5.972852e-23)
-remote_path = NodePath("../StaticBody3D")

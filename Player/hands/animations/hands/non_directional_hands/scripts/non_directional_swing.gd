@@ -18,6 +18,13 @@ var check_buffer: bool = false
 var block_pressed: bool = false
 var current_attack_state: String
 
+func _ready() -> void:
+	SignalBus.connect("kick_active", on_kick)
+
+func on_kick(value: bool) -> void:
+	if value:
+		_transition("kick")
+
 func _on_swing_state_entered() -> void:
 	input_buffer.stop()
 	end_timer.stop()
@@ -52,13 +59,13 @@ func _on_swing_state_exited() -> void:
 
 
 func _on_swing_state_physics_processing(delta: float) -> void:
-	if check_buffer && end_timer.time_left > 0.0:
+	if check_buffer && end_timer.time_left > 0.0 && Global.player.stamina_component.current_stamina != 0:
 		if attack_pressed:
 			_transition("swing_2")
-		#if block_pressed && hand.offhand_weapon:
-		#	_transition("offhand")
-		#elif block_pressed && !hand.offhand_weapon:
-		#	_transition("block")
+		if block_pressed && hand.offhand_weapon:
+			_transition("offhand")
+		elif block_pressed && !hand.offhand_weapon:
+			_transition("block")
 
 
 func _on_swing_state_input(event: InputEvent) -> void:

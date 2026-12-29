@@ -10,6 +10,10 @@
 [ext_resource type="Script" uid="uid://doc0okecalxnp" path="res://addons/interaction_system/interaction_context.gd" id="6_cf2a3"]
 [ext_resource type="PackedScene" uid="uid://8mghnok3kdig" path="res://components/bounding_box_ragdoll_component.tscn" id="7_rabc2"]
 [ext_resource type="Script" uid="uid://dlsydctoxqbwy" path="res://components/damage_component.gd" id="8_uh1yf"]
+[ext_resource type="Script" uid="uid://cp0p4yckxtvmw" path="res://addons/game_pieces/collision_sound/collision_sound_player.gd" id="11_xvx5b"]
+[ext_resource type="AudioStream" uid="uid://dwwnccq55n2ej" path="res://sfx/damage/gore impact/gore_impact_1.ogg" id="12_rvfjg"]
+[ext_resource type="AudioStream" uid="uid://c4v87loeskc3a" path="res://sfx/damage/gore impact/gore_impact_2.ogg" id="13_lyecm"]
+[ext_resource type="AudioStream" uid="uid://j0gcu0bl5w83" path="res://sfx/damage/gore impact/gore_impact_3.ogg" id="14_hhr0e"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tfr7c"]
 resource_name = "soldier"
@@ -322,6 +326,18 @@ transform = Transform3D(0.9929548, -0.11012626, -0.04373745, 0.044126075, 0.0010
 shape = SubResource("CapsuleShape3D_js0bw")
 
 [node name="PickupSound" type="AudioStreamPlayer" parent="Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig_RightArm" unique_id=1584500974]
+
+[node name="CollisionSoundPlayer" type="AudioStreamPlayer3D" parent="Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig_RightArm" unique_id=2011681880]
+max_distance = 10.0
+max_polyphony = 3
+bus = &"SFX"
+script = ExtResource("11_xvx5b")
+sounds_per_velocity = Dictionary[int, AudioStream]({
+2: ExtResource("12_rvfjg"),
+6: ExtResource("13_lyecm"),
+12: ExtResource("14_hhr0e")
+})
+metadata/_custom_type_script = "uid://cp0p4yckxtvmw"
 
 [node name="Physical Bone mixamorig_RightForeArm" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" unique_id=1494414252 node_paths=PackedStringArray("throwable_mesh", "throwable", "damage_component")]
 transform = Transform3D(-0.9979643, -0.0014049301, 0.06376031, 0.063724555, -0.062032297, 0.9960377, 0.0025558348, 0.99807316, 0.06199554, -0.15393211, 0.41886723, -0.023915857)

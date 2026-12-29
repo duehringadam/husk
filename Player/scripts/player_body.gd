@@ -44,7 +44,7 @@ func kick():
 	if is_kicking: return
 	if secondary_active_bool: return
 	if kick_timer.time_left > 0: return
-	Global.player.stamina_component.modify_stamina(-30)
+	Global.player.stamina_component.modify_stamina(-60)
 	kick_damage_component.source = Global.player
 	SignalBus.emit_signal("kick_active", true)
 	is_kicking = true

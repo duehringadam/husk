@@ -5,8 +5,12 @@
 [ext_resource type="Script" uid="uid://5tinbhq6p45k" path="res://addons/interaction_system/interaction.gd" id="3_cgj4q"]
 [ext_resource type="Script" uid="uid://bxe74cq2uqemi" path="res://addons/game_controls/vanilla/input_map_game_control.gd" id="4_gpti3"]
 [ext_resource type="Script" uid="uid://doc0okecalxnp" path="res://addons/interaction_system/interaction_context.gd" id="5_6d2qp"]
+[ext_resource type="AudioStream" uid="uid://ilik4x4xdiun" path="res://sfx/damage/gore impact/gore_impact_5.ogg" id="6_3qglt"]
 [ext_resource type="Script" uid="uid://cp0p4yckxtvmw" path="res://addons/game_pieces/collision_sound/collision_sound_player.gd" id="6_bcy7v"]
+[ext_resource type="AudioStream" uid="uid://dwwnccq55n2ej" path="res://sfx/damage/gore impact/gore_impact_1.ogg" id="7_la355"]
 [ext_resource type="Material" uid="uid://sda0b8xygahn" path="res://scenes/npc/undead/shambler_armored/armored_husk_material.tres" id="7_oivh5"]
+[ext_resource type="AudioStream" uid="uid://c4v87loeskc3a" path="res://sfx/damage/gore impact/gore_impact_2.ogg" id="8_3qglt"]
+[ext_resource type="AudioStream" uid="uid://j0gcu0bl5w83" path="res://sfx/damage/gore impact/gore_impact_3.ogg" id="9_afkgx"]
 [ext_resource type="Script" uid="uid://dlsydctoxqbwy" path="res://components/damage_component.gd" id="9_xu7uh"]
 [ext_resource type="PackedScene" uid="uid://el0a5hjf7h2o" path="res://scenes/npc/Ghoul Animated/gore/pickable/limb_sever_bleed.tscn" id="10_gpkqa"]
 [ext_resource type="Script" uid="uid://dgjqgiw3yw42e" path="res://components/health_component.gd" id="11_hh7oo"]
@@ -116,6 +120,7 @@ metadata/interaction_container = Object(Node,
 )]),
 "metadata/_custom_type_script": "uid://ck3cei0hvspym"
 )
+metadata/surface_type = "blood"
 
 [node name="InteractionContainer" type="Node" parent="." unique_id=1274696373]
 script = ExtResource("2_alfkh")
@@ -169,14 +174,18 @@ action = &"secondary_action"
 metadata/_custom_type_script = "uid://bxe74cq2uqemi"
 
 [node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=1497326866]
+stream = ExtResource("6_3qglt")
+bus = &"SFX"
 
 [node name="CollisionSoundPlayer" type="AudioStreamPlayer3D" parent="." unique_id=271385772]
+max_distance = 10.0
 max_polyphony = 3
+bus = &"SFX"
 script = ExtResource("6_bcy7v")
 sounds_per_velocity = Dictionary[int, AudioStream]({
-2: null,
-6: null,
-12: null
+2: ExtResource("7_la355"),
+6: ExtResource("8_3qglt"),
+12: ExtResource("9_afkgx")
 })
 metadata/_custom_type_script = "uid://cp0p4yckxtvmw"
 

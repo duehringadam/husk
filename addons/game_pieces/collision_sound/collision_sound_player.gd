@@ -9,9 +9,12 @@ func _ready() -> void:
 	velocities.sort()
 	velocities.reverse()
 	max_polyphony = 3
-	get_parent().body_entered.connect(play_on_collision)
-	get_parent().max_contacts_reported = 1
-	get_parent().contact_monitor = true
+	if get_parent() is RigidBody3D:
+		get_parent().body_entered.connect(play_on_collision)
+		get_parent().max_contacts_reported = 1
+		get_parent().contact_monitor = true
+	if get_parent() is PickableRagdoll:
+		get_parent().ragdoll_collision.connect(play_on_collision)
 
 
 func play_on_collision(_body):
@@ -25,6 +28,6 @@ func play_on_collision(_body):
 
 func _get_configuration_warnings() -> PackedStringArray:
 	var warnings:PackedStringArray = []
-	if not get_parent() is RigidBody3D:
-		warnings.append("Parent object must be a RigidBody3D")
+	if not get_parent() is RigidBody3D or not get_parent() is PickableRagdoll:
+		warnings.append("Parent object must be a RigidBody3D or PhysicalBone3D")
 	return warnings

@@ -36,6 +36,7 @@ var telekinesis_grabbed: bool = false
 const MAX_DAMAGE_SCALE_VELOCITY: float = 30
 const MIN_DAMAGE_SCALE_VELOCITY: float = 10
 var _grab_button_released: bool = false
+var _current_colliders := {}
 
 func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
@@ -79,6 +80,23 @@ func _physics_process(_delta: float) -> void:
 		damage_component.monitoring = false
 		
 func _integrate_forces(_state: PhysicsDirectBodyState3D) -> void:
+	var seen := {}
+
+	for i in _state.get_contact_count():
+		var collider := _state.get_contact_collider_object(i)
+		seen[collider] = true
+
+		if not _current_colliders.has(collider):
+			var global_pos := _state.get_contact_collider_position(i)
+			var local_normal := _state.get_contact_local_normal(i)
+			var impulse := _state.get_contact_impulse(i)
+
+			var global_normal := local_normal * -1
+
+			_collision_started(collider, global_pos, global_normal, impulse)
+
+	_current_colliders = seen
+	
 	if not _is_grabbed: return
 	
 	var reference_node: Node3D = _interaction_controller.get_parent()
@@ -107,6 +125,11 @@ func _integrate_forces(_state: PhysicsDirectBodyState3D) -> void:
 	else:
 		angular_velocity = Vector3.ZERO
 
+
+func _collision_started(collider: Node3D, position: Vector3, normal: Vector3, impulse: Vector3):
+	if collider == null: return
+	ImpactMgr.spawn(self, position, normal, impulse)
+	ImpactMgr.spawn(collider, position, normal, impulse)
 
 func _input(event: InputEvent) -> void:
 	if not _is_rotating or event is not InputEventMouseMotion: return
@@ -241,7 +264,7 @@ func break_object():
 		shattered_mesh_add.global_transform = self.global_transform
 		shattered_mesh_add.break_mesh(throwable.linear_velocity, throwable_mesh.get_surface_override_material(0))
 		AudioManager.play_sound(break_sound, self.global_position, 0)
-		get_tree().create_timer(.05).timeout.connect(func(): self.queue_free())
+		get_tree().create_timer(.05).timeout.connect(func(): _is_rotating = false; GamePiecesEventBus.request_camera_lock(false); self.queue_free())
 
 
 func _on_health_component_died() -> void:

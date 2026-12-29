@@ -367,6 +367,27 @@ switch_mode = 2
 advance_mode = 2
 advance_condition = &"idle"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bkuyj"]
+xfade_time = 0.25
+xfade_curve = SubResource("Curve_kur6e")
+advance_mode = 2
+advance_condition = &"offhand"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1db53"]
+xfade_time = 0.1
+advance_mode = 2
+advance_condition = &"kick"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jjjss"]
+xfade_time = 0.1
+advance_mode = 2
+advance_condition = &"kick"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_aav4u"]
+xfade_time = 0.1
+advance_mode = 2
+advance_condition = &"kick"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ofbms"]
 states/End/position = Vector2(966, 113)
 states/Start/position = Vector2(95, 113)
@@ -383,7 +404,7 @@ states/mainhandBlockBlendTree/position = Vector2(748, 113)
 states/mainhandNewEquip/node = SubResource("AnimationNodeBlendTree_baoko")
 states/mainhandNewEquip/position = Vector2(207, 30.30838)
 states/offhandActivateBlendTree/node = SubResource("AnimationNodeBlendTree_uiu8h")
-states/offhandActivateBlendTree/position = Vector2(518, 208.84749)
+states/offhandActivateBlendTree/position = Vector2(517, 208.84749)
 states/offhandNewEquip/node = SubResource("AnimationNodeBlendTree_sgwt8")
 states/offhandNewEquip/position = Vector2(300, -45.34813)
 states/rangedBlendTree/node = SubResource("AnimationNodeBlendTree_cah3s")
@@ -394,8 +415,8 @@ states/stunBlendTree/node = SubResource("AnimationNodeBlendTree_7k3g1")
 states/stunBlendTree/position = Vector2(774.36816, 208.84749)
 states/twoHandNewEquip/node = SubResource("AnimationNodeBlendTree_00qp1")
 states/twoHandNewEquip/position = Vector2(-14.20105, 19.880219)
-transitions = ["startEquip", "idle", SubResource("AnimationNodeStateMachineTransition_aqvbn"), "Start", "startEquip", SubResource("AnimationNodeStateMachineTransition_qy4af"), "idle", "mainhandBlockBlendTree", SubResource("AnimationNodeStateMachineTransition_ugr0r"), "mainhandBlockBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_wo10k"), "idle", "offhandActivateBlendTree", SubResource("AnimationNodeStateMachineTransition_baoko"), "offhandActivateBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_630c4"), "attackBlendTree", "mainhandBlockBlendTree", SubResource("AnimationNodeStateMachineTransition_1vdwj"), "idle", "offhandNewEquip", SubResource("AnimationNodeStateMachineTransition_uiu8h"), "idle", "mainhandNewEquip", SubResource("AnimationNodeStateMachineTransition_srh5u"), "offhandNewEquip", "idle", SubResource("AnimationNodeStateMachineTransition_fghts"), "mainhandNewEquip", "idle", SubResource("AnimationNodeStateMachineTransition_2bxjj"), "idle", "twoHandNewEquip", SubResource("AnimationNodeStateMachineTransition_4lk0e"), "twoHandNewEquip", "idle", SubResource("AnimationNodeStateMachineTransition_adxgc"), "attackBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_cah3s"), "heavyAttackBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_wegtq"), "idle", "heavyAttackBlendTree", SubResource("AnimationNodeStateMachineTransition_ms0s2"), "heavyAttackBlendTree", "attackBlendTree", SubResource("AnimationNodeStateMachineTransition_ovbmv"), "mainhandBlockBlendTree", "heavyAttackBlendTree", SubResource("AnimationNodeStateMachineTransition_fjvcj"), "offhandActivateBlendTree", "stunBlendTree", SubResource("AnimationNodeStateMachineTransition_pj710"), "mainhandBlockBlendTree", "stunBlendTree", SubResource("AnimationNodeStateMachineTransition_truim"), "stunBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_7k3g1"), "idle", "rangedBlendTree", SubResource("AnimationNodeStateMachineTransition_nmoj1"), "rangedBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_ddh47"), "idle", "kickBlendTree", SubResource("AnimationNodeStateMachineTransition_xh7d3"), "kickBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_olqhh")]
-graph_offset = Vector2(-132.12083, -56.512257)
+transitions = ["startEquip", "idle", SubResource("AnimationNodeStateMachineTransition_aqvbn"), "Start", "startEquip", SubResource("AnimationNodeStateMachineTransition_qy4af"), "idle", "mainhandBlockBlendTree", SubResource("AnimationNodeStateMachineTransition_ugr0r"), "mainhandBlockBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_wo10k"), "idle", "offhandActivateBlendTree", SubResource("AnimationNodeStateMachineTransition_baoko"), "offhandActivateBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_630c4"), "attackBlendTree", "mainhandBlockBlendTree", SubResource("AnimationNodeStateMachineTransition_1vdwj"), "idle", "offhandNewEquip", SubResource("AnimationNodeStateMachineTransition_uiu8h"), "idle", "mainhandNewEquip", SubResource("AnimationNodeStateMachineTransition_srh5u"), "offhandNewEquip", "idle", SubResource("AnimationNodeStateMachineTransition_fghts"), "mainhandNewEquip", "idle", SubResource("AnimationNodeStateMachineTransition_2bxjj"), "idle", "twoHandNewEquip", SubResource("AnimationNodeStateMachineTransition_4lk0e"), "twoHandNewEquip", "idle", SubResource("AnimationNodeStateMachineTransition_adxgc"), "attackBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_cah3s"), "heavyAttackBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_wegtq"), "idle", "heavyAttackBlendTree", SubResource("AnimationNodeStateMachineTransition_ms0s2"), "heavyAttackBlendTree", "attackBlendTree", SubResource("AnimationNodeStateMachineTransition_ovbmv"), "mainhandBlockBlendTree", "heavyAttackBlendTree", SubResource("AnimationNodeStateMachineTransition_fjvcj"), "offhandActivateBlendTree", "stunBlendTree", SubResource("AnimationNodeStateMachineTransition_pj710"), "mainhandBlockBlendTree", "stunBlendTree", SubResource("AnimationNodeStateMachineTransition_truim"), "stunBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_7k3g1"), "idle", "rangedBlendTree", SubResource("AnimationNodeStateMachineTransition_nmoj1"), "rangedBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_ddh47"), "idle", "kickBlendTree", SubResource("AnimationNodeStateMachineTransition_xh7d3"), "kickBlendTree", "idle", SubResource("AnimationNodeStateMachineTransition_olqhh"), "attackBlendTree", "offhandActivateBlendTree", SubResource("AnimationNodeStateMachineTransition_bkuyj"), "offhandActivateBlendTree", "kickBlendTree", SubResource("AnimationNodeStateMachineTransition_1db53"), "attackBlendTree", "kickBlendTree", SubResource("AnimationNodeStateMachineTransition_jjjss"), "mainhandBlockBlendTree", "kickBlendTree", SubResource("AnimationNodeStateMachineTransition_aav4u")]
+graph_offset = Vector2(-132.12083, -167.06317)
 
 [sub_resource type="Resource" id="Resource_v4udn"]
 script = ExtResource("40_xh7d3")

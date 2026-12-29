@@ -31,7 +31,7 @@ func _on_idle_state_entered() -> void:
 func _on_idle_state_exited() -> void:
 	current_held_duration = 0
 	animation_tree.set("parameters/conditions/idle", false)
-	weapon.can_attack = false
+	#weapon.can_attack = false
 
 func _on_idle_state_processing(delta: float) -> void:
 	if Global.player.stamina_component.current_stamina <= 0: return
@@ -61,7 +61,7 @@ func _on_idle_state_processing(delta: float) -> void:
 			transition_to("heavy")
 			return
 	
-	if Input.is_action_just_pressed("attack_secondary") && weapon.offhand_weapon && weapon.can_attack && not Input.is_action_pressed("attack_primary"):
+	if Input.is_action_pressed("attack_secondary") && weapon.offhand_weapon && weapon.can_attack && not Input.is_action_pressed("attack_primary"):
 		weapon.can_attack = false
 		transition_to("offhand")
 		return

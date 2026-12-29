@@ -10,6 +10,10 @@
 [ext_resource type="Script" uid="uid://doc0okecalxnp" path="res://addons/interaction_system/interaction_context.gd" id="6_4ftek"]
 [ext_resource type="PackedScene" uid="uid://8mghnok3kdig" path="res://components/bounding_box_ragdoll_component.tscn" id="7_yc2p8"]
 [ext_resource type="Script" uid="uid://dlsydctoxqbwy" path="res://components/damage_component.gd" id="8_igake"]
+[ext_resource type="Script" uid="uid://cp0p4yckxtvmw" path="res://addons/game_pieces/collision_sound/collision_sound_player.gd" id="11_q167l"]
+[ext_resource type="AudioStream" uid="uid://dwwnccq55n2ej" path="res://sfx/damage/gore impact/gore_impact_1.ogg" id="12_vii1p"]
+[ext_resource type="AudioStream" uid="uid://c4v87loeskc3a" path="res://sfx/damage/gore impact/gore_impact_2.ogg" id="13_gu431"]
+[ext_resource type="AudioStream" uid="uid://j0gcu0bl5w83" path="res://sfx/damage/gore impact/gore_impact_3.ogg" id="14_1633f"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tfr7c"]
 resource_name = "soldier"
@@ -323,6 +327,18 @@ shape = SubResource("CapsuleShape3D_cyugt")
 
 [node name="PickupSound" type="AudioStreamPlayer" parent="Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig_RightArm" unique_id=340306559]
 
+[node name="CollisionSoundPlayer" type="AudioStreamPlayer3D" parent="Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig_RightArm" unique_id=618836754]
+max_distance = 10.0
+max_polyphony = 3
+bus = &"SFX"
+script = ExtResource("11_q167l")
+sounds_per_velocity = Dictionary[int, AudioStream]({
+2: ExtResource("12_vii1p"),
+6: ExtResource("13_gu431"),
+12: ExtResource("14_1633f")
+})
+metadata/_custom_type_script = "uid://cp0p4yckxtvmw"
+
 [node name="Physical Bone mixamorig_RightForeArm" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" unique_id=1525777808 node_paths=PackedStringArray("throwable_mesh", "throwable", "damage_component")]
 transform = Transform3D(-0.9987513, 0.002668929, -0.049889036, -0.049956523, -0.065748096, 0.996585, -0.0006202944, 0.9978327, 0.06579932, 0.13312687, 0.41891694, -0.018601822)
 collision_layer = 16
@@ -510,12 +526,12 @@ metadata/_custom_type_script = "uid://bxe74cq2uqemi"
 [node name="PickupSound" type="AudioStreamPlayer" parent="Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig_RightForeArm" unique_id=1793076911]
 
 [node name="Physical Bone mixamorig_RightHand" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" unique_id=2099460659 node_paths=PackedStringArray("throwable_mesh", "throwable", "damage_component")]
-transform = Transform3D(0.64073515, 0.66649526, 0.38110706, 0.7637503, -0.60399467, -0.22776291, 0.07838377, 0.43700632, -0.8960365, 0.13891593, 0.079282105, -0.014297955)
+transform = Transform3D(0.64073515, 0.66649526, 0.38110715, 0.7637503, -0.6039947, -0.22776292, 0.07838377, 0.4370064, -0.89603657, 0.13891593, 0.079282105, -0.014297955)
 collision_layer = 16
 collision_mask = 15
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4804845e-05, 1.2053642e-05, 0.030342648)
-body_offset = Transform3D(-0.6857803, -0.549569, -0.4771582, 5.066395e-07, 0.6556088, -0.7551009, 0.72780895, -0.5178335, -0.4496033, 0.014467858, 0.02290386, 0.013666451)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4803914e-05, 1.2054108e-05, 0.030342653)
+body_offset = Transform3D(-0.6857803, -0.549569, -0.47715813, 5.066395e-07, 0.6556087, -0.75510085, 0.72780895, -0.5178334, -0.44960326, 0.014467858, 0.02290386, 0.013666451)
 bone_name = "mixamorig_LeftFoot"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0

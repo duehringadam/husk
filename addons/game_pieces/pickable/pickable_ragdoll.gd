@@ -1,6 +1,8 @@
 class_name PickableRagdoll
 extends PhysicalBone3D
 
+signal ragdoll_collision(_body: Node3D)
+
 @export var pull_force: float = 15
 @export var throw_power: float = 10
 @export var interaction_context_when_grabbed: int = 1
@@ -32,6 +34,7 @@ func _ready() -> void:
 		self.add_to_group("throwable")
 	if !self.is_in_group("disable_collision_while_grabbed"):
 		self.add_to_group("disable_collision_while_grabbed")
+	PhysicsServer3D.body_set_max_contacts_reported(get_rid(), 1)
 
 func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint(): return
@@ -47,6 +50,13 @@ func _physics_process(_delta: float) -> void:
 		else:
 			damage_component.monitorable = false
 			damage_component.monitoring = false
+	var state := PhysicsServer3D.body_get_direct_state(get_rid())
+	if state == null:
+		return
+		
+	for i in state.get_contact_count():
+		var collider := state.get_contact_collider_object(i)
+		ragdoll_collision.emit(collider)
 
 
 func _integrate_forces(_state: PhysicsDirectBodyState3D) -> void:

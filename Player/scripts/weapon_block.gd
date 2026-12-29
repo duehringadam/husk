@@ -6,6 +6,13 @@ extends Node
 
 var _has_exited: bool = true
 
+func _ready() -> void:
+	SignalBus.connect("kick_active", on_kick)
+
+func on_kick(value: bool) -> void:
+	if value:
+		_transition("kick")
+
 func _on_block_state_entered() -> void:
 	_has_exited = false
 	
@@ -35,20 +42,18 @@ func _on_block_state_physics_processing(_delta: float) -> void:
 		return
 
 	if not Input.is_action_pressed("attack_secondary"):
-		_exit_to_idle()
+		_transition("idle")
 	elif Input.is_action_just_pressed("sprint"):
-		_exit_to_idle()
+		_transition("idle")
 	elif Global.player.stamina_component.current_stamina <= 0:
-		_exit_to_idle()
+		_transition("idle")
 
-func _exit_to_idle() -> void:
+func _transition(event_name: String) -> void:
 	if _has_exited:
 		return
 	_has_exited = true
-	animation_tree.set("parameters/conditions/block", false)
-	animation_tree.set("parameters/conditions/idle", true)
 	state_chart.set_expression_property("can_transition", true)
-	state_chart.send_event("idle")
+	state_chart.send_event(event_name)
 	state_chart.set_expression_property("can_transition", false)
 
 func activate_block() -> void:

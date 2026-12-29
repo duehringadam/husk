@@ -76,19 +76,19 @@ func _update_player_stats(stats: Dictionary[ItemEquippableType.ITEM_REQUIRED_STA
 			"STRENGTH":
 				if strength_scale > 0.0:
 					strength_scaling_curve = strength_scaling_curve_override if strength_scaling_curve_override else assign_scaling_curve(strength_scale)
-					_effective_strength_scale = strength_scale + strength_scaling_curve.sample(stats[i] / 100.0)
+					_effective_strength_scale = (strength_scale * strength_scaling_curve.sample(stats[i] / 100.0)) + strength_scaling_curve.sample(stats[i] / 100.0)
 			"DEXTERITY":
 				if dex_scale > 0.0:
 					dex_scaling_curve = dex_scaling_curve_override if dex_scaling_curve_override else assign_scaling_curve(dex_scale)
-					_effective_dex_scale = dex_scale + dex_scaling_curve.sample(stats[i] / 100.0)
+					_effective_dex_scale = (dex_scale * dex_scaling_curve.sample(stats[i] / 100.0))+ dex_scaling_curve.sample(stats[i] / 100.0)
 			"INTELLIGENCE":
 				if intelligence_scale > 0.0:
 					intelligence_scaling_curve = intelligence_scaling_curve_override if intelligence_scaling_curve_override else assign_scaling_curve(intelligence_scale)
-					_effective_intelligence_scale = intelligence_scale + intelligence_scaling_curve.sample(stats[i] / 100.0)
+					_effective_intelligence_scale = (intelligence_scale * intelligence_scaling_curve.sample(stats[i] / 100.0)) + intelligence_scaling_curve.sample(stats[i] / 100.0)
 			"FAITH":
 				if faith_scale > 0.0:
 					faith_scaling_curve = faith_scaling_curve_override if faith_scaling_curve_override else assign_scaling_curve(faith_scale)
-					_effective_faith_scale = faith_scale + faith_scaling_curve.sample(stats[i] / 100.0)
+					_effective_faith_scale = (faith_scale * faith_scaling_curve.sample(stats[i] / 100.0)) + faith_scaling_curve.sample(stats[i] / 100.0)
 
 
 func assign_scaling_curve(base_scale: float) -> Curve:

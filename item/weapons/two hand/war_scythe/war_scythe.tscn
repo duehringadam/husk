@@ -117,10 +117,6 @@ billboard_keep_scale = true
 material = SubResource("StandardMaterial3D_1qvh1")
 size = Vector2(0.01, 0.03)
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_d0cne"]
-radius = 0.1743164
-height = 2.0826416
-
 [node name="Node3D" type="Node3D" unique_id=398007152 node_paths=PackedStringArray("damage_sound", "swing_sound", "block_sound", "equip_sound", "damage_component", "blood_drip", "bloodtimer", "weapon_mesh", "trail")]
 script = ExtResource("1_78ft3")
 damage_sound = NodePath("damage")
@@ -202,18 +198,5 @@ stream = ExtResource("11_d2sxy")
 wait_time = 30.0
 one_shot = true
 
-[node name="StaticBody3D" type="RigidBody3D" parent="." unique_id=771550072]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43115842, 0)
-collision_mask = 12
-freeze = true
-freeze_mode = 1
-continuous_cd = true
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=105687700]
-transform = Transform3D(0.9999961, 1.4412171e-07, 1.360313e-07, -1.7601938e-07, 0.9999976, 7.599592e-07, -6.83648e-08, 3.427267e-07, 1.0000021, -7.564103e-08, 0.30654, -1.7987713e-07)
-shape = SubResource("CapsuleShape3D_d0cne")
-debug_color = Color(12.204194, 0.42517358, 15.742509, 1)
-
 [node name="RemoteTransform3D" type="RemoteTransform3D" parent="." unique_id=559386211]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43115842, 0)
-remote_path = NodePath("../StaticBody3D")

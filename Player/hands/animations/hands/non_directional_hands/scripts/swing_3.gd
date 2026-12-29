@@ -15,6 +15,14 @@ var weapon
 var check_buffer: bool = false
 var block_pressed: bool = false
 var _has_exited: bool = true
+var attack_pressed: bool = false
+
+func _ready() -> void:
+	SignalBus.connect("kick_active", on_kick)
+
+func on_kick(value: bool) -> void:
+	if value:
+		_transition("kick")
 
 func _on_swing_3_state_entered() -> void:
 	_has_exited = false
@@ -58,21 +66,26 @@ func _on_swing_3_state_exited() -> void:
 func _on_swing_3_state_input(event: InputEvent) -> void:
 	if _has_exited or not check_buffer:
 		return
-	if event.is_action_pressed("attack_secondary"):
-		block_pressed = true
+	if event.is_action_pressed("attack_secondary") && check_buffer:
+			block_pressed = true
 
 
 func _on_swing_3_state_physics_processing(delta: float) -> void:
 	if _has_exited:
 		return
+	if check_buffer && end_timer.time_left > 0.0 && Global.player.stamina_component.current_stamina != 0:
+		if block_pressed && hand.offhand_weapon:
+			_transition("offhand")
+		elif block_pressed && !hand.offhand_weapon:
+			_transition("block")
 
 
 func _on_end_timer_timeout() -> void:
 	if _has_exited:
 		return
-	_exit_state("idle")
+	_transition("idle")
 
-func _exit_state(event_name: String) -> void:
+func _transition(event_name: String) -> void:
 	if _has_exited:
 		return
 	_has_exited = true

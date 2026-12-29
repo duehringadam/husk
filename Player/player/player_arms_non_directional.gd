@@ -441,7 +441,7 @@ func shoot_arc(direction: Vector2i, attack_shape_curve: Curve, multiplier: float
 
 func _perform_area_check(origin: Vector3, direction: Vector3, multiplier: float = 1.0):
 	var check_area = DamageComponent.new()
-	check_area.collision_mask = 14
+	check_area.collision_mask = 30
 	check_area.damage_types = damage_component.damage_types.duplicate()
 	check_area.status_types = damage_component.status_types.duplicate()
 	check_area.stance_damage_value = damage_component.stance_damage_value
@@ -450,6 +450,7 @@ func _perform_area_check(origin: Vector3, direction: Vector3, multiplier: float 
 	if damage_component.hit_sound:
 		check_area.hit_sound = damage_component.hit_sound
 	check_area.damage_dealt.connect(_update_hits.bind(check_area))
+	check_area.body_entered.connect(apply_impulse.bind(check_area))
 	check_area.hits = hits
 	get_tree().root.add_child(check_area)
 	var capsule = CapsuleShape3D.new()
@@ -471,6 +472,14 @@ func _perform_area_check(origin: Vector3, direction: Vector3, multiplier: float 
 	check_area.global_transform.basis = Basis.looking_at(-direction, cam_basis.y)
 	await get_tree().create_timer(.25).timeout
 	check_area.queue_free()
+
+func apply_impulse(body: Node3D, check_area: DamageComponent):
+	if body is RigidBody3D:
+		var push_dir: Vector3 = check_area.global_position.direction_to(body.global_position)
+		body.apply_central_impulse(push_dir)
+	if body is PhysicalBone3D:
+		var push_dir: Vector3 = check_area.global_position.direction_to(body.global_position)
+		body.apply_central_impulse(push_dir * 10)
 
 func _update_hits(types: Dictionary, actual: float, stance_damage: float, target: hurtbox_component,slow_amount: float, check_area: DamageComponent):
 	animation_tree.process_mode = Node.PROCESS_MODE_DISABLED
